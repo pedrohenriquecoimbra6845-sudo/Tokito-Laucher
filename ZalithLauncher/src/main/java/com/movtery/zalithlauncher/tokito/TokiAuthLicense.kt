@@ -89,8 +89,15 @@ object TokiAuthLicense {
     /** The Tokito Preview uses its own scheme, so a phone that has both apps does not ask which one to open */
     const val LINK_SCHEME_PREVIEW = "tokitopreview"
 
+    /** Plag Launcher also has its own scheme, for the same reason */
+    const val LINK_SCHEME_PLAG = "plag"
+
     val linkScheme: String
-        get() = if (BuildConfig.APPLICATION_ID.endsWith(".preview")) LINK_SCHEME_PREVIEW else LINK_SCHEME_STABLE
+        get() = when {
+            Brand.isPlag -> LINK_SCHEME_PLAG
+            BuildConfig.APPLICATION_ID.removeSuffix(".debug").endsWith(".preview") -> LINK_SCHEME_PREVIEW
+            else -> LINK_SCHEME_STABLE
+        }
 
     /** Where the shop must send the player after the payment (the launcher also tells it as the `return` parameter) */
     val returnUrl: String

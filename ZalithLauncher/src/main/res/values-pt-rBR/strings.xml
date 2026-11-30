@@ -56,7 +56,7 @@
     <string name="generic_no_matching_items">Nenhum item correspondente</string>
     <string name="generic_follow_system">Siga o Sistema</string>
     <string name="unit_day">Dia</string>
-    <string name="prestigie_card_title">Tokito Launcher</string>
+    <string name="prestigie_card_title">Plag Launcher</string>
     <string name="prestigie_card_unofficial">Versão Modificada Não Oficial do Zalith Launcher 2. Não é afiliada nem endossada pelos desenvolvedores do Zalith Launcher.</string>
     <string name="prestigie_card_oneclient">Tema visual inspirado no OneClient, da Polyfrost.</string>
     <string name="prestigie_card_oneclient_link">Conhecer o OneClient</string>
@@ -1582,7 +1582,7 @@
     <string name="tokito_style_minecraft">Minecraft</string>
     <string name="tokito_style_zalith">Zalith</string>
     <string name="tokito_glass_mode_title">Modo do vidro</string>
-    <string name="tokito_glass_mode_summary">Normal usa o seu tema de cores. Leve é vidro branco-pérola com destaque rosa. Frio é vidro escuro com luz azul-gelo.</string>
+    <string name="tokito_glass_mode_summary">Normal usa o seu tema de cores. Leve é vidro branco-pérola com destaque rosa. Frio é vidro escuro com luz azul-gelo. Plag é vidro preto, branco e cinza sobre o vídeo.</string>
     <string name="tokito_glass_normal">Normal</string>
     <string name="tokito_glass_light">Leve</string>
     <string name="tokito_glass_cold">Frio</string>
@@ -1637,7 +1637,7 @@
     <string name="bd_dim_overworld">Mundo normal</string>
     <string name="bd_dim_end">The End</string>
     <string name="bd_dim_aether">Aether</string>
-    <string name="tokito_driver_benched">O driver gráfico %1$s impediu o jogo de abrir várias vezes seguidas, então o Tokito o desligou e usou o driver padrão. Escolha ele de novo em Configurações > Renderizador para tentar de novo.</string>
+    <string name="tokito_driver_benched">O driver gráfico %1$s impediu o jogo de abrir várias vezes seguidas, então o Plag o desligou e usou o driver padrão. Escolha ele de novo em Configurações > Renderizador para tentar de novo.</string>
     <string name="home_chat">Chat dos amigos</string>
     <string name="home_chat_soon">O chat com os seus amigos ainda não está pronto. Ele está sendo feito e vem em uma próxima versão.</string>
     <string name="home_pick_done">Salvo!</string>
@@ -1676,13 +1676,13 @@
     <string name="home_tokiauth">TokiAuth</string>
     <string name="home_cards">Meus cartões</string>
     <string name="home_about">Sobre</string>
-    <string name="home_footer_notice">Tokito Launcher · Versão Modificada Não Oficial do Zalith Launcher 2 (GPL-3.0)</string>
+    <string name="home_footer_notice">Plag Launcher · Versão Modificada Não Oficial do Zalith Launcher 2 (GPL-3.0)</string>
     <string name="tokito_opt_live">Live (transmissão)</string>
     <string name="tokito_opt_chip_live">LIVE</string>
     <string name="tokito_opt_live_desc">Para fazer live no TikTok, YouTube ou Twitch enquanto joga: o FPS nunca passa de 60 (o que o codificador de vídeo do celular acompanha bem), o clock fica estável, os chunks ficam leves, o cache de shaders cresce e o jogo mantém a velocidade mesmo com o app da live na frente.</string>
     <string name="account_type_tokiauth_original">TokiAuth Original</string>
     <string name="tokiauth_license_title">TokiAuth Original</string>
-    <string name="tokiauth_license_text">O TokiAuth Original é a conta verificada do Tokito Launcher: o seu nome de jogador fica protegido e você ganha o selo ✔ no chat. Pagamento único de R$ %1$d, feito no site do Tokito. Não é uma licença da Mojang / Microsoft: servidores que verificam o login premium não a aceitam.</string>
+    <string name="tokiauth_license_text">O TokiAuth Original é a conta verificada do Plag Launcher: o seu nome de jogador fica protegido e você ganha o selo ✔ no chat. Pagamento único de R$ %1$d, feito no site da loja. Não é uma licença da Mojang / Microsoft: servidores que verificam o login premium não a aceitam.</string>
     <string name="tokiauth_license_for">Licença para o jogador %1$s</string>
     <string name="tokiauth_license_key_label">Chave de licença</string>
     <string name="tokiauth_license_key_hint">Cole a chave que você recebeu (TKA1.…)</string>
@@ -1811,9 +1811,9 @@
     <string name="tokito_light_chunks_summary">Ajusta a JVM (pausas curtas do coletor de lixo e limpeza de classes que não são usadas) para uma chunk que carrega não travar nem derrubar o jogo. Não muda nenhuma opção de dentro do jogo. Já faz parte do Brutal.</string>
     <string name="tokito_light_chunks_included">Já faz parte do modo Brutal.</string>
     <string name="stream_title">Painel de Stream</string>
-    <string name="stream_intro">Faça a sua live (TikTok, YouTube ou Twitch) mais leve e com mais FPS, e fale numa call do Discord ou no jogo. O vídeo em si é enviado pelo app da plataforma; o Tokito mantém o jogo estável enquanto isso.</string>
+    <string name="stream_intro">Faça a sua live (TikTok, YouTube ou Twitch) mais leve e com mais FPS, e fale numa call do Discord ou no jogo. O vídeo em si é enviado pelo app da plataforma; o Plag mantém o jogo estável enquanto isso.</string>
     <string name="stream_platforms">Plataformas</string>
-    <string name="stream_honest">Os números são sugestões que funcionam bem em celulares; as plataformas mudam as regras, então confira na própria plataforma. O Tokito ainda não codifica nem envia vídeo sozinho: a live é enviada pelo app da plataforma (ou por um app de transmissão de tela com o servidor e a chave).</string>
+    <string name="stream_honest">Os números são sugestões que funcionam bem em celulares; as plataformas mudam as regras, então confira na própria plataforma. O Plag ainda não codifica nem envia vídeo sozinho: a live é enviada pelo app da plataforma (ou por um app de transmissão de tela com o servidor e a chave).</string>
     <string name="stream_key_mic">Mic</string>
     <string name="stream_key_mic_off">Mic mudo</string>
     <string name="stream_key_sound">Som</string>
@@ -1829,7 +1829,7 @@
     <string name="stream_live_off">Modo Live desligado</string>
     <string name="stream_live_desc">Mantém o FPS no máximo em 60 (o codificador de vídeo do celular acompanha bem), o clock estável, os chunks leves e o cache de shaders maior. O jogo também mantém a velocidade enquanto o app da live está na frente. Ao desligar, o modo que você tinha volta.</string>
     <string name="stream_steps_title">Como fazer a live</string>
-    <string name="stream_steps">1. Ligue o Modo Live.\n2. Abra o app da plataforma (botão nos cartões) e comece a compartilhar a tela com o som do jogo.\n3. Volte para o Tokito e abra o jogo.\n4. Para falar, entre numa call do Discord ou use um mod de voz no jogo (abaixo).</string>
+    <string name="stream_steps">1. Ligue o Modo Live.\n2. Abra o app da plataforma (botão nos cartões) e comece a compartilhar a tela com o som do jogo.\n3. Volte para o Plag e abra o jogo.\n4. Para falar, entre numa call do Discord ou use um mod de voz no jogo (abaixo).</string>
     <string name="stream_tips_title">Dicas para uma live leve</string>
     <string name="stream_tips">• Feche os outros apps antes de começar.\n• Prefira Wi-Fi de 5 GHz ou 4G/5G estável: o upload importa mais que o download.\n• Distância de renderização de 6 a 8 chunks e shaders leves (ou nenhum): a live e o jogo dividem o mesmo chip.\n• Se o celular esquentar, baixe o FPS (de 60 para 45) ou o bitrate da live.\n• Use a tela preta quando você não precisa olhar o celular (não use se a sua live captura a tela).</string>
     <string name="stream_twitch">Twitch</string>
@@ -1847,10 +1847,10 @@
     <string name="stream_copy_server">Copiar servidor</string>
     <string name="stream_copied">Servidor copiado</string>
     <string name="stream_voice_title">Falar enquanto joga</string>
-    <string name="stream_voice_discord">Call do Discord: o jeito mais seguro. Entre na call pelo app do Discord, volte para o Tokito e abra o jogo; a call continua rodando em segundo plano e você ouve os amigos enquanto joga.</string>
+    <string name="stream_voice_discord">Call do Discord: o jeito mais seguro. Entre na call pelo app do Discord, volte para o Plag e abra o jogo; a call continua rodando em segundo plano e você ouve os amigos enquanto joga.</string>
     <string name="stream_open_discord">Abrir o Discord</string>
-    <string name="stream_mic_ok">Microfone liberado para o Tokito.</string>
-    <string name="stream_mic_no">Microfone ainda não liberado para o Tokito (os mods de voz do jogo precisam).</string>
+    <string name="stream_mic_ok">Microfone liberado para o Plag.</string>
+    <string name="stream_mic_no">Microfone ainda não liberado para o Plag (os mods de voz do jogo precisam).</string>
     <string name="stream_mic_allow">Liberar o microfone</string>
     <string name="stream_voice_ingame">Voz no jogo: mods de chat de voz (como o Simple Voice Chat) precisam do mod no jogo e no servidor, e o microfone do celular precisa funcionar dentro do jogo. Isso depende do mod e do seu celular, então teste antes da live.</string>
     <string name="stream_find_voice_mod">Procurar um mod de voz</string>
@@ -1868,7 +1868,7 @@
     <string name="tokito_bench_floor_new">O limite não cai abaixo de 60 FPS no seu celular.</string>
     <string name="tokito_bench_floor_old">Celular de 2020 ou antes: o limite pode cair abaixo de 60 FPS, e você é avisado quando o celular estiver em perigo.</string>
     <string name="tokito_bench_scale">Vermelho: menos de 60 FPS. Amarelo: 60 ou mais. Verde: 100 ou mais. Arco-íris: 200 ou mais.</string>
-    <string name="tokito_sheet_title">Menu Tokito</string>
+    <string name="tokito_sheet_title">Menu Plag</string>
     <string name="tokito_sheet_modes">Modos de otimização</string>
     <string name="tokito_sheet_actions">Ações rápidas</string>
     <string name="tokito_sheet_more">Mais opções</string>
@@ -1903,7 +1903,7 @@
     <string name="account_type_tokiauth">TokiAuth · Ativa</string>
     <string name="account_tokiauth_menu_title">TokiAuth</string>
     <string name="account_tokiauth_create_account">Criar uma conta TokiAuth</string>
-    <string name="account_tokiauth_info">O TokiAuth é a conta própria do Tokito Launcher. Ela tem senha, guardada neste aparelho só como hash, e a senha é pedida antes de abrir o jogo (uma vez cada vez que o launcher abre). É uma conta do tipo offline, então servidores que verificam o login online (premium) não a aceitam. Você pode dar uma skin a ela na biblioteca de Skins. Site da conta: tokitolauncher.base44.app.</string>
+    <string name="account_tokiauth_info">O TokiAuth é a conta própria do Plag Launcher. Ela tem senha, guardada neste aparelho só como hash, e a senha é pedida antes de abrir o jogo (uma vez cada vez que o launcher abre). É uma conta do tipo offline, então servidores que verificam o login online (premium) não a aceitam. Você pode dar uma skin a ela na biblioteca de Skins. Site da conta: tokitolauncher.base44.app.</string>
     <string name="tokiauth_password_label">Senha</string>
     <string name="tokiauth_password_confirm">Repita a senha</string>
     <string name="tokiauth_password_current">Senha atual</string>
@@ -1935,7 +1935,7 @@
     <string name="home_item_news_desc">As novidades desta versão.</string>
     <string name="home_item_stream_desc">Teclas do microfone, do som, da tela preta, do Discord e dos apps de live.</string>
     <string name="home_item_chat_desc">Converse com os seus amigos, aqui e dentro do jogo.</string>
-    <string name="home_item_discord_desc">Abre o servidor do Tokito no Discord.</string>
+    <string name="home_item_discord_desc">Abre o servidor do Plag no Discord.</string>
     <string name="home_item_cards_desc">A grade com as suas versões e servidores.</string>
     <string name="home_edit_show_all">Mostrar tudo</string>
     <string name="home_edit_hide_all">Esconder tudo</string>
@@ -2004,12 +2004,18 @@
     <string name="tokito_whatsnew_close">Entendi</string>
     <string name="tokito_whatsnew_share">Compartilhar</string>
     <string name="tokito_whatsnew_share_chooser">Avisar outros jogadores</string>
-    <string name="tokito_whatsnew_body">• O Tokito Preview t0.0.1 é a versão de teste: instala ao lado do Tokito Launcher estável e pode ter bugs.\n• Os modos de otimização agora trabalham no launcher, não dentro do jogo: limitador de FPS de 10 em 10 que desce quando o celular esquenta, benchmark do aparelho, tela no mesmo Hz do FPS, nada escrito nas opções do jogo.\n• Survival: calibra o FPS e cai para 10 FPS em segundo plano. Brutal: tudo mais chunks leves e rápidas (JVM ajustada contra travadas quando uma chunk carrega).\n• Puxe para baixo a aba no canto superior direito da tela inicial: Principais coisas e pop-ups.\n• Skins: nova categoria Pesquisar (ache a skin de um jogador pelo nome) e filtro na sua biblioteca.\n• O TokiAuth agora tem senha (pedida antes de abrir o jogo) e link para o site do TokiAuth.\n• Troca de telas mais rápida e animação de abertura mais curta.\n• Criadores: Claude, pedznb.</string>
-    <string name="tokito_announce_text">O Tokito Preview %1$s (versão de teste) chegou! Novidades: modos de otimização que trabalham no launcher (FPS de 10 em 10, calor e benchmark), gaveta de puxar para baixo com Principais coisas e pop-ups, pesquisa de skins e senha no TokiAuth. Criadores: Claude, pedznb.</string>
+    <string name="tokito_whatsnew_body">• O Plag Launcher junta o Tokito Launcher e o Tokito Preview num app só, com nome e ícone próprios.\n• Visual novo liquid glass em preto, branco e cinza, com fundo em vídeo.\n• Núcleo: as logos dos outros launchers do celular e do PC (achadas pelos arquivos) num lugar só.\n• Tudo do Tokito Preview: modos de otimização, painel de Stream, mini wallpapers, TokiAuth e mais.</string>
+    <string name="tokito_announce_text">O Plag Launcher %1$s chegou! Liquid glass em preto, branco e cinza, fundo em vídeo, o Núcleo com as logos dos outros launchers e tudo do Tokito Preview.</string>
     <string name="tokito_notice_update_available">Nova versão disponível: %1$s</string>
-    <string name="tokito_notice_default_title">Aviso do Tokito Launcher</string>
+    <string name="tokito_notice_default_title">Aviso do Plag Launcher</string>
     <string name="tokito_notice_open">Abrir link</string>
-    <string name="tokito_creators_text">Criadores do Tokito Launcher, uma versão não oficial modificada do Zalith Launcher 2.</string>
+    <string name="tokito_creators_text">Criadores do Plag Launcher, uma versão não oficial modificada do Zalith Launcher 2.</string>
     <string name="tokito_creators_line">Criadores: Claude, pedznb</string>
     <!-- Tokito Launcher 0.11.4 end -->
+    <!-- Plag Launcher r0.0.1 begin -->
+    <string name="theme_color_plag">Plag</string>
+    <string name="tokito_glass_mono">Plag</string>
+    <string name="tokito_wp_plag_cave">Caverna de cristais (vídeo)</string>
+    <string name="tokito_wp_plag_natal">Natal Plag</string>
+    <!-- Plag Launcher r0.0.1 end -->
 </resources>

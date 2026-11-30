@@ -20,6 +20,8 @@ val launcherAPPName = project.findProperty("launcher_app_name") as? String ?: er
 val launcherName = project.findProperty("launcher_name") as? String ?: error("The \"launcher_name\" property is not set in gradle.properties.")
 val launcherShortName = project.findProperty("launcher_short_name") as? String ?: error("The \"launcher_short_name\" property is not set in gradle.properties.")
 val launcherUrl = project.findProperty("url_home") as? String ?: error("The \"url_home\" property is not set in gradle.properties.")
+//Plag Launcher: "plag" (default of this branch) or "tokito": decides the look and the defaults of the build (see tokito/Brand.kt)
+val launcherBrand = project.findProperty("launcher_brand") as? String ?: "tokito"
 
 val launcherVersionCode = (project.findProperty("launcher_version_code") as? String)?.toIntOrNull() ?: error("The \"launcher_version_code\" property is not set as an integer in gradle.properties.")
 val launcherVersionName = project.findProperty("launcher_version_name") as? String ?: error("The \"launcher_version_name\" property is not set in gradle.properties.")
@@ -139,6 +141,7 @@ android {
         versionCode = launcherVersionCode
         versionName = launcherVersionName
         manifestPlaceholders["launcher_name"] = launcherAPPName
+        buildConfigField("String", "BRAND", "\"$launcherBrand\"")
     }
 
     buildTypes {

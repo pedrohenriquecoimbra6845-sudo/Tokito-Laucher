@@ -41,6 +41,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.movtery.guide.GuideHost
 import com.movtery.petlib.PetGazeRouter
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.tokito.Brand
 import com.movtery.zalithlauncher.tokito.TokiAuthLicense
 import com.movtery.zalithlauncher.context.COPY_LABEL_LINK
 import com.movtery.zalithlauncher.coroutine.Task
@@ -84,6 +85,7 @@ import com.movtery.zalithlauncher.ui.screens.main.MainScreen
 import com.movtery.zalithlauncher.ui.screens.main.crashlogs.LogShareMenu
 import com.movtery.zalithlauncher.ui.screens.main.crashlogs.LogShareMenuOperation
 import com.movtery.zalithlauncher.ui.screens.main.crashlogs.ShareLinkOperation
+import com.movtery.zalithlauncher.ui.theme.LauncherWallpaper
 import com.movtery.zalithlauncher.ui.theme.ZalithLauncherTheme
 import com.movtery.zalithlauncher.ui.theme.festivals.FestivalEffects
 import com.movtery.zalithlauncher.ui.theme.festivals.FestivalTapObserver
@@ -227,6 +229,16 @@ class MainActivity : BaseAppCompatActivity() {
         //加载插件
         PluginLoader.loadAllPlugins(this, false)
         refreshData()
+
+        //Plag Launcher: the first start puts the default video background (the crystal cave); done only once
+        if (Brand.isPlag && !AllSettings.plagDefaultsApplied.getValue()) {
+            lifecycleScope.launch {
+                runCatching {
+                    backgroundViewModel.importWallpaper(this@MainActivity, LauncherWallpaper.PLAG_CAVE)
+                }.onFailure { Logger.warning("PlagDefaults", "Failed to put the default background!", it) }
+                AllSettings.plagDefaultsApplied.save(true)
+            }
+        }
 
         //注册文件管理器事件监听
         fmEventRegistrar = FileManagerEventRegistrar(this, ::onFileManagerEvent).also { it.start() }

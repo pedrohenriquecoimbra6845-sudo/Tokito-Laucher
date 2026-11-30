@@ -56,12 +56,10 @@ data class TokitoNotice(
  * and only while the repository is public.
  */
 object TokitoNotices {
-    /** Tokito Preview (version name "t0.0.1") reads the file of its own branch, so it never gets the notices of the stable version */
-    private val isPreview: Boolean = com.movtery.zalithlauncher.BuildConfig.APPLICATION_ID.endsWith(".preview")
-
+    /** Each app reads the file of its own branch (main, preview or plag), so it never gets the notices of another one */
     val NOTICE_URL: String =
         "https://raw.githubusercontent.com/pedrohenriquecoimbra6845-sudo/Tokito-Laucher/" +
-            (if (isPreview) "preview" else "main") + "/tokito-update.json"
+            Brand.updateBranch + "/tokito-update.json"
 
     private const val CHECK_INTERVAL_MS = 6L * 60L * 60L * 1000L
 

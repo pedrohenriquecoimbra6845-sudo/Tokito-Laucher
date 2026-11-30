@@ -36,6 +36,10 @@ enum class ColorThemeType {
      */
     TOKITO,
     /**
+     * Plag Launcher default: black, white and gray, no hue at all
+     */
+    PLAG,
+    /**
      * Original cyan theme (previous default)
      */
     POLYJAV,

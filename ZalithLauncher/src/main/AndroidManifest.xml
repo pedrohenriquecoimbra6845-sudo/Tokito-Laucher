@@ -70,6 +70,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tokito" android:host="tokiauth" />
                 <data android:scheme="tokitopreview" android:host="tokiauth" />
+                <data android:scheme="plag" android:host="tokiauth" />
             </intent-filter>
         </activity-alias>
 

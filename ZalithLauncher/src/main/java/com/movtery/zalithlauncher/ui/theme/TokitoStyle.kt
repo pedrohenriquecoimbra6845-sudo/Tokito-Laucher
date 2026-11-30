@@ -66,6 +66,10 @@ enum class LauncherWallpaper(
     /** false: the image belongs to a style (Liquid Glass modes) and is not listed in the wallpaper picker */
     val inPicker: Boolean = true
 ) {
+    //Plag Launcher: the default video background (crystal cave) and the Christmas wallpaper
+    PLAG_CAVE("plag_cave", R.raw.wp_plag_cave, R.drawable.wpt_plag_cave, R.string.tokito_wp_plag_cave),
+    PLAG_NATAL("plag_natal", R.raw.wp_plag_natal, R.drawable.wpt_plag_natal, R.string.tokito_wp_plag_natal),
+
     SAKURA("sakura", R.raw.wp_sakura, R.drawable.wpt_sakura, R.string.tokito_wp_sakura),
     NEON("neon", R.raw.wp_neon, R.drawable.wpt_neon, R.string.tokito_wp_neon),
     GLASS("glass", R.raw.wp_glass, R.drawable.wpt_glass, R.string.tokito_wp_glass),
@@ -95,6 +99,8 @@ enum class LauncherWallpaper(
  * and Frio (cold, ice blue glass).
  */
 enum class GlassMode(@StringRes val nameRes: Int) {
+    /** Plag Launcher: black, white and gray glass over the video background (always in the dark theme) */
+    MONO(R.string.tokito_glass_mono),
     NORMAL(R.string.tokito_glass_normal),
     LIGHT(R.string.tokito_glass_light),
     COLD(R.string.tokito_glass_cold)
@@ -127,6 +133,7 @@ enum class LauncherStyle(
     /** Wallpaper that goes with the style; Liquid Glass has one for each of its [GlassMode]s */
     fun wallpaperFor(mode: GlassMode): LauncherWallpaper? = when {
         this == LIQUID_GLASS -> when (mode) {
+            GlassMode.MONO -> LauncherWallpaper.PLAG_CAVE
             GlassMode.NORMAL -> LauncherWallpaper.GLASS
             GlassMode.LIGHT -> LauncherWallpaper.GLASS_LIGHT
             GlassMode.COLD -> LauncherWallpaper.GLASS_COLD
@@ -339,6 +346,7 @@ internal fun LauncherStyle.ownPalette(
     LauncherStyle.NEON -> if (darkTheme) neonDark else null
     LauncherStyle.MINECRAFT -> if (darkTheme) minecraftDark else null
     LauncherStyle.LIQUID_GLASS -> when (mode) {
+        GlassMode.MONO -> glassMono
         GlassMode.NORMAL -> null
         GlassMode.LIGHT -> glassLight
         GlassMode.COLD -> glassCold
@@ -353,7 +361,7 @@ internal fun LauncherStyle.ownPalette(
 fun forcedDarkTheme(style: LauncherStyle, mode: GlassMode): Boolean? = when {
     style != LauncherStyle.LIQUID_GLASS -> null
     mode == GlassMode.LIGHT -> false
-    mode == GlassMode.COLD -> true
+    mode == GlassMode.COLD || mode == GlassMode.MONO -> true
     else -> null
 }
 
@@ -380,6 +388,21 @@ private val IceWhite = Color(0xFFD6F1FF)
 private val SlateEdge = Color(0xFF55607A)
 
 private fun glassLook(mode: GlassMode): GlassLook = when (mode) {
+    GlassMode.MONO -> GlassLook(
+        veil = Color.White,
+        veilTop = 0.16f, veilMid = 0.06f, veilBottom = 0.02f,
+        solidAlpha = 0.78f,
+        rim = listOf(
+            Color.White.copy(alpha = 0.90f), Color.White.copy(alpha = 0.08f),
+            Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0.55f)
+        ),
+        band = Color.White.copy(alpha = 0.045f),
+        glint = Color.White.copy(alpha = 0.60f),
+        //no color at all in the fringe: only white and gray
+        fringeA = Color(0xFFFFFFFF).copy(alpha = 0.16f),
+        fringeB = Color(0xFFBDBDBD).copy(alpha = 0.16f)
+    )
+
     GlassMode.NORMAL -> GlassLook(
         veil = Color.White,
         veilTop = 0.22f, veilMid = 0.08f, veilBottom = 0.03f,
@@ -626,6 +649,7 @@ suspend fun applyLauncherStylePreset(
 ) {
     when (style) {
         LauncherStyle.LIQUID_GLASS -> when (mode) {
+            GlassMode.MONO -> setBackgroundLook(opacity = 34, blur = 20, type = BackgroundBlur.Foreground)
             GlassMode.LIGHT -> setBackgroundLook(opacity = 46, blur = 16, type = BackgroundBlur.Foreground)
             else -> setBackgroundLook(opacity = 40, blur = 18, type = BackgroundBlur.Foreground)
         }

@@ -45,6 +45,7 @@ import com.movtery.zalithlauncher.ui.control.gamepad.JoystickMode
 import com.movtery.zalithlauncher.ui.control.mouse.CENTER_HOTSPOT
 import com.movtery.zalithlauncher.ui.control.mouse.CursorHotspot
 import com.movtery.zalithlauncher.ui.control.mouse.LEFT_TOP_HOTSPOT
+import com.movtery.zalithlauncher.tokito.Brand
 import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import com.movtery.zalithlauncher.ui.theme.GlassMode
 import com.movtery.zalithlauncher.ui.theme.LauncherStyle
@@ -381,15 +382,15 @@ object AllSettings : SettingsRegistry() {
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
-        //Tokito Launcher: plum/pink/purple theme by default on every Android version
-        ColorThemeType.TOKITO
+        //Tokito Launcher: plum/pink/purple theme by default on every Android version; Plag Launcher: black, white and gray
+        if (Brand.isPlag) ColorThemeType.PLAG else ColorThemeType.TOKITO
     )
 
     /**
      * Tokito Launcher: visual style of the launcher
      * (Tokito, Liquid Glass, Transparent, Neon, Minecraft or Zalith)
      */
-    val launcherStyle = enumSetting("launcherStyle", LauncherStyle.TOKITO)
+    val launcherStyle = enumSetting("launcherStyle", if (Brand.isPlag) LauncherStyle.LIQUID_GLASS else LauncherStyle.TOKITO)
 
     /**
      * Tokito Launcher: the old on/off PVP switch of 0.11.3. Only kept so the choice is moved to
@@ -506,9 +507,14 @@ object AllSettings : SettingsRegistry() {
     val launcherWallpaperManual = boolSetting("launcherWallpaperManual", false)
 
     /**
+     * Plag Launcher: the first start already put the default video background (done only once)
+     */
+    val plagDefaultsApplied = boolSetting("plagDefaultsApplied", false)
+
+    /**
      * Tokito Launcher: colors of the Liquid Glass style (Normal, Leve or Frio)
      */
-    val liquidGlassMode = enumSetting("liquidGlassMode", GlassMode.NORMAL)
+    val liquidGlassMode = enumSetting("liquidGlassMode", if (Brand.isPlag) GlassMode.MONO else GlassMode.NORMAL)
 
     /**
      * Tokito Launcher: the grid of the home screen moves. Turn it off for a calmer, lighter home screen.
@@ -651,7 +657,7 @@ object AllSettings : SettingsRegistry() {
     /**
      * 启动器背景元素不透明度
      */
-    val launcherBackgroundOpacity = intSetting("launcherBackgroundOpacity", 80, 20..100)
+    val launcherBackgroundOpacity = intSetting("launcherBackgroundOpacity", if (Brand.isPlag) 34 else 80, 20..100)
 
     /**
      * 启动器视频背景音量
@@ -661,12 +667,12 @@ object AllSettings : SettingsRegistry() {
     /**
      * 启动器背景模糊效果
      */
-    val backgroundBlur = intSetting("backgroundBlur", 0, 0..40)
+    val backgroundBlur = intSetting("backgroundBlur", if (Brand.isPlag) 20 else 0, 0..40)
 
     /**
      * 启动器背景模糊效果类型
      */
-    val backgroundBlurType = enumSetting("backgroundBlurType", BackgroundBlur.Background)
+    val backgroundBlurType = enumSetting("backgroundBlurType", if (Brand.isPlag) BackgroundBlur.Foreground else BackgroundBlur.Background)
 
     /**
      * 启动器上次检查更新时，用户选择忽略的版本号

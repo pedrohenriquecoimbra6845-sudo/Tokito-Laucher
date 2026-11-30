@@ -142,6 +142,17 @@ private fun buttonLook(style: LauncherStyle, mode: GlassMode, c: ColorScheme): B
     val corner = style.buttonCornerDp.toFloat()
     return when (style) {
         LauncherStyle.LIQUID_GLASS -> when (mode) {
+            GlassMode.MONO -> ButtonLook(
+                background = Color.Black.copy(alpha = 0.40f),
+                pressedBackground = Color.White.copy(alpha = 0.34f),
+                content = Color.White,
+                pressedContent = Color.White,
+                borderWidth = 1,
+                border = Color.White.copy(alpha = 0.60f),
+                pressedBorder = Color.White,
+                corner = corner
+            )
+
             GlassMode.NORMAL -> ButtonLook(
                 background = Color.White.copy(alpha = 0.16f),
                 pressedBackground = Color.White.copy(alpha = 0.34f),
@@ -230,6 +241,16 @@ private fun joystickLook(
     original: JoystickStyle.StyleConfig
 ): JoystickStyle.StyleConfig = when (style) {
     LauncherStyle.LIQUID_GLASS -> when (mode) {
+        GlassMode.MONO -> original.copy(
+            backgroundColor = Color.Black.copy(alpha = 0.34f),
+            joystickColor = Color.White.copy(alpha = 0.70f),
+            joystickCanLockColor = Color(0xFFBDBDBD).copy(alpha = 0.85f),
+            joystickLockedColor = Color(0xFFE0E0E0).copy(alpha = 0.90f),
+            lockMarkColor = Color.White,
+            borderWidthRatio = 2,
+            borderColor = Color.White.copy(alpha = 0.60f)
+        )
+
         GlassMode.NORMAL -> original.copy(
             backgroundColor = Color.White.copy(alpha = 0.14f),
             joystickColor = Color.White.copy(alpha = 0.55f),

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import com.movtery.zalithlauncher.BuildConfig
+import com.movtery.zalithlauncher.tokito.Brand
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.components.InstallableItem
@@ -166,7 +167,7 @@ private fun LoadingScreen(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "v" + BuildConfig.VERSION_NAME.substringBefore("-"),
+                            text = Brand.versionLabel,
                             style = MaterialTheme.typography.labelMedium
                         )
                     }

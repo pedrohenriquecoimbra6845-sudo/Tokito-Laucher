@@ -43,6 +43,7 @@ import com.movtery.zalithlauncher.game.multirt.RuntimesManager
 import com.movtery.zalithlauncher.game.plugin.Plugin
 import com.movtery.zalithlauncher.game.plugin.driver.DriverPluginManager
 import com.movtery.zalithlauncher.tokito.TokitoDriverGuard
+import com.movtery.zalithlauncher.tokito.TokitoRestart
 import com.movtery.zalithlauncher.game.plugin.renderer.RendererPluginManager
 import com.movtery.zalithlauncher.game.renderer.ConfigurableRenderer
 import com.movtery.zalithlauncher.game.renderer.RendererLaunchConfig
@@ -232,6 +233,10 @@ class GameLauncher(
 
         //Tokito: a custom driver that kept the game from opening several times in a row is set aside
         envMap["DRIVER_PATH"] = TokitoDriverGuard.begin(DriverPluginManager.getDriver(version.getDriver())).path
+
+        //Tokito Launcher: the file that asks the game to close by itself (see TokitoRestart); a stale one is removed
+        TokitoRestart.clearFlag()
+        envMap["TOKITO_CLOSE_FLAG"] = TokitoRestart.flagFile().absolutePath
 
         checkAndUsedJSPH(envMap, runtime)
         version.getVersionInfo()?.loaderInfos?.forEach { info ->

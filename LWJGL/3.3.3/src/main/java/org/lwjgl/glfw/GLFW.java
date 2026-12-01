@@ -1277,11 +1277,33 @@ public class GLFW
 
     public static void glfwSetWindowIcon(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWimage const *") GLFWImage.Buffer images) {}
 
+    // Tokito Launcher: the launcher can ask the game to close by itself (to open it again after a mod was installed).
+    // It creates the file named by the environment variable TOKITO_CLOSE_FLAG; the next poll below marks every window
+    // as "should close", so Minecraft stops the way it does when the window is closed: the world is saved.
+    private static final String TOKITO_CLOSE_FLAG = System.getenv("TOKITO_CLOSE_FLAG");
+    private static long mTokitoNextCheck = 0L;
+    private static boolean mTokitoCloseSent = false;
+
+    private static void tokitoCheckCloseFlag() {
+        if (mTokitoCloseSent || TOKITO_CLOSE_FLAG == null || TOKITO_CLOSE_FLAG.isEmpty()) return;
+        long now = System.nanoTime();
+        if (now < mTokitoNextCheck) return;
+        mTokitoNextCheck = now + 300000000L;
+        try {
+            if (new java.io.File(TOKITO_CLOSE_FLAG).exists()) {
+                mTokitoCloseSent = true;
+                for (GLFWWindowProperties win : mGLFWWindowMap.values()) win.shouldClose = true;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static void glfwPollEvents() {
         if (!mGLFWIsInputReady) {
             mGLFWIsInputReady = true;
             CallbackBridge.nativeSetInputReady(true);
         }
+        tokitoCheckCloseFlag();
         // During interactions with UI elements, Minecraft likes to update the screen as events related to those inputs arrive.
         // This leads to calls to glfwPollEvents within glfwPollEvents, which is not good for our queue system.
         // Prevent these with this code.

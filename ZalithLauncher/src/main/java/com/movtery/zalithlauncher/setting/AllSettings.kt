@@ -574,6 +574,36 @@ object AllSettings : SettingsRegistry() {
     val homeMiniWallpaperTallFile = stringSetting("homeMiniWallpaperTallFile", "")
 
     /**
+     * Tokito Launcher: the menu music (original songs made for the launcher) plays in the launcher and in the game menu
+     */
+    val menuMusicEnabled = boolSetting("menuMusicEnabled", true)
+
+    /**
+     * Tokito Launcher: volume of the menu music
+     */
+    val menuMusicVolume = intSetting("menuMusicVolume", 55, 0..100)
+
+    /**
+     * Tokito Launcher: the game menu plays the music while it is open
+     */
+    val menuMusicInGame = boolSetting("menuMusicInGame", true)
+
+    /**
+     * Tokito Launcher: the music keeps playing after the game menu is closed (it only stops when the player pauses it)
+     */
+    val menuMusicKeepPlaying = boolSetting("menuMusicKeepPlaying", false)
+
+    /**
+     * Tokito Launcher: music player, shuffle
+     */
+    val menuMusicShuffle = boolSetting("menuMusicShuffle", false)
+
+    /**
+     * Tokito Launcher: music player, repeat (0 off, 1 all, 2 the same song)
+     */
+    val menuMusicRepeat = intSetting("menuMusicRepeat", 1, 0..2)
+
+    /**
      * Tokito Launcher: the Mini Wallpaper greets the player ("Bem-vindo", the time of the day and a warrior phrase)
      */
     val homeGreeting = boolSetting("homeGreeting", true)

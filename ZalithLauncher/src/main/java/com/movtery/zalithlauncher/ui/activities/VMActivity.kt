@@ -98,6 +98,7 @@ import com.movtery.zalithlauncher.bridge.FliteTts
 import com.movtery.zalithlauncher.bridge.LoggerBridge
 import com.movtery.zalithlauncher.tokito.TokitoBoot
 import com.movtery.zalithlauncher.tokito.TokitoLogHub
+import com.movtery.zalithlauncher.tokito.TokitoRestart
 import com.movtery.zalithlauncher.bridge.ZLBridge
 import com.movtery.zalithlauncher.bridge.ZLBridgeStates
 import com.movtery.zalithlauncher.coroutine.DataBridge
@@ -472,7 +473,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             gamepadViewModel = gamepadViewModel,
             exitListener = { exitCode: Int, isSignal: Boolean ->
                 stopAllService()
-                if (exitCode != 0) {
+                if (TokitoRestart.closing) {
+                    //Tokito Launcher: the game was closed on purpose, to open it again
+                    TokitoRestart.restartNow(this@VMActivity)
+                } else if (exitCode != 0) {
                     val logPath = withLauncher {
                         getLogFile().absolutePath
                     }

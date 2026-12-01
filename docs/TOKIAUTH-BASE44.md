@@ -1,14 +1,22 @@
 # TokiAuth Original: compra pelo site (Base44)
 
-O jogo **não pede mais para colar chave**. A compra termina no site do Tokito
-(`https://tokitolauncher.base44.app`), que **assina a licença e traz o jogador de volta pro jogo**.
-A conta vira **Original** sozinha.
+O jogo **não pede mais para colar chave**. A compra termina no site (`https://tokitolauncher.base44.app`),
+que **assina a licença e traz o jogador de volta pro jogo**. A conta vira **Original** sozinha.
 
 ```
-Tokito Launcher ── botão "Comprar" ──▶ site (Base44) ── pagamento ──▶ backend assina a licença
-        ▲                                                                   │
-        └──────────── tokito://tokiauth/activate?license=TKA1... ◀──────────┘
+Plag Launcher ── botão "Comprar" ──▶ site (Base44) ── pagamento ──▶ backend assina a licença
+      ▲                                                                   │
+      └──────────── plag://tokiauth/activate?license=TKA1... ◀────────────┘
 ```
+
+## 0. O que falta para funcionar (3 passos)
+
+1. **Chave da loja** (arquivo `TOKIAUTH_SHOP_KEY.pem`, enviado no chat): no Base44, abra o app da loja →
+   **Settings / Secrets** (segredos do backend) → crie o segredo **`TOKIAUTH_SHOP_KEY`** e cole o conteúdo inteiro do
+   arquivo (da linha `-----BEGIN PRIVATE KEY-----` até `-----END PRIVATE KEY-----`).
+   Ela fica **só no Base44**, nunca no GitHub e nunca no navegador.
+2. **Prompt**: cole o texto da seção 4 no chat do Base44 e deixe ele montar as páginas e a função.
+3. **Teste sem pagar** (seção 5) e depois um pagamento real de R$ 3.
 
 ## 1. O que o jogo manda para o site
 
@@ -21,23 +29,25 @@ https://tokitolauncher.base44.app/?player=<nome>&return=<link de volta>&price=3
 | Parâmetro | O que é |
 |-----------|---------|
 | `player`  | nome do jogador (a licença vale só para esse nome, sem diferenciar maiúsculas) |
-| `return`  | link para voltar pro jogo: `tokito://tokiauth/activate` (Tokito Launcher) ou `tokitopreview://tokiauth/activate` (Tokito Preview). **Use exatamente o que veio**, só acrescente `?license=...` |
+| `return`  | link para voltar pro jogo: `plag://tokiauth/activate` (Plag Launcher), `tokito://tokiauth/activate` (Tokito Launcher) ou `tokitopreview://tokiauth/activate` (Tokito Preview). **Use exatamente o que veio**, só acrescente `?license=...` |
 | `price`   | valor em reais (hoje 3) |
 
 ## 2. O que o site precisa fazer
 
-1. Ler `player` e `return` da URL e guardar (por exemplo na sessão ou no pedido).
+1. Ler `player` e `return` da URL e guardar no pedido. **Só aceitar `return` que comece com um dos três links acima**
+   (assim o site não serve para redirecionar o jogador para outro lugar).
 2. Cobrar o jogador (Pix, Stripe etc.).
 3. **Só depois que o servidor confirmar o pagamento** (webhook ou consulta ao provedor), chamar a função de backend `signLicense(player)` (abaixo).
 4. Redirecionar para `return + "?license=" + encodeURIComponent(license)`.
-   Também mostre um botão grande **"Voltar para o Tokito Launcher"** com esse mesmo link (o Chrome às vezes bloqueia redirecionamento automático para um app sem toque do usuário) e a chave em texto para copiar (o jogo ainda aceita colar a chave em "Já tenho uma chave").
+   Também mostre um botão grande **"Voltar para o Plag Launcher"** com esse mesmo link (o Chrome às vezes bloqueia redirecionamento automático para um app sem toque do usuário) e a chave em texto para copiar (o jogo também aceita colar a chave em "Já tenho uma chave").
 
 Nunca assine a licença no navegador nem na página de "sucesso" sem confirmar o pagamento no servidor.
 
 ## 3. Função que assina a licença (backend, Deno / Node 20+)
 
-A chave privada é o segredo **`TOKIAUTH_SHOP_KEY`** (conteúdo do arquivo `tokiauth_shop_private_pkcs8.pem`,
-que começa com `-----BEGIN PRIVATE KEY-----`). **Ela fica só no backend do Base44, nunca no navegador e nunca no GitHub.**
+A chave privada é o segredo **`TOKIAUTH_SHOP_KEY`** (conteúdo do arquivo `.pem`, que começa com
+`-----BEGIN PRIVATE KEY-----`). Esta função foi testada com a chave real: a licença que ela gera passa na mesma
+verificação do app (ECDSA P-256 / SHA-256, assinatura crua de 64 bytes).
 
 ```js
 const b64url = (bytes) =>
@@ -58,22 +68,36 @@ export async function signLicense(player) {
 }
 ```
 
-Formato da licença: `TKA1.<payload em base64url>.<assinatura em base64url>`. O jogo confere a assinatura no aparelho
-(ECDSA P-256 / SHA-256, aceita a assinatura crua de 64 bytes do WebCrypto). A chave do site **só** pode emitir licença
+Formato da licença: `TKA1.<payload em base64url>.<assinatura em base64url>`. A chave do site **só** pode emitir licença
 comum (`"k": "std"`); a licença `admin` só existe com a chave do admin (workflow `tokiauth-license.yml`).
 
 ## 4. Prompt pronto para colar no Base44
 
-> Crie o fluxo de compra do "TokiAuth Original" do Tokito Launcher.
-> A página inicial recebe `?player=<nome>&return=<link>&price=3`. Mostre o nome do jogador (somente leitura) e o preço R$ 3,00 (pagamento único) e um botão "Comprar".
-> Depois que o servidor CONFIRMAR o pagamento, rode uma função de backend que gera a licença com o código `signLicense(player)` da documentação (segredo `TOKIAUTH_SHOP_KEY`), guarde a licença no pedido e redirecione para `return + "?license=" + encodeURIComponent(licença)`.
-> Na página de sucesso mostre também um botão grande "Voltar para o Tokito Launcher" com o mesmo link e a chave em texto com botão de copiar. Se o pagamento falhar, não gere nada.
+> Crie o fluxo de compra do "TokiAuth Original" do Plag Launcher (launcher de Minecraft para Android).
+>
+> **Página inicial**: recebe `?player=<nome>&return=<link>&price=3`. Só aceite um `return` que comece com `plag://tokiauth/activate`, `tokito://tokiauth/activate` ou `tokitopreview://tokiauth/activate`; se for outro, mostre um erro e não deixe comprar. Mostre o nome do jogador (somente leitura), o preço R$ 3,00 (pagamento único) e o botão "Comprar". Ao clicar, crie um Pedido (entidade Order com player, returnUrl, status = "pendente", license vazio) e inicie o pagamento (Stripe, com Pix se estiver disponível).
+>
+> **Confirmação**: só marque o Pedido como "pago" no BACKEND, depois que o servidor confirmar o pagamento (webhook ou consulta ao provedor). Nunca confie na página de sucesso do navegador.
+>
+> **Função de backend `getLicense(orderId)`**: se o Pedido estiver "pago" e ainda sem licença, gere a licença com o código `signLicense(player)` abaixo (usa o segredo `TOKIAUTH_SHOP_KEY`, que eu já cadastrei), guarde no Pedido e devolva; se já tiver licença, devolva a mesma; se não estiver pago, responda 403.
+>
+> **Página de sucesso**: chame `getLicense`, mostre um botão grande "Voltar para o Plag Launcher" com o link `returnUrl + "?license=" + encodeURIComponent(licença)`, tente abrir esse link automaticamente e mostre também a chave em texto com um botão de copiar. Se o pagamento falhar, não gere nada.
+>
 > Nunca assine a licença no navegador e nunca mostre o segredo.
+>
+> Código de `signLicense` (use exatamente este):
+> ```js
+> (cole aqui o código da seção 3)
+> ```
 
 ## 5. Testar sem pagar
 
-Com a chave do site é possível gerar uma licença de teste para um nome qualquer, abrir no celular
-`tokito://tokiauth/activate?license=TKA1...` e ver a conta daquele nome virar Original.
+1. No Plag Launcher: **Conta → TokiAuth → Já tenho uma chave**, cole a licença de teste (enviada no chat) com a conta
+   chamada **TesteToki**. A conta deve virar **Original**.
+2. Para testar o caminho de volta do site: abra no celular `plag://tokiauth/activate?license=<licença>`; o Plag deve abrir
+   e ativar a conta daquele nome.
+3. Depois de montar o site, faça uma compra real de R$ 3 com um nome de teste e confira que o botão
+   "Voltar para o Plag Launcher" abre o app.
 
 ## 6. Limites honestos
 

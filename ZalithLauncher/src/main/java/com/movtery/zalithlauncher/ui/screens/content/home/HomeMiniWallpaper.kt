@@ -551,7 +551,7 @@ private fun loadMiniWallpaper(
     maxSide: Int
 ): ImageBitmap? {
     val custom = TokitoHomeMedia.fileOf(fileName)
-    val ready = LauncherWallpaper.fromId(id)?.takeIf { it.inPicker } ?: fallback
+    val ready = LauncherWallpaper.fromId(id)?.takeIf { it.listed && !it.video } ?: fallback
     return try {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         openWallpaper(context, custom, ready)?.use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -663,7 +663,7 @@ fun HomeMiniWallpaperDialog(onDismiss: () -> Unit) {
                         .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    LauncherWallpaper.entries.filter { it.inPicker }.forEach { wallpaper ->
+                    LauncherWallpaper.entries.filter { it.listed && !it.video }.forEach { wallpaper ->
                         val selected = fileName.isEmpty() &&
                                 (readyId == wallpaper.id || (readyId.isEmpty() && wallpaper == slot.fallback))
                         val tile = RoundedCornerShape(12.dp)

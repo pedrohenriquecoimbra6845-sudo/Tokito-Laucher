@@ -94,6 +94,7 @@ import com.movtery.zalithlauncher.ui.components.TokitoSkinsDialog
 import com.movtery.zalithlauncher.ui.guide.GuideKeys
 import com.movtery.zalithlauncher.ui.screens.content.elements.CommonVersionInfoLayout
 import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
+import com.movtery.zalithlauncher.ui.screens.content.elements.ProfileAvatar
 import com.movtery.zalithlauncher.ui.theme.LauncherStyle
 import com.movtery.zalithlauncher.ui.theme.tokitoButtonFrame
 import com.movtery.zalithlauncher.ui.theme.tokitoPanel
@@ -331,7 +332,7 @@ private fun TokitoPlayerChip(
         horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)
     ) {
         if (account != null) {
-            PlayerFace(
+            ProfileAvatar(
                 account = account,
                 avatarSize = 22.dp
             )

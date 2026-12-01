@@ -64,10 +64,12 @@ enum class LauncherWallpaper(
     @DrawableRes val thumbRes: Int,
     @StringRes val nameRes: Int,
     /** false: the image belongs to a style (Liquid Glass modes) and is not listed in the wallpaper picker */
-    val inPicker: Boolean = true
+    val inPicker: Boolean = true,
+    /** true: the raw file is a video (it can be the background, but not an image of a mini wallpaper) */
+    val video: Boolean = false
 ) {
     //Plag Launcher: the default video background (crystal cave) and the Christmas wallpaper
-    PLAG_CAVE("plag_cave", R.raw.wp_plag_cave, R.drawable.wpt_plag_cave, R.string.tokito_wp_plag_cave),
+    PLAG_CAVE("plag_cave", R.raw.wp_plag_cave, R.drawable.wpt_plag_cave, R.string.tokito_wp_plag_cave, video = true),
     PLAG_NATAL("plag_natal", R.raw.wp_plag_natal, R.drawable.wpt_plag_natal, R.string.tokito_wp_plag_natal),
 
     SAKURA("sakura", R.raw.wp_sakura, R.drawable.wpt_sakura, R.string.tokito_wp_sakura),
@@ -88,6 +90,10 @@ enum class LauncherWallpaper(
         "glass_cold", R.raw.wp_glass_cold, R.drawable.wpt_glass_cold,
         R.string.tokito_wp_glass_cold, inPicker = false
     );
+
+    /** Shown in the pickers: not hidden by a style, and the Christmas wallpaper only after its launch day */
+    val listed: Boolean
+        get() = inPicker && (this != PLAG_NATAL || com.movtery.zalithlauncher.tokito.PlagSeason.natalWallpaperOn())
 
     companion object {
         fun fromId(id: String): LauncherWallpaper? = entries.firstOrNull { it.id == id }

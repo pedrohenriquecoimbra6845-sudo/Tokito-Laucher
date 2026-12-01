@@ -239,7 +239,7 @@ fun TokitoStyleSettings(
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        LauncherWallpaper.entries.filter { it.inPicker }.forEach { wallpaper ->
+                        LauncherWallpaper.entries.filter { it.listed }.forEach { wallpaper ->
                             WallpaperTile(
                                 wallpaper = wallpaper,
                                 selected = backgroundViewModel.isValid && usedWallpaper == wallpaper.id,

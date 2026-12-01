@@ -359,7 +359,7 @@ fun AccountItem(
                 },
                 enabled = enabled
             )
-            PlayerFace(
+            ProfileAvatar(
                 modifier = Modifier.align(Alignment.CenterVertically),
                 account = account,
                 avatarSize = avatarSize,

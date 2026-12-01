@@ -73,7 +73,7 @@ import com.movtery.zalithlauncher.ui.screens.BackStackNavKey
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
-import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
+import com.movtery.zalithlauncher.ui.screens.content.elements.ProfileAvatar
 import com.movtery.zalithlauncher.ui.screens.content.elements.VersionIconImage
 import com.movtery.zalithlauncher.ui.theme.tokitoPanel
 
@@ -418,7 +418,7 @@ internal fun TokitoTopBar(
         TokitoPill(onClick = toAccountScreen) {
             val currentAccount = account
             if (currentAccount != null) {
-                PlayerFace(
+                ProfileAvatar(
                     account = currentAccount,
                     avatarSize = 24.dp
                 )

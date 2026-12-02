@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.game.launch
 
+import com.movtery.zalithlauncher.tokito.TokitoPerf
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -135,7 +136,8 @@ class FpsGovernor(
         if (job?.isActive == true) return
         mode = OptimizationProfile.currentMode()
         if (!mode.limitsFps) {
-            ZLBridge.setFpsLimit(0)
+            //Plag Launcher: with no mode on, the player can still set an FPS ceiling in the Performance category
+            ZLBridge.setFpsLimit(TokitoPerf.effectiveCeiling())
             FpsGovernorState.reset()
             return
         }
@@ -192,7 +194,10 @@ class FpsGovernor(
      * the governor finds the real limit by itself, so the phone is never held below what it can do).
      */
     private fun computeCeiling(): Int {
-        val limit = minOf(maxDisplayHz(), mode.fpsCeilingCap)
+        var limit = minOf(maxDisplayHz(), mode.fpsCeilingCap)
+        //Plag Launcher: the FPS ceiling of the Performance category (the Battery mode is 60, Max FPS has none)
+        val manual = TokitoPerf.effectiveCeiling()
+        if (manual > 0) limit = minOf(limit, manual)
         return DeviceProfile.roundToStep(limit).coerceAtLeast(floor)
     }
 

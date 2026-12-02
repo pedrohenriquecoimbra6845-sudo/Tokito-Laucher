@@ -76,6 +76,10 @@ sealed interface NormalNavKey : TitledNavKey {
         @Serializable data object Renderer : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_renderer)
         }
+        /** Plag Launcher: the Performance category */
+        @Serializable data object Performance : Settings {
+            @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_performance)
+        }
         /** 游戏设置屏幕 */
         @Serializable data object Game : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_game)

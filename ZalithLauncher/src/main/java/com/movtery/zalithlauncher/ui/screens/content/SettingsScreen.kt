@@ -63,6 +63,7 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.GameSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.GamepadSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.JavaManageScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.LauncherSettingsScreen
+import com.movtery.zalithlauncher.ui.screens.content.settings.PerformanceSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.RendererSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.navigateOnce
 import com.movtery.zalithlauncher.ui.screens.onBack
@@ -111,6 +112,7 @@ fun SettingsScreen(
 
 private val settingItems = listOf(
     CategoryItem(NormalNavKey.Settings.Renderer, { CategoryIcon(R.drawable.ic_video_settings, R.string.settings_tab_renderer) }, R.string.settings_tab_renderer),
+    CategoryItem(NormalNavKey.Settings.Performance, { CategoryIcon(R.drawable.ic_tk_speed, R.string.settings_tab_performance) }, R.string.settings_tab_performance),
     CategoryItem(NormalNavKey.Settings.Game, { CategoryIcon(R.drawable.ic_rocket_launch_filled, R.string.settings_tab_game) }, R.string.settings_tab_game),
     CategoryItem(NormalNavKey.Settings.Control, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control) }, R.string.settings_tab_control),
     CategoryItem(NormalNavKey.Settings.Gamepad, { CategoryIcon(R.drawable.ic_sports_esports_outlined, R.string.settings_tab_gamepad) }, R.string.settings_tab_gamepad),
@@ -204,6 +206,9 @@ private fun NavigationUI(
             entryProvider = entryProvider {
                 entry<NormalNavKey.Settings.Renderer> {
                     RendererSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
+                }
+                entry<NormalNavKey.Settings.Performance> {
+                    PerformanceSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
                 }
                 entry<NormalNavKey.Settings.Game> {
                     GameSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)

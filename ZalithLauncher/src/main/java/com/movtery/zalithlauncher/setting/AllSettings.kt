@@ -894,4 +894,127 @@ object AllSettings : SettingsRegistry() {
      * 搜索光影的初始搜索平台
      */
     val searchShadersPlatform = enumSetting("searchShadersPlatform", Platform.CURSEFORGE)
+
+    // ------------------------------------------------------------------------------------ Plag Launcher r0.0.1
+
+    /**
+     * Plag Launcher: the dialogs and the windows that open over a screen are drawn in pixel art, with the colors of
+     * the chosen theme. Off: the normal Material dialogs.
+     */
+    val pixelDialogs = boolSetting("pixelDialogs", true)
+
+    /**
+     * Plag Launcher: the icon of the app follows the season (the Christmas picture from December 1 to January 6)
+     */
+    val seasonIcon = boolSetting("seasonIcon", true)
+
+    /**
+     * Plag Launcher: run the Plag Booster by itself right before the game starts
+     */
+    val plagBoosterAuto = boolSetting("plagBoosterAuto", false)
+
+    /**
+     * Plag Launcher: the last time the Plag Booster ran (milliseconds, 0 = never)
+     */
+    val plagBoosterLast = longSetting("plagBoosterLast", 0L)
+
+    /**
+     * Plag Launcher: how much memory the last Plag Booster run freed, in MB
+     */
+    val plagBoosterFreedMb = intSetting("plagBoosterFreedMb", 0, 0, 100000)
+
+    /**
+     * Plag Launcher: what the last Plag Booster run changed ("key=oldValue" lines), so "Undo" can put it back
+     */
+    val plagBoosterUndo = stringSetting("plagBoosterUndo", "")
+
+    /**
+     * Plag Launcher: the launcher notices a screen recording or a live by itself and lightens its own work
+     * (the FPS mode of the player is never changed)
+     */
+    val captureAssist = boolSetting("captureAssist", true)
+
+    /**
+     * Plag Launcher: the home screen panel ("Menu Principal") can be dragged down to show the background
+     */
+    val homePanelDrag = boolSetting("homePanelDrag", true)
+
+    /**
+     * Plag Launcher: address of the chat server of TokiAuth (the Base44 app of the launcher)
+     */
+    val chatBaseUrl = stringSetting("chatBaseUrl", "https://tokitolauncher.base44.app")
+
+    /**
+     * Plag Launcher: the last message id of each chat that the player has read ("room:id" separated by commas)
+     */
+    val chatReadMarks = stringSetting("chatReadMarks", "")
+
+    /**
+     * Plag Launcher: relay server (TURN) for the voice chat, typed by the player ("turn:host:3478|user|password").
+     * Empty: only the public STUN server is used and a few networks cannot connect.
+     */
+    val chatTurnServer = stringSetting("chatTurnServer", "")
+
+    /**
+     * Plag Launcher: the microphone of the voice chat is muted when the player enters a voice room
+     */
+    val chatVoiceMuted = boolSetting("chatVoiceMuted", false)
+
+    // ------------------------------------------------------------------------------------ Plag: Performance category
+
+    /**
+     * Plag Launcher (Performance): the highest FPS the game may reach, in FPS (0 = no ceiling)
+     */
+    val perfFpsCeiling = intSetting("perfFpsCeiling", 0, 0, 1000)
+
+    /**
+     * Plag Launcher (Performance): the refresh rate that the launcher asks the screen for, in Hz.
+     * 0 = the launcher chooses (the highest the screen shows, or what the optimization mode needs).
+     */
+    val perfDisplayHz = intSetting("perfDisplayHz", 0, 0, 240)
+
+    /**
+     * Plag Launcher (Performance): vertical sync. It is applied when the game starts
+     * (the swap interval of the screen and the `enableVsync` option of the game).
+     */
+    val perfVsync = boolSetting("perfVsync", false)
+
+    /**
+     * Plag Launcher: cloud rendering written to the options of the game when it starts
+     * (0 = the game decides, 1 = off, 2 = fast, 3 = fancy)
+     */
+    val perfClouds = intSetting("perfClouds", 0, 0, 3)
+
+    /**
+     * Plag Launcher (Performance): the launcher wrote `enableVsync:true` in the options of the game at the last start
+     * (so it can write `false` again when the switch is turned off)
+     */
+    val perfVsyncApplied = boolSetting("perfVsyncApplied", false)
+
+    /**
+     * Plag Launcher (Performance): "Super Performance Mode", the video options of the game that cost the most
+     * go to the lightest value (particles, graphics, clouds, ambient occlusion, shadows). Turning it off puts them back.
+     */
+    val perfSuperMode = boolSetting("perfSuperMode", false)
+
+    /**
+     * Plag Launcher (Performance): "Battery Performance Mode", 60 FPS with vertical sync and less work in the background
+     */
+    val perfBatteryMode = boolSetting("perfBatteryMode", false)
+
+    /**
+     * Plag Launcher (Performance): "Max FPS Mode", no FPS ceiling, no vertical sync and the highest refresh rate
+     */
+    val perfMaxFpsMode = boolSetting("perfMaxFpsMode", false)
+
+    /**
+     * Plag Launcher (Performance): the touches reach the game without being grouped with the screen frames
+     * (unbuffered input dispatch of Android)
+     */
+    val perfZeroLatencyTouch = boolSetting("perfZeroLatencyTouch", true)
+
+    /**
+     * Plag Launcher (Performance): sends the frame work of the game to the Android scheduler (ADPF, Android 12+)
+     */
+    val perfAdpf = boolSetting("perfAdpf", true)
 }

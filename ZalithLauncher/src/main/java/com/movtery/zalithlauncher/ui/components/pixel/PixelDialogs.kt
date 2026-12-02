@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -74,34 +75,35 @@ import com.movtery.zalithlauncher.ui.theme.onCardColor
 @Composable
 fun pixelDialogsOn(): Boolean = AllSettings.pixelDialogs.state
 
-private val PixelColorScheme = darkColorScheme(
-    primary = PixelColors.Pink,
-    onPrimary = Color.White,
-    primaryContainer = PixelColors.PinkDark,
+/** The Material colors that the content of a pixel dialog sees (dark, with the accent of the chosen theme) */
+private fun pixelColorScheme(p: PixelPalette) = darkColorScheme(
+    primary = p.accent,
+    onPrimary = p.onAccent,
+    primaryContainer = p.accentDark,
     onPrimaryContainer = Color.White,
     secondary = PixelColors.Cyan,
-    onSecondary = PixelColors.Night,
-    secondaryContainer = PixelColors.PurpleDark,
-    onSecondaryContainer = PixelColors.Text,
+    onSecondary = p.night,
+    secondaryContainer = p.secondDark,
+    onSecondaryContainer = p.text,
     tertiary = PixelColors.Yellow,
-    onTertiary = PixelColors.Night,
-    background = PixelColors.Panel,
-    onBackground = PixelColors.Text,
-    surface = PixelColors.Panel,
-    onSurface = PixelColors.Text,
-    surfaceVariant = Color(0xFF30195F),
-    onSurfaceVariant = PixelColors.TextDim,
-    outline = PixelColors.Purple,
-    outlineVariant = PixelColors.Line,
+    onTertiary = p.night,
+    background = p.panel,
+    onBackground = p.text,
+    surface = p.panel,
+    onSurface = p.text,
+    surfaceVariant = p.panelAlt,
+    onSurfaceVariant = p.textDim,
+    outline = p.second,
+    outlineVariant = p.line,
     error = PixelColors.Red,
     onError = Color.White,
     errorContainer = Color(0xFF7A1D22),
     onErrorContainer = Color(0xFFFFD9DA),
-    surfaceContainerLowest = PixelColors.Night,
-    surfaceContainerLow = PixelColors.Well,
-    surfaceContainer = Color(0xFF2A1655),
-    surfaceContainerHigh = Color(0xFF30195F),
-    surfaceContainerHighest = Color(0xFF3A2068)
+    surfaceContainerLowest = p.night,
+    surfaceContainerLow = p.well,
+    surfaceContainer = p.panelAlt,
+    surfaceContainerHigh = lerp(p.panelAlt, p.line, 0.30f),
+    surfaceContainerHighest = lerp(p.panelAlt, p.line, 0.55f)
 )
 
 /** The titles and the labels of the buttons are in the pixel font; the body text stays readable */
@@ -126,8 +128,10 @@ private fun pixelTypography(): Typography {
 /** Everything inside gets the dark pixel colors (a dialog is dark in every theme of the launcher) */
 @Composable
 fun PixelTheme(content: @Composable () -> Unit) {
+    val palette = PixelState.palette
+    val scheme = remember(palette) { pixelColorScheme(palette) }
     MaterialTheme(
-        colorScheme = PixelColorScheme,
+        colorScheme = scheme,
         typography = pixelTypography()
     ) {
         CompositionLocalProvider(LocalContentColor provides PixelColors.Text, content = content)
@@ -252,7 +256,7 @@ fun PixelDialog(
         title = {
             PixelText(
                 text = title,
-                color = Color.White,
+                color = PixelColors.OnPink,
                 size = PixelTextSize.NORMAL,
                 maxLines = 2,
                 textAlign = TextAlign.Center

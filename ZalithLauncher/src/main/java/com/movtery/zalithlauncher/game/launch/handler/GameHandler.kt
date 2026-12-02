@@ -35,6 +35,7 @@ import com.movtery.zalithlauncher.game.input.LWJGLCharSender
 import com.movtery.zalithlauncher.game.launch.GameLauncher
 import com.movtery.zalithlauncher.game.launch.LaunchConfig
 import com.movtery.zalithlauncher.game.launch.MCOptions
+import com.movtery.zalithlauncher.tokito.TokitoPerf
 import com.movtery.zalithlauncher.game.launch.OptimizationProfile
 import com.movtery.zalithlauncher.game.launch.loadLanguage
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
@@ -132,6 +133,8 @@ class GameHandler(
             //Tokito Launcher: the modes do not change the options of the game; this only puts back what the
             //modes of an older version changed
             OptimizationProfile.restoreOldOptionChanges(version)
+            //Plag Launcher: vertical sync and the Super Performance Mode of the Performance category
+            TokitoPerf.applyGameOptions(version)
             save()
         }
 

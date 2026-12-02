@@ -18,6 +18,10 @@
 
 package com.movtery.zalithlauncher.ui.activities
 
+import android.view.MotionEvent
+import com.movtery.zalithlauncher.tokito.TokitoAdpf
+import com.movtery.zalithlauncher.tokito.TokitoCaptureWatcher
+import com.movtery.zalithlauncher.tokito.TokitoPerf
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -743,6 +747,11 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     override fun onDestroy() {
         fpsGovernor?.stop()
         fpsGovernor = null
+        adpfJob?.cancel()
+        adpf?.close()
+        adpf = null
+        captureWatcher?.stop()
+        captureWatcher = null
         getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
         stopAllService()
         withHandler { onDestroy() }
@@ -864,6 +873,15 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
      */
     fun applyMaxRefreshRatePolicy() {
         val display = currentDisplay() ?: return
+        //Plag Launcher: the refresh rate chosen in the Performance category (or by the Battery / Max FPS mode)
+        val chosenHz = TokitoPerf.effectiveHz()
+        if (chosenHz > 0) {
+            val fit = DisplayRates.bestModeFor(display, chosenHz)
+            requestedRefreshRate = fit.refreshRate
+            setPreferredDisplayModeId(fit.modeId)
+            voteDisplayRefreshRate(chosenHz.toFloat())
+            return
+        }
         //Tokito Launcher: with an optimization mode, and only when the player turned on "same Hz as the FPS"
         //in the game menu, the screen follows the FPS limit of the governor
         val governorTarget = governorFps
@@ -964,6 +982,58 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                 .drop(1)
                 .collect { applyMaxRefreshRatePolicy() }
         }
+        //Plag Launcher: the options of the Performance category can be changed from the game menu while the game runs
+        lifecycleScope.launch {
+            snapshotFlow {
+                listOf(
+                    AllSettings.perfFpsCeiling.state,
+                    AllSettings.perfDisplayHz.state,
+                    AllSettings.perfBatteryMode.state,
+                    AllSettings.perfMaxFpsMode.state,
+                    TokitoPerf.captureNow()
+                )
+            }
+                .drop(1)
+                .collect {
+                    fpsGovernor?.restart()
+                    applyMaxRefreshRatePolicy()
+                }
+        }
+        //Plag Launcher: while the screen is recorded or a live goes out the clock is kept steady
+        lifecycleScope.launch {
+            snapshotFlow { TokitoPerf.captureNow() }
+                .drop(1)
+                .collect { now ->
+                    val steady = now != TokitoPerf.CAPTURE_NONE ||
+                            AllSettings.sustainedPerformance.getValue() ||
+                            OptimizationProfile.wantsSustainedPerformance()
+                    runCatching { window?.setSustainedPerformanceMode(steady) }
+                }
+        }
+        //Plag Launcher: recording and live (Android 15+ tells when the screen is recorded)
+        captureWatcher = TokitoCaptureWatcher(this).also { it.start() }
+        //Plag Launcher: ADPF hints (Android 12+), once a second; it stops by itself when the switch is off
+        adpf = TokitoAdpf(this).also { hints ->
+            adpfJob = hints.launchIn(lifecycleScope) { currentDisplay()?.mode?.refreshRate?.roundToInt() ?: 60 }
+        }
+    }
+
+    /** Plag Launcher: notices the screen recording / live of the "Recording and live" preset */
+    private var captureWatcher: TokitoCaptureWatcher? = null
+
+    /** Plag Launcher: ADPF hints of the Performance category */
+    private var adpf: TokitoAdpf? = null
+    private var adpfJob: Job? = null
+
+    /**
+     * Plag Launcher: "Zero-Latency Touch". On the first touch of a gesture the window asks Android to deliver the
+     * next events as soon as they come, not grouped with the screen frames.
+     */
+    override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
+        if (ev != null && ev.actionMasked == MotionEvent.ACTION_DOWN && TokitoPerf.zeroLatencyTouch()) {
+            runCatching { window.decorView.requestUnbufferedDispatch(ev) }
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     /** modeId 传 0 表示清除窗口的显示模式偏好 */

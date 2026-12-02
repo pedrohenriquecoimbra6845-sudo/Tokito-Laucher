@@ -29,6 +29,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +40,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamicColorScheme
+import com.movtery.zalithlauncher.ui.components.pixel.PixelState
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.theme.components.activeMaskView
@@ -692,6 +694,9 @@ fun ZalithLauncherTheme(
             currentDisplayScheme = targetColorScheme
         }
     }
+
+    //the pixel art windows are made of the colors of the chosen theme
+    SideEffect { PixelState.update(currentDisplayScheme) }
 
     //PVP and Brutal modes: a bit lower DPI of the launcher (everything gets smaller and more of the screen is free)
     val baseDensity = LocalDensity.current

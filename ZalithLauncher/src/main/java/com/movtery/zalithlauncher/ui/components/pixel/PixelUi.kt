@@ -37,10 +37,13 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -57,6 +60,7 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -87,26 +91,107 @@ import kotlin.math.roundToInt
 /** The pixel font of the photo (Silkscreen: 5 pixels tall capitals, one pixel is 1/8 of the font size) */
 val PixelFont = FontFamily(Font(R.font.silkscreen_regular))
 
+/**
+ * The colors of the pixel art. They come from the chosen theme of the launcher (the window of a pink theme is pink, the
+ * one of the Plag theme is black, white and gray), see [PixelPalette.from]. The names are the ones of the first window
+ * (pink and purple): "Pink" is the accent color of the theme and "Purple" is its second color.
+ */
+@Immutable
+class PixelPalette(
+    val night: Color,
+    val panel: Color,
+    val panelAlt: Color,
+    val well: Color,
+    val line: Color,
+    val accent: Color,
+    val accentLight: Color,
+    val accentDark: Color,
+    val onAccent: Color,
+    val second: Color,
+    val secondLight: Color,
+    val secondDark: Color,
+    val text: Color,
+    val textDim: Color,
+    val emptyCell: Color
+) {
+    val toneAccent: PixelTone = toneOf(accent)
+    val toneSecond: PixelTone = toneOf(second)
+    val toneDark: PixelTone = PixelTone(
+        face = line,
+        light = lerp(line, Color.White, 0.22f),
+        dark = panelAlt,
+        edge = night,
+        content = textDim
+    )
+
+    companion object {
+        /** The first window of the art: pink and purple */
+        val Sakura = PixelPalette(
+            night = Color(0xFF140A2B), panel = Color(0xFF231247), panelAlt = Color(0xFF2A1655),
+            well = Color(0xFF190B35), line = Color(0xFF4A2A8C),
+            accent = Color(0xFFFF5FA8), accentLight = Color(0xFFFFA3CF), accentDark = Color(0xFFC23A7E),
+            onAccent = Color.White,
+            second = Color(0xFF6B45C9), secondLight = Color(0xFF9B7CEB), secondDark = Color(0xFF3F2480),
+            text = Color(0xFFF6EEFF), textDim = Color(0xFFB9A6E8), emptyCell = Color(0xFF3A2368)
+        )
+
+        /** A dark palette (a window is dark in every theme) made from the accent and the second color of [scheme] */
+        fun from(scheme: ColorScheme): PixelPalette {
+            val accent = scheme.primary
+            val second = scheme.secondary
+            val base = Color(0xFF09090D)
+            val tint = lerp(second, accent, 0.5f)
+            fun deep(t: Float) = lerp(base, tint, t)
+            return PixelPalette(
+                night = deep(0.10f), panel = deep(0.19f), panelAlt = deep(0.24f), well = deep(0.14f), line = deep(0.46f),
+                accent = accent,
+                accentLight = lerp(accent, Color.White, 0.42f),
+                accentDark = lerp(accent, Color.Black, 0.36f),
+                onAccent = if (accent.luminance() > 0.55f) Color(0xFF101014) else Color.White,
+                second = second,
+                secondLight = lerp(second, Color.White, 0.38f),
+                secondDark = lerp(second, Color.Black, 0.45f),
+                text = lerp(Color.White, tint, 0.08f),
+                textDim = lerp(Color.White, tint, 0.42f),
+                emptyCell = deep(0.30f)
+            )
+        }
+    }
+}
+
+/** The palette in use: the theme of the launcher sets it (see ZalithLauncherTheme), the art only reads it */
+object PixelState {
+    var palette: PixelPalette by mutableStateOf(PixelPalette.Sakura)
+
+    /** Called by the theme of the launcher every time its colors change */
+    fun update(scheme: ColorScheme) {
+        val next = PixelPalette.from(scheme)
+        val old = palette
+        if (old.accent != next.accent || old.second != next.second) palette = next
+    }
+}
+
 object PixelColors {
-    val Night = Color(0xFF140A2B)
-    val Panel = Color(0xFF231247)
-    val PanelAlt = Color(0xFF2A1655)
-    val Well = Color(0xFF190B35)
-    val Line = Color(0xFF4A2A8C)
-    val Pink = Color(0xFFFF5FA8)
-    val PinkLight = Color(0xFFFFA3CF)
-    val PinkDark = Color(0xFFC23A7E)
-    val Purple = Color(0xFF6B45C9)
-    val PurpleLight = Color(0xFF9B7CEB)
-    val PurpleDark = Color(0xFF3F2480)
+    val Night: Color get() = PixelState.palette.night
+    val Panel: Color get() = PixelState.palette.panel
+    val PanelAlt: Color get() = PixelState.palette.panelAlt
+    val Well: Color get() = PixelState.palette.well
+    val Line: Color get() = PixelState.palette.line
+    val Pink: Color get() = PixelState.palette.accent
+    val PinkLight: Color get() = PixelState.palette.accentLight
+    val PinkDark: Color get() = PixelState.palette.accentDark
+    val OnPink: Color get() = PixelState.palette.onAccent
+    val Purple: Color get() = PixelState.palette.second
+    val PurpleLight: Color get() = PixelState.palette.secondLight
+    val PurpleDark: Color get() = PixelState.palette.secondDark
+    val Text: Color get() = PixelState.palette.text
+    val TextDim: Color get() = PixelState.palette.textDim
+    val EmptyCell: Color get() = PixelState.palette.emptyCell
     val Yellow = Color(0xFFFFD23F)
     val Orange = Color(0xFFFFA63B)
     val Cyan = Color(0xFF47C9FF)
     val Green = Color(0xFF35D27A)
     val Red = Color(0xFFE5484D)
-    val Text = Color(0xFFF6EEFF)
-    val TextDim = Color(0xFFB9A6E8)
-    val EmptyCell = Color(0xFF3A2368)
 }
 
 /** Colors of a chunky button: the face, the lit top, the dark bottom, the outline and the color of its text */
@@ -119,10 +204,19 @@ class PixelTone(
     val content: Color = Color.White
 )
 
+/** The tone of a button made from one color: lit top, dark bottom, dark outline and a text that can be read on it */
+private fun toneOf(face: Color): PixelTone = PixelTone(
+    face = face,
+    light = lerp(face, Color.White, 0.45f),
+    dark = lerp(face, Color.Black, 0.38f),
+    edge = lerp(face, Color.Black, 0.72f),
+    content = if (face.luminance() > 0.55f) Color(0xFF14141A) else Color.White
+)
+
 object PixelTones {
-    val Pink = PixelTone(Color(0xFFFF4FA0), Color(0xFFFF9BCB), Color(0xFFB02A74), Color(0xFF55113C))
-    val Purple = PixelTone(Color(0xFF6B45C9), Color(0xFF9B7CEB), Color(0xFF3F2480), Color(0xFF1E0F42))
-    val Dark = PixelTone(Color(0xFF38206F), Color(0xFF5A3BA8), Color(0xFF24134A), Color(0xFF110827), Color(0xFFD8C9FF))
+    val Pink: PixelTone get() = PixelState.palette.toneAccent
+    val Purple: PixelTone get() = PixelState.palette.toneSecond
+    val Dark: PixelTone get() = PixelState.palette.toneDark
     val Blue = PixelTone(Color(0xFF2FA8E8), Color(0xFF8BDBFF), Color(0xFF1C6EA6), Color(0xFF0B3351))
     val Red = PixelTone(Color(0xFFE5484D), Color(0xFFFF9A9D), Color(0xFF9C2229), Color(0xFF470E12))
     val Green = PixelTone(Color(0xFF2FCB6E), Color(0xFF8AF3B3), Color(0xFF1B8A47), Color(0xFF093B1D))
@@ -585,7 +679,7 @@ fun PixelSparkles(modifier: Modifier = Modifier) {
     Canvas(modifier = modifier) {
         val pf = p.toFloat()
         val cyan = PixelColors.Cyan
-        val pink = Color(0xFFFF7AC0)
+        val pink = PixelColors.PinkLight
         val yellow = PixelColors.Yellow
         val white = Color.White
         val stars = listOf(
@@ -633,5 +727,5 @@ fun RowScope.PixelFill() {
 /** A dark box with a text in it, for the name under a picture */
 @Composable
 fun PixelCaptionBox(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    Box(modifier = modifier.background(Color(0xCC140A2B)), content = content)
+    Box(modifier = modifier.background(PixelColors.Night.copy(alpha = 0.8f)), content = content)
 }

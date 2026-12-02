@@ -21,6 +21,9 @@ package com.movtery.zalithlauncher.game.renderer
 import com.movtery.zalithlauncher.game.renderer.renderers.FreedrenoRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.GL4ESRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.KopperZinkRenderer
+import com.movtery.zalithlauncher.game.renderer.renderers.ZinkClassicRenderer
+import com.movtery.zalithlauncher.game.renderer.renderers.ZinkMesa21Renderer
+import com.movtery.zalithlauncher.game.renderer.renderers.ZinkMesa23Renderer
 import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.PanfrostRenderer
@@ -52,6 +55,10 @@ object Renderers {
             NGGL4ESRenderer,
             GL4ESRenderer,
             KopperZinkRenderer,
+            //Plag Launcher: other types of Vulkan (Zink on the OSMesa path)
+            ZinkMesa23Renderer,
+            ZinkMesa21Renderer,
+            ZinkClassicRenderer,
             MobileGluesRenderer,
             VirGLRenderer,
             FreedrenoRenderer,

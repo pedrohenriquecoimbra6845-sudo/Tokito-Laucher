@@ -19,6 +19,8 @@
 package com.movtery.zalithlauncher.game.launch
 
 import android.content.Context
+import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.tokito.PlagBooster
 import com.movtery.zalithlauncher.tokito.TokitoBoot
 import com.movtery.zalithlauncher.tokito.TokitoFastBoot
 import com.movtery.zalithlauncher.R
@@ -188,6 +190,17 @@ class GameLaunchFlow(scope: CoroutineScope) {
                         if (e.isReloginRequired()) throw LaunchReloginRequired(account)
                         throw LaunchCheckFailed(account, e)
                     }
+                }
+            }
+
+            //Plag Launcher: the Plag Booster runs by itself before the game opens (when the player asked for it)
+            if (AllSettings.plagBoosterAuto.getValue()) {
+                addTask(
+                    icon = R.drawable.ic_tk_speed,
+                    title = androidText(R.string.plag_booster_title),
+                    dispatcher = Dispatchers.Default
+                ) { _ ->
+                    runCatching { PlagBooster.run(context) }
                 }
             }
 

@@ -36,12 +36,14 @@ import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -103,7 +105,19 @@ private fun pixelColorScheme(p: PixelPalette) = darkColorScheme(
     surfaceContainerLow = p.well,
     surfaceContainer = p.panelAlt,
     surfaceContainerHigh = lerp(p.panelAlt, p.line, 0.30f),
-    surfaceContainerHighest = lerp(p.panelAlt, p.line, 0.55f)
+    surfaceContainerHighest = lerp(p.panelAlt, p.line, 0.55f),
+    //cardColor() of the launcher is surfaceBright: the old dialogs get the panel of the pixel dialogs
+    surfaceBright = p.panel,
+    surfaceDim = p.night
+)
+
+/** Square corners everywhere inside a pixel dialog (buttons, fields, cards, surfaces) */
+private val PixelShapes = Shapes(
+    extraSmall = RoundedCornerShape(0.dp),
+    small = RoundedCornerShape(0.dp),
+    medium = RoundedCornerShape(0.dp),
+    large = RoundedCornerShape(0.dp),
+    extraLarge = RoundedCornerShape(0.dp)
 )
 
 /** The titles and the labels of the buttons are in the pixel font; the body text stays readable */
@@ -132,7 +146,8 @@ fun PixelTheme(content: @Composable () -> Unit) {
     val scheme = remember(palette) { pixelColorScheme(palette) }
     MaterialTheme(
         colorScheme = scheme,
-        typography = pixelTypography()
+        typography = pixelTypography(),
+        shapes = PixelShapes
     ) {
         CompositionLocalProvider(LocalContentColor provides PixelColors.Text, content = content)
     }
@@ -176,11 +191,12 @@ private fun PixelDialogShell(
     onClose: (() -> Unit)?,
     scroll: Boolean,
     title: @Composable () -> Unit,
+    backPress: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(dismissOnBackPress = backPress, usePlatformDefaultWidth = false)
     ) {
         PixelTheme {
             val p = pixelUnit()
@@ -277,7 +293,8 @@ fun TokitoAlertDialog(
     modifier: Modifier = Modifier,
     dismissButton: @Composable (() -> Unit)? = null,
     title: @Composable (() -> Unit)? = null,
-    text: @Composable (() -> Unit)? = null
+    text: @Composable (() -> Unit)? = null,
+    properties: DialogProperties = DialogProperties()
 ) {
     if (!pixelDialogsOn()) {
         AlertDialog(
@@ -286,7 +303,8 @@ fun TokitoAlertDialog(
             modifier = modifier,
             dismissButton = dismissButton,
             title = title,
-            text = text
+            text = text,
+            properties = properties
         )
         return
     }
@@ -294,9 +312,10 @@ fun TokitoAlertDialog(
         onDismiss = onDismissRequest,
         maxWidth = 460.dp,
         caption = null,
-        dismissOnOutside = true,
+        dismissOnOutside = properties.dismissOnClickOutside,
         onClose = null,
         scroll = false,
+        backPress = properties.dismissOnBackPress,
         title = { title?.invoke() },
         content = {
             if (text != null) {
@@ -372,5 +391,20 @@ fun TokitoDialogButton(
         FilledTonalButton(onClick = onClick, modifier = modifier, enabled = enabled) {
             MarqueeText(text = text)
         }
+    }
+}
+
+/**
+ * Plag Launcher: the `Dialog` window of the old screens. Everything inside gets the pixel colors, the pixel font and
+ * square corners when the pixel style is on (the files import it as `Dialog`), and it is the normal window when off.
+ */
+@Composable
+fun PixelAwareDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties = DialogProperties(),
+    content: @Composable () -> Unit
+) {
+    Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+        if (pixelDialogsOn()) PixelTheme(content) else content()
     }
 }

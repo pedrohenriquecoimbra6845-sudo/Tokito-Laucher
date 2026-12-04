@@ -103,10 +103,9 @@ import com.movtery.zalithlauncher.ui.control.hotbarPercentage
 import com.movtery.zalithlauncher.ui.control.input.TextInputMode
 import com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout
 import com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall
-import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoGameSheet
+import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoGameMenu
 import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoLoadingOverlay
 import com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation
-import com.movtery.zalithlauncher.ui.screens.game.elements.GameMenuSubscreen
 import com.movtery.zalithlauncher.ui.screens.game.elements.GamepadModePromptDialog
 import com.movtery.zalithlauncher.ui.screens.game.elements.LogBox
 import com.movtery.zalithlauncher.ui.screens.game.elements.LogState
@@ -152,8 +151,6 @@ private class GameViewModel(
 ) : ViewModel() {
     /** 游戏菜单操作状态 */
     var gameMenuState by mutableStateOf(MenuState.NONE)
-    /** Tokito Launcher: the full (two sided) menu is open; the menu starts as the sheet at the bottom */
-    var tokitoFullMenu by mutableStateOf(false)
     /** 游戏菜单-控制设置区域Tab选择的索引 */
     var controlMenuTabIndex by mutableIntStateOf(0)
     /** 强制关闭弹窗操作状态 */
@@ -765,15 +762,20 @@ fun GameScreen(
             modifier = Modifier.fillMaxSize()
         )
 
-        //Tokito Launcher: the menu opens as a sheet at the bottom of the screen (drag it); "more options"
-        //(or pulling it up) opens the full menu
-        LaunchedEffect(viewModel.gameMenuState) {
-            if (viewModel.gameMenuState != MenuState.SHOW) viewModel.tokitoFullMenu = false
-        }
-        TokitoGameSheet(
-            visible = viewModel.gameMenuState == MenuState.SHOW && !viewModel.tokitoFullMenu,
+        //Plag Launcher: the game menu is one overlay (logo + FPS on top, the tabs in a row)
+        TokitoGameMenu(
+            visible = viewModel.gameMenuState == MenuState.SHOW,
+            tabIndex = viewModel.controlMenuTabIndex,
+            onTabChange = { viewModel.controlMenuTabIndex = it },
             onClose = { viewModel.gameMenuState = MenuState.HIDE },
-            onMore = { viewModel.tokitoFullMenu = true },
+            version = version,
+            fps = viewModel.gameFps,
+            fpsHistory = viewModel.fpsHistory,
+            fpsMax = viewModel.fpsMax,
+            fpsMin = viewModel.fpsMin,
+            gamepadViewModel = gamepadViewModel,
+            enableTerracotta = AllSettings.enableTerracotta.state,
+            onOpenTerracottaMenu = { terracottaViewModel.openMenu() },
             onSwitchLog = {
                 onLogStateChange(logState.next())
                 viewModel.gameMenuState = MenuState.HIDE
@@ -786,27 +788,8 @@ fun GameScreen(
                 viewModel.sendKeycodeState = SendKeycodeState.ShowDialog
                 viewModel.gameMenuState = MenuState.HIDE
             },
-            onForceClose = { viewModel.forceCloseState = ForceCloseOperation.Show }
-        )
-
-        GameMenuSubscreen(
-            state = if (viewModel.tokitoFullMenu) viewModel.gameMenuState else MenuState.HIDE,
-            controlMenuTabIndex = viewModel.controlMenuTabIndex,
-            onControlMenuTabChange = { viewModel.controlMenuTabIndex = it },
-            gamepadViewModel = gamepadViewModel,
-            closeScreen = {
-                viewModel.gameMenuState = MenuState.HIDE
-                viewModel.tokitoFullMenu = false
-            },
             onForceClose = { viewModel.forceCloseState = ForceCloseOperation.Show },
-            onSwitchLog = { onLogStateChange(logState.next()) },
-            enableTerracotta = AllSettings.enableTerracotta.state,
-            onOpenTerracottaMenu = { terracottaViewModel.openMenu() },
             onRefreshWindowSize = { eventViewModel.sendEvent(EventViewModel.Event.Game.RefreshSize) },
-            onInputMethod = {
-                eventViewModel.sendEvent(EventViewModel.Event.Game.SwitchIme(null))
-            },
-            onSendKeycode = { viewModel.sendKeycodeState = SendKeycodeState.ShowDialog },
             onReplacementControl = { viewModel.replacementControlState = ReplacementControlState.Show },
             onEditLayout = {
                 viewModel.startControlEditor(
@@ -833,6 +816,17 @@ fun GameScreen(
             }
         )
 
+        //在这里根据设置决定是否启用帧率捕获协程
+        //Plag Launcher: the FPS is also captured while the menu is open (its header and the Performance tab show it)
+        val captureFps = (AllSettings.showMenuBall.state && AllSettings.showFPS.state) ||
+                viewModel.gameMenuState == MenuState.SHOW
+        DisposableEffect(captureFps) {
+            if (captureFps) viewModel.startFpsCapture()
+            onDispose {
+                viewModel.stopFpsCapture()
+            }
+        }
+
         if (viewModel.isEditingLayout) {
             viewModel.currentControlFile?.let {
                 ControlEditor(
@@ -853,14 +847,7 @@ fun GameScreen(
             }
         } else {
             if (AllSettings.showMenuBall.state) {
-                //在这里根据设置决定是否启用帧率捕获协程
                 val showFps = AllSettings.showFPS.state
-                DisposableEffect(showFps) {
-                    if (showFps) viewModel.startFpsCapture()
-                    onDispose {
-                        viewModel.stopFpsCapture()
-                    }
-                }
 
                 DraggableGameBall(
                     position = AllSettings.menuBallPos.state,

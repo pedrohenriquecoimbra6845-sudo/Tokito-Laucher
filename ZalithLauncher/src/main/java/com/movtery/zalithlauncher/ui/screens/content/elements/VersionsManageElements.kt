@@ -34,7 +34,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.movtery.zalithlauncher.ui.components.pixel.TokitoAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -653,7 +653,7 @@ fun CleanupOperation(
         is CleanupOperation.Error -> {
             val error = operation.error
             if (error is CleanFailedException) {
-                AlertDialog(
+                TokitoAlertDialog(
                     onDismissRequest = {},
                     title = {
                         Text(

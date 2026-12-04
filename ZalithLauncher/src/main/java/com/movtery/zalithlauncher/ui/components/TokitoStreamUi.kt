@@ -88,12 +88,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.movtery.zalithlauncher.ui.components.pixel.PixelAwareDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.OptimizationMode
+import com.movtery.zalithlauncher.tokito.LiveAccounts
 import com.movtery.zalithlauncher.tokito.StreamPlatform
 import com.movtery.zalithlauncher.tokito.TokitoStream
 
@@ -166,6 +167,7 @@ fun TokitoStreamDialog(
                                 text = stringResource(R.string.stream_intro),
                                 style = MaterialTheme.typography.bodyMedium
                             )
+                            LiveAccountsCard()
                             LiveModeCard()
                             StepsCard()
                             VoiceCard(onOpenMods = { onOpenLibrary(HomeLibraryCategory.MODS) })
@@ -230,7 +232,7 @@ fun TokitoStreamDialog(
 
 /** A rounded block of the panel */
 @Composable
-private fun PanelBlock(
+internal fun PanelBlock(
     title: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
@@ -259,6 +261,8 @@ private fun PanelBlock(
 private fun LiveModeCard() {
     val mode = AllSettings.launcherOptimizationMode.state
     val liveOn = mode == OptimizationMode.LIVE
+    //Plag Launcher: the Live mode needs an account (Twitch, YouTube or TikTok)
+    val canGo = LiveAccounts.canGoLive()
 
     PanelBlock(title = stringResource(R.string.stream_live_title)) {
         Row(
@@ -272,6 +276,7 @@ private fun LiveModeCard() {
             )
             Switch(
                 checked = liveOn,
+                enabled = canGo || liveOn,
                 onCheckedChange = { on -> TokitoStream.setLive(on) }
             )
         }
@@ -280,6 +285,13 @@ private fun LiveModeCard() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (!canGo && !liveOn) {
+            Text(
+                text = stringResource(R.string.live_switch_need_account),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
     }
 }
 
@@ -367,6 +379,9 @@ private fun VoiceCard(onOpenMods: () -> Unit) {
     }
 
     PanelBlock(title = stringResource(R.string.stream_voice_title)) {
+        //Plag Launcher: what is used to talk while live, and "My voice in the live"
+        LiveVoiceControls(showShortcuts = false)
+        HorizontalDivider()
         Text(
             text = stringResource(R.string.stream_voice_discord),
             style = MaterialTheme.typography.bodySmall
@@ -747,6 +762,10 @@ fun TokitoStreamGameTab(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.titleMedium
         )
         TokitoStreamKeys(showLive = false)
+        PanelBlock(title = stringResource(R.string.live_voice_title)) {
+            LiveVoiceControls()
+        }
+        LiveGameStatus()
         Text(
             text = stringResource(R.string.stream_game_note),
             style = MaterialTheme.typography.bodySmall,

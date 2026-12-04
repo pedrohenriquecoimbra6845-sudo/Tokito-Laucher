@@ -960,6 +960,18 @@ object AllSettings : SettingsRegistry() {
      */
     val chatVoiceMuted = boolSetting("chatVoiceMuted", false)
 
+    /**
+     * Plag Launcher: what the player uses to talk while live (0 = only the sound of the game,
+     * 1 = the Simple Voice Chat mod, 2 = a Discord call)
+     */
+    val liveVoiceMode = intSetting("liveVoiceMode", 0, 0, 2)
+
+    /**
+     * Plag Launcher: "My voice in the live". The microphone is played back inside the sound of the game (with headphones),
+     * so a live that records only the game sound carries the voice of the player too.
+     */
+    val liveVoiceBridge = boolSetting("liveVoiceBridge", false)
+
     // ------------------------------------------------------------------------------------ Plag: Performance category
 
     /**
@@ -984,6 +996,12 @@ object AllSettings : SettingsRegistry() {
      * (0 = the game decides, 1 = off, 2 = fast, 3 = fancy)
      */
     val perfClouds = intSetting("perfClouds", 0, 0, 3)
+
+    /**
+     * Plag Launcher: render distance in chunks, written to the options of the game when it starts
+     * (0 = the game decides and the launcher does not touch it)
+     */
+    val perfRenderDistance = intSetting("perfRenderDistance", 0, 0, 32)
 
     /**
      * Plag Launcher (Performance): the launcher wrote `enableVsync:true` in the options of the game at the last start

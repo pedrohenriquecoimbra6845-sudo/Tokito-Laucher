@@ -36,7 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.movtery.zalithlauncher.ui.components.pixel.PixelAwareDialog as Dialog
 import com.movtery.guide.GuideSide
 import com.movtery.guide.guideNode
 import com.movtery.layer_controller.data.JoystickDirection

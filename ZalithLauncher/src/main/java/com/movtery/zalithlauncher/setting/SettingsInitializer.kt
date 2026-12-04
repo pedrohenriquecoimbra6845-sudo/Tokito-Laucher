@@ -24,6 +24,8 @@ import com.movtery.zalithlauncher.utils.device.Architecture
 import com.movtery.zalithlauncher.utils.platform.bytesToMB
 import com.movtery.zalithlauncher.utils.platform.getTotalMemory
 import com.movtery.zalithlauncher.utils.string.splitPreservingQuotes
+import com.movtery.zalithlauncher.tokito.LiveAccounts
+import com.movtery.zalithlauncher.tokito.TokitoStream
 
 private const val LWJGL_LIB_NAME_ARG = "-Dorg.lwjgl.opengl.libname="
 
@@ -42,6 +44,17 @@ fun loadAllSettings(context: Context, reloadAll: Boolean = false) {
         AllSettings.jvmArgs.save(jvmArgs.replace(arg, ""))
     }
     migrateTokitoPvpSwitch()
+    enforceLiveLogin()
+}
+
+/**
+ * Plag Launcher: the Live mode needs a linked account. Whoever had the Live mode on from an older version, without
+ * an account, goes back to the mode used before.
+ */
+private fun enforceLiveLogin() {
+    if (AllSettings.launcherOptimizationMode.getValue() == OptimizationMode.LIVE && !LiveAccounts.canGoLive()) {
+        TokitoStream.setLive(false)
+    }
 }
 
 /**

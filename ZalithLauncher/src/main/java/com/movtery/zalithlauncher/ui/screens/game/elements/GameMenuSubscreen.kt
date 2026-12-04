@@ -507,7 +507,7 @@ private fun GameActionContent(
  * 自定义分辨率的宽高输入卡片
  */
 @Composable
-private fun CustomResolutionContent(
+internal fun CustomResolutionContent(
     onValueCommitted: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -559,7 +559,7 @@ private fun CustomResolutionContent(
 }
 
 @Composable
-private fun ControlOverview(
+internal fun ControlOverview(
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
     contentColor: Color = onCardColor(),
@@ -676,7 +676,7 @@ private fun ControlOverview(
 }
 
 @Composable
-private fun ControlMouse(
+internal fun ControlMouse(
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
     contentColor: Color = onCardColor(),
@@ -798,7 +798,7 @@ private fun ControlMouse(
 }
 
 @Composable
-private fun ControlGamepad(
+internal fun ControlGamepad(
     gamepadViewModel: GamepadViewModel,
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
@@ -933,7 +933,7 @@ private fun ControlGamepad(
 }
 
 @Composable
-private fun ControlGesture(
+internal fun ControlGesture(
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
     contentColor: Color = onCardColor(),
@@ -1108,7 +1108,7 @@ private fun ControlGesture(
 }
 
 @Composable
-private fun ControlGyroscope(
+internal fun ControlGyroscope(
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
     contentColor: Color = onCardColor(),

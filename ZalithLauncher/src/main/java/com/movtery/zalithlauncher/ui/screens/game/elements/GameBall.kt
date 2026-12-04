@@ -22,7 +22,9 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -31,6 +33,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
@@ -121,38 +125,44 @@ private fun GameBallContent(
             .width(IntrinsicSize.Max),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
-            modifier = Modifier
-                .size(30.dp)
-                .graphicsLayer { rotationZ = spin },
-            painter = painterResource(R.drawable.tokito_logo),
-            contentDescription = null
-        )
+        //Plag Launcher: the logo of the launcher, with the FPS beside it (to the side, not under it)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Image(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .graphicsLayer { rotationZ = spin },
+                painter = painterResource(R.drawable.tokito_logo),
+                contentDescription = null
+            )
 
-        if (fps != null) {
-            Spacer(Modifier.height(2.dp))
-            if (fpsDisplayMode == FpsDisplayMode.CHART) {
-                FpsChart(
-                    history = history,
-                    fpsMax = fpsMaxValue,
-                    fpsMin = fpsMinValue
-                )
-            } else {
-                FpsColoredText(
-                    text = fps.toString(),
-                    color = gameFpsColor(fps),
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Black),
-                    shadow = true
+            if (fps != null) {
+                if (fpsDisplayMode == FpsDisplayMode.CHART) {
+                    FpsChart(
+                        history = history,
+                        fpsMax = fpsMaxValue,
+                        fpsMin = fpsMinValue
+                    )
+                } else {
+                    FpsColoredText(
+                        text = fps.toString(),
+                        color = gameFpsColor(fps),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
+                        shadow = true
+                    )
+                }
+            }
+
+            if (FpsGovernorState.danger) {
+                Text(
+                    text = "\u26A0",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = FpsRed
                 )
             }
-        }
-
-        if (FpsGovernorState.danger) {
-            Text(
-                text = "\u26A0",
-                style = MaterialTheme.typography.labelMedium,
-                color = FpsRed
-            )
         }
 
         if (showMemory) {

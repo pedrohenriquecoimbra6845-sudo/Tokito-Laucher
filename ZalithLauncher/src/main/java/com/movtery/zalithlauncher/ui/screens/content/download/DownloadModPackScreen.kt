@@ -26,7 +26,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.movtery.zalithlauncher.ui.components.pixel.TokitoAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -428,7 +428,7 @@ private fun ModPackInstallOperation(
             val dismiss = {
                 updateOperation(ModPackInstallOperation.None)
             }
-            AlertDialog(
+            TokitoAlertDialog(
                 onDismissRequest = dismiss,
                 title = {
                     Text(text = stringResource(R.string.download_install_error_title))

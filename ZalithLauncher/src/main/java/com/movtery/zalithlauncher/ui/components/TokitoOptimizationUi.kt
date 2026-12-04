@@ -68,6 +68,7 @@ import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.OptimizationMode
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import com.movtery.zalithlauncher.tokito.TokitoStream
 
 /**
  * Tokito Launcher: one row for each optimization mode (name and what it does). Tap to choose it.
@@ -399,7 +400,7 @@ fun OptimizationPanel(modifier: Modifier = Modifier) {
         if (tab == 0) {
             OptimizationModeList(
                 selected = mode,
-                onSelect = { AllSettings.launcherOptimizationMode.save(it) }
+                onSelect = { TokitoStream.chooseMode(it) }
             )
             HorizontalDivider()
             LightChunksRow(mode = mode)

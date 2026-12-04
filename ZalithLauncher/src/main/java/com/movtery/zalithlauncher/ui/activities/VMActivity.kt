@@ -21,6 +21,8 @@ package com.movtery.zalithlauncher.ui.activities
 import android.view.MotionEvent
 import com.movtery.zalithlauncher.tokito.TokitoAdpf
 import com.movtery.zalithlauncher.tokito.TokitoCaptureWatcher
+import com.movtery.zalithlauncher.tokito.TokitoLiveWatcher
+import com.movtery.zalithlauncher.tokito.TokitoVoiceBridge
 import com.movtery.zalithlauncher.tokito.TokitoPerf
 import android.annotation.SuppressLint
 import android.content.Context
@@ -639,6 +641,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     override fun onResume() {
         super.onResume()
         fpsGovernor?.setBackground(false)
+        //the microphone permission may have been given while the game was paused
+        voiceBridge?.update()
         withHandler { onResume() }
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_FOCUSED, 1)
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_HOVERED, 1)
@@ -752,6 +756,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         adpf = null
         captureWatcher?.stop()
         captureWatcher = null
+        liveWatcher?.stop()
+        liveWatcher = null
+        voiceBridge?.stop()
+        voiceBridge = null
         getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
         stopAllService()
         withHandler { onDestroy() }
@@ -1016,7 +1024,22 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         adpf = TokitoAdpf(this).also { hints ->
             adpfJob = hints.launchIn(lifecycleScope) { currentDisplay()?.mode?.refreshRate?.roundToInt() ?: 60 }
         }
+        //Plag Launcher: the live is noticed through the account of the player (Twitch/YouTube), once a minute
+        liveWatcher = TokitoLiveWatcher(lifecycleScope).also { it.start() }
+        //Plag Launcher: "My voice in the live" (headphones needed; it follows the switch and the voice mode)
+        voiceBridge = TokitoVoiceBridge(this).also { it.start() }
+        lifecycleScope.launch {
+            snapshotFlow { AllSettings.liveVoiceBridge.state to AllSettings.liveVoiceMode.state }
+                .drop(1)
+                .collect { voiceBridge?.update() }
+        }
     }
+
+    /** Plag Launcher: asks Twitch/YouTube whether the live is on */
+    private var liveWatcher: TokitoLiveWatcher? = null
+
+    /** Plag Launcher: the microphone played again as game sound */
+    private var voiceBridge: TokitoVoiceBridge? = null
 
     /** Plag Launcher: notices the screen recording / live of the "Recording and live" preset */
     private var captureWatcher: TokitoCaptureWatcher? = null

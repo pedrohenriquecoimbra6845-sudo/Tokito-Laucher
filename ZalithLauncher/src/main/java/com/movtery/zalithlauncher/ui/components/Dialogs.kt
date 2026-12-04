@@ -38,7 +38,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
+import com.movtery.zalithlauncher.ui.components.pixel.TokitoAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
@@ -64,7 +64,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.movtery.zalithlauncher.ui.components.pixel.PixelAwareDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.theme.cardColor
@@ -106,7 +106,7 @@ fun SimpleAlertDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    TokitoAlertDialog(
         onDismissRequest = {
             if (dismissByDialog) onDismiss()
         },
@@ -155,7 +155,7 @@ fun SimpleAlertDialog(
     dismissByDialog: Boolean = true,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    TokitoAlertDialog(
         onDismissRequest = {
             if (dismissByDialog) onDismiss()
         },
@@ -193,7 +193,7 @@ fun SimpleAlertDialog(
     onCancel: () -> Unit,
     onDismissRequest: () -> Unit = {}
 ) {
-    AlertDialog(
+    TokitoAlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
             Text(
@@ -238,7 +238,7 @@ fun SimpleAlertDialog(
     confirmText: String = stringResource(R.string.generic_confirm),
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    TokitoAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(

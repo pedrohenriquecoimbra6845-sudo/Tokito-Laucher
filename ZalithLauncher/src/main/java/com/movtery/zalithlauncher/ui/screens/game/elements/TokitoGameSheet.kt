@@ -83,6 +83,7 @@ import com.movtery.zalithlauncher.ui.theme.backgroundColor
 import com.movtery.zalithlauncher.ui.theme.onBackgroundColor
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import com.movtery.zalithlauncher.tokito.TokitoStream
 
 /**
  * Tokito Launcher: the game menu that opens at the bottom of the screen when the flower is tapped.
@@ -283,7 +284,7 @@ private fun ModesSection() {
         OptimizationMode.entries.forEach { entry ->
             FilterChip(
                 selected = entry == mode,
-                onClick = { AllSettings.launcherOptimizationMode.save(entry) },
+                onClick = { TokitoStream.chooseMode(entry) },
                 label = { Text(stringResource(entry.chipRes)) }
             )
         }

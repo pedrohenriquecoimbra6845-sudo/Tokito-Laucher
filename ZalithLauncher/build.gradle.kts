@@ -141,6 +141,14 @@ android {
         versionCode = launcherVersionCode
         versionName = launcherVersionName
         manifestPlaceholders["launcher_name"] = launcherAPPName
+        //Plag Launcher: the icon of the app. "natal" = the Christmas photo (temporary, December to January 6),
+        //"default" = the P. Android cannot swap the icon of the home screen by date without risking that it
+        //disappears, so the season is chosen here (launcher_icon_set in gradle.properties) when a release is built.
+        val iconSet = project.findProperty("launcher_icon_set") as? String ?: "default"
+        manifestPlaceholders["launcher_icon"] =
+            if (iconSet == "natal") "@mipmap/ic_launcher_natal" else "@mipmap/ic_launcher"
+        manifestPlaceholders["launcher_icon_round"] =
+            if (iconSet == "natal") "@mipmap/ic_launcher_natal_round" else "@mipmap/ic_launcher_round"
         buildConfigField("String", "BRAND", "\"$launcherBrand\"")
     }
 

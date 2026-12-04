@@ -23,6 +23,7 @@ import android.hardware.display.DisplayManager
 import android.view.Display
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.movtery.zalithlauncher.game.launch.DeviceProfile
 import com.movtery.zalithlauncher.game.launch.MCOptions
@@ -72,6 +73,9 @@ object TokitoPerf {
     /** What the launcher noticed by itself (Android 15 and newer tells when the screen is recorded) */
     var detectedCapture by mutableIntStateOf(CAPTURE_NONE)
 
+    /** The Twitch or YouTube account of the player says that the live is on (see [TokitoLiveWatcher]) */
+    var detectedLive by mutableStateOf(false)
+
     /** What the player chose in the game menu: -1 = automatic, 0 = off, 1 = on */
     var forcedCapture by mutableIntStateOf(-1)
 
@@ -81,7 +85,7 @@ object TokitoPerf {
      */
     fun captureNow(): Int = when {
         forcedCapture >= 0 -> forcedCapture
-        AllSettings.captureAssist.state -> detectedCapture
+        AllSettings.captureAssist.state -> if (detectedLive) CAPTURE_ON else detectedCapture
         else -> CAPTURE_NONE
     }
 
@@ -170,6 +174,8 @@ object TokitoPerf {
             .onFailure { Logger.warning(TAG, "Could not write the vertical sync option", it) }
         runCatching { applyClouds(version) }
             .onFailure { Logger.warning(TAG, "Could not write the cloud option", it) }
+        runCatching { applyRenderDistance() }
+            .onFailure { Logger.warning(TAG, "Could not write the render distance", it) }
         runCatching { applySuperMode(version) }
             .onFailure { Logger.warning(TAG, "Could not apply the Super Performance Mode", it) }
     }
@@ -183,6 +189,13 @@ object TokitoPerf {
             MCOptions.set("enableVsync", "false")
             AllSettings.perfVsyncApplied.save(false)
         }
+    }
+
+    /** Render distance in chunks (0 = the game decides). The same key is used by every version of the game. */
+    private fun applyRenderDistance() {
+        val chunks = AllSettings.perfRenderDistance.getValue()
+        if (chunks <= 0) return
+        MCOptions.set("renderDistance", chunks.coerceIn(2, 32).toString())
     }
 
     /** Cloud rendering: 0 = the game decides, 1 = off, 2 = fast, 3 = fancy */

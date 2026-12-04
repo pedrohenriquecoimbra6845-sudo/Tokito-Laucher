@@ -81,6 +81,7 @@ import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.utils.ensureCustomResolutionInitialized
 import com.movtery.zalithlauncher.viewmodel.GamepadViewModel
+import com.movtery.zalithlauncher.tokito.TokitoStream
 
 /*
  * Tokito Launcher: the pages of the game menu that are made of the settings the old two-sided menu had, now separated
@@ -286,64 +287,6 @@ internal fun TokitoGamePage(
                 contentColor = contentColor,
                 enabled = AllSettings.showMenuBall.state
             )
-        }
-    }
-}
-
-// ----------------------------------------------------------------------------------------------------- Performance
-
-@Composable
-internal fun TokitoPerformancePage(modifier: Modifier = Modifier) {
-    val color = cardColor(false)
-    val contentColor = onCardColor()
-    val mode = AllSettings.launcherOptimizationMode.state
-    Row(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(1.3f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            SectionTitle(stringResource(R.string.tokito_sheet_modes))
-            //the modes as cards, two in each row
-            OptimizationMode.entries.chunked(2).forEach { pair ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    pair.forEach { entry ->
-                        ModeCard(
-                            modifier = Modifier.weight(1f),
-                            mode = entry,
-                            selected = entry == mode,
-                            onClick = { AllSettings.launcherOptimizationMode.save(entry) }
-                        )
-                    }
-                    if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
-                }
-            }
-            Text(
-                text = stringResource(mode.descRes),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            LiveStatus(mode)
-            SyncHzRow()
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            SectionTitle(stringResource(R.string.game_section_overlay))
             //帧率显示
             MenuSwitchButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -378,22 +321,12 @@ internal fun TokitoPerformancePage(modifier: Modifier = Modifier) {
                 contentColor = contentColor,
                 enabled = AllSettings.showMenuBall.state
             )
-            SectionTitle(stringResource(R.string.game_section_refresh))
-            //请求最高刷新率
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.settings_renderer_max_refresh_rate_title),
-                switch = AllSettings.requestMaxRefreshRate.state,
-                onSwitch = { AllSettings.requestMaxRefreshRate.save(it) },
-                color = color,
-                contentColor = contentColor,
-            )
         }
     }
 }
 
 @Composable
-private fun ModeCard(
+internal fun ModeCard(
     mode: OptimizationMode,
     selected: Boolean,
     modifier: Modifier = Modifier,
@@ -434,7 +367,7 @@ private fun ModeCard(
 
 /** What the governor is doing now: the FPS limit, the screen Hz and the heat (with a colored dot) */
 @Composable
-private fun LiveStatus(mode: OptimizationMode) {
+internal fun LiveStatus(mode: OptimizationMode) {
     if (!mode.isActive) {
         Text(
             text = stringResource(R.string.perf_status_off),
@@ -476,7 +409,7 @@ private fun LiveStatus(mode: OptimizationMode) {
 }
 
 @Composable
-private fun StatPill(
+internal fun StatPill(
     modifier: Modifier,
     label: String,
     value: String,
@@ -513,160 +446,6 @@ private fun StatPill(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1
             )
-        }
-    }
-}
-
-// ----------------------------------------------------------------------------------------------------------- Screen
-
-@Composable
-internal fun TokitoScreenPage(
-    onRefreshWindowSize: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val context = LocalContext.current
-    val color = cardColor(false)
-    val contentColor = onCardColor()
-    val rule = AllSettings.resolutionRule.state
-    Row(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            SectionTitle(stringResource(R.string.game_section_resolution))
-            // 分辨率规则
-            MenuListLayout(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.settings_renderer_resolution_rule_title),
-                items = ResolutionRule.entries,
-                currentItem = rule,
-                onItemChange = { entry ->
-                    AllSettings.resolutionRule.save(entry)
-                    // 自定义分辨率尚未初始化时，以屏幕真实宽高填充
-                    if (entry == ResolutionRule.CUSTOM) {
-                        ensureCustomResolutionInitialized(context)
-                    }
-                    onRefreshWindowSize()
-                },
-                getItemText = { stringResource(it.nameRes) },
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            when (rule) {
-                // 百分比分辨率
-                ResolutionRule.PERCENTAGE -> {
-                    SectionTitle(stringResource(R.string.game_section_scale))
-                    MenuSliderLayout(
-                        modifier = Modifier.fillMaxWidth(),
-                        title = stringResource(R.string.settings_renderer_resolution_scale_title),
-                        value = AllSettings.resolutionRatio.state,
-                        valueRange = AllSettings.resolutionRatio.floatRange,
-                        onValueChange = { value ->
-                            AllSettings.resolutionRatio.updateState(value)
-                        },
-                        onValueChangeFinished = { value ->
-                            AllSettings.resolutionRatio.save(value)
-                            onRefreshWindowSize()
-                        },
-                        suffix = "%",
-                        color = color,
-                        contentColor = contentColor,
-                    )
-                }
-                // 自定义分辨率
-                ResolutionRule.CUSTOM -> {
-                    SectionTitle(stringResource(R.string.game_section_custom_size))
-                    CustomResolutionContent(onValueCommitted = onRefreshWindowSize)
-                }
-                else -> {
-                    Text(
-                        modifier = Modifier.padding(top = 6.dp),
-                        text = stringResource(R.string.game_screen_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        }
-    }
-}
-
-// --------------------------------------------------------------------------------------------------------- Controls
-
-/** Mouse, gamepad, gestures and gyroscope: one chip each (the old tabs of the left side) */
-@Composable
-internal fun TokitoControlsPage(
-    gamepadViewModel: GamepadViewModel,
-    closeScreen: () -> Unit,
-    onInputMethod: () -> Unit,
-    onSendKeycode: () -> Unit,
-    onReplacementControl: () -> Unit,
-    onEditLayout: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var sub by remember { mutableIntStateOf(0) }
-    val subs = remember {
-        listOf(
-            R.string.game_tab_overview to R.drawable.ic_dashboard_filled,
-            R.string.game_tab_mouse to R.drawable.ic_mouse_filled,
-            R.string.game_tab_gamepad to R.drawable.ic_sports_esports_filled,
-            R.string.game_tab_gesture to R.drawable.ic_touch_app_filled,
-            R.string.game_tab_gyroscope to R.drawable.ic_mobile_rotate_filled
-        )
-    }
-    Column(modifier = modifier.fillMaxSize()) {
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            itemsIndexed(subs) { index, (label, icon) ->
-                PillChip(
-                    selected = sub == index,
-                    iconRes = icon,
-                    text = stringResource(label),
-                    compact = true,
-                    onClick = { sub = index }
-                )
-            }
-        }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) {
-            when (sub) {
-                0 -> ControlOverview(
-                    modifier = Modifier.fillMaxSize(),
-                    closeScreen = closeScreen,
-                    onInputMethod = onInputMethod,
-                    onSendKeycode = onSendKeycode,
-                    onReplacementControl = onReplacementControl,
-                    onEditLayout = onEditLayout
-                )
-                1 -> ControlMouse(modifier = Modifier.fillMaxSize())
-                2 -> ControlGamepad(
-                    modifier = Modifier.fillMaxSize(),
-                    gamepadViewModel = gamepadViewModel
-                )
-                3 -> ControlGesture(modifier = Modifier.fillMaxSize())
-                else -> ControlGyroscope(modifier = Modifier.fillMaxSize())
-            }
         }
     }
 }

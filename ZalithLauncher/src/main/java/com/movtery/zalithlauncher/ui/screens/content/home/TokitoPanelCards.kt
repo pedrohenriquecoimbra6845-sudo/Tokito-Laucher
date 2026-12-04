@@ -59,6 +59,7 @@ import com.movtery.zalithlauncher.ui.components.TokitoPopupsDialog
 import com.movtery.zalithlauncher.ui.components.TokitoSkinsDialog
 import com.movtery.zalithlauncher.ui.components.TokitoWhatsNewDialog
 import com.movtery.zalithlauncher.ui.components.shareTokitoAnnouncement
+import com.movtery.zalithlauncher.tokito.TokitoStream
 
 /**
  * Tokito Launcher: a card of the "Principais coisas" panel, with an icon and a title.
@@ -120,7 +121,7 @@ fun TokitoModesCard() {
             OptimizationMode.entries.forEach { entry ->
                 CheckChip(
                     selected = entry == mode,
-                    onClick = { AllSettings.launcherOptimizationMode.save(entry) },
+                    onClick = { TokitoStream.chooseMode(entry) },
                     label = { Text(text = stringResource(entry.chipRes)) }
                 )
             }

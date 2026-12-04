@@ -24,6 +24,8 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.net.Uri
+import android.widget.Toast
+import com.movtery.zalithlauncher.context.GlobalContext
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.OptimizationMode
@@ -148,15 +150,40 @@ object TokitoStream {
         }
     }
 
-    /** Turns the Live mode on (the mode that was on is saved) or off (the saved mode comes back) */
-    fun setLive(on: Boolean) {
+    /** Opens a page in the browser of the phone (the sign-in pages of the platforms do not open inside the launcher) */
+    fun openUrl(context: Context, url: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+            //no browser: nothing else to do
+        }
+    }
+
+    /**
+     * Turns the Live mode on (the mode that was on is saved) or off (the saved mode comes back).
+     * Plag Launcher: the Live mode needs an account of Twitch, YouTube or TikTok (see [LiveAccounts]).
+     * @return false when the Live mode could not be turned on because no account is linked (the player is told why)
+     */
+    fun setLive(on: Boolean): Boolean {
         val mode = AllSettings.launcherOptimizationMode.getValue()
         if (on) {
+            if (!LiveAccounts.canGoLive()) {
+                Toast.makeText(GlobalContext, R.string.live_need_login, Toast.LENGTH_LONG).show()
+                return false
+            }
             if (mode != OptimizationMode.LIVE) AllSettings.tokitoStreamPrevMode.save(mode)
             AllSettings.launcherOptimizationMode.save(OptimizationMode.LIVE)
         } else {
             val before = AllSettings.tokitoStreamPrevMode.getValue()
             AllSettings.launcherOptimizationMode.save(if (before == OptimizationMode.LIVE) OptimizationMode.PVP else before)
         }
+        return true
+    }
+
+    /** Picks an optimization mode from any list of modes. The Live mode goes through [setLive], so it asks for an account */
+    fun chooseMode(mode: OptimizationMode): Boolean {
+        if (mode == OptimizationMode.LIVE) return setLive(true)
+        AllSettings.launcherOptimizationMode.save(mode)
+        return true
     }
 }

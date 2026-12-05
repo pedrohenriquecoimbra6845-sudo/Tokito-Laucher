@@ -87,6 +87,7 @@ import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.setting.enums.toAction
 import com.movtery.zalithlauncher.terracotta.Terracotta
+import com.movtery.zalithlauncher.tokito.TokitoSystemInfo
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.MenuState
 import com.movtery.zalithlauncher.ui.components.rememberBoxSize
@@ -580,6 +581,8 @@ fun GameScreen(
     gamepadViewModel: GamepadViewModel,
 ) {
     val context = LocalContext.current
+    //Plag Launcher: what the loading screen tells about the game (version, renderer, driver, memory, mods)
+    val loadingGame = remember(version) { TokitoSystemInfo.game(version) }
     val viewModel = rememberGameViewModel(version) { mode ->
         eventViewModel.sendEvent(EventViewModel.Event.Game.SwitchIme(mode))
     }
@@ -752,7 +755,11 @@ fun GameScreen(
         )
 
         //Tokito Launcher: the loading screen covers the loading bar of Minecraft until the game is ready
-        TokitoLoadingOverlay()
+        TokitoLoadingOverlay(
+            versionName = version.getVersionName(),
+            game = loadingGame,
+            player = gameHandler.loadingPlayer
+        )
 
         LogBox(
             enableLog = !viewModel.isEditingLayout && logState.value,
@@ -798,7 +805,8 @@ fun GameScreen(
             },
             onShowToast = { text, duration ->
                 eventViewModel.sendToast(text, duration)
-            }
+            },
+            playerName = getAccountName()
         )
 
         if (AllSettings.gamepadControl.state) {

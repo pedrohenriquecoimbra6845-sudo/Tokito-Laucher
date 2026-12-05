@@ -28,6 +28,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.window.DialogProperties
+import com.movtery.zalithlauncher.ui.components.TokitoStatsDialog
+import com.movtery.zalithlauncher.ui.components.music.TokitoMusicDialog
+import com.movtery.zalithlauncher.ui.components.pixel.DialogSurface
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -67,6 +79,7 @@ import com.movtery.zalithlauncher.tokito.TokitoInstalledPack
 import com.movtery.zalithlauncher.tokito.TokitoLinks
 import com.movtery.zalithlauncher.tokito.TokitoNotices
 import com.movtery.zalithlauncher.tokito.TokitoPackInfo
+import com.movtery.zalithlauncher.tokito.TokitoSystemInfo
 import com.movtery.zalithlauncher.tokito.TokitoUpdates
 import com.movtery.zalithlauncher.ui.components.OptimizationDialog
 import com.movtery.zalithlauncher.ui.components.TokiAuthPasswordDialog
@@ -79,10 +92,12 @@ import com.movtery.zalithlauncher.ui.components.TokitoWhatsNewDialog
 import com.movtery.zalithlauncher.ui.components.chat.TokitoChatDialog
 import com.movtery.zalithlauncher.ui.components.chat.rememberTokitoChatUnread
 import com.movtery.zalithlauncher.ui.theme.tokitoPanel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /** Which window of the strip is open */
-private enum class StripDialog { NOTICES, UPDATES, MODES, STREAM, SKINS, NEWS, TOKIAUTH, CHAT, ABOUT }
+private enum class StripDialog { NOTICES, UPDATES, MODES, STREAM, SKINS, NEWS, MUSIC, STATS, TOKIAUTH, CHAT, ABOUT }
 
 /** One tile of the strip */
 private class StripTile(
@@ -149,6 +164,11 @@ fun HomeMainStrip(
     LaunchedEffect(installed) {
         TokitoEntry.finished.first { it }
         TokitoUpdates.refresh(installed)
+    }
+    //Plag Launcher: asks the graphics driver for the name of the GPU once (the loading screen of the game shows it)
+    LaunchedEffect(Unit) {
+        TokitoEntry.finished.first { it }
+        withContext(Dispatchers.IO) { TokitoSystemInfo.cacheGpu() }
     }
 
     val tiles = buildList {
@@ -223,6 +243,24 @@ fun HomeMainStrip(
                     )
                 )
 
+                HomeMainItem.MUSIC -> add(
+                    StripTile(
+                        key = "music",
+                        iconRes = R.drawable.ic_tk_music_note,
+                        label = stringResource(R.string.tokito_main_item_music),
+                        onClick = { dialog = StripDialog.MUSIC }
+                    )
+                )
+
+                HomeMainItem.STATS -> add(
+                    StripTile(
+                        key = "stats",
+                        iconRes = R.drawable.ic_tk_speed,
+                        label = stringResource(R.string.tokito_main_item_stats),
+                        onClick = { dialog = StripDialog.STATS }
+                    )
+                )
+
                 HomeMainItem.STREAM -> add(
                     StripTile(
                         key = "stream",
@@ -293,14 +331,46 @@ fun HomeMainStrip(
 
     //one section for each run of tiles of the same category (the order that the player chose is kept)
     val sections = sectionsOf(tiles)
-    LazyRow(
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    var panel by remember { mutableStateOf(false) }
+    val density = LocalDensity.current
+    Column(
+        modifier = modifier.pointerInput(Unit) {
+            //Plag Launcher: dragging the strip down opens the Main Menu panel (a sideways drag still moves the strip)
+            val threshold = with(density) { 40.dp.toPx() }
+            var total = 0f
+            detectVerticalDragGestures(
+                onDragStart = { total = 0f },
+                onVerticalDrag = { _, amount ->
+                    total += amount
+                    if (total > threshold) {
+                        total = Float.NEGATIVE_INFINITY
+                        panel = true
+                    }
+                }
+            )
+        },
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        itemsIndexed(items = sections, key = { _, section -> section.tiles.first().key }) { index, section ->
-            StripSectionView(section = section, showDivider = index > 0)
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            itemsIndexed(items = sections, key = { _, section -> section.tiles.first().key }) { index, section ->
+                StripSectionView(section = section, showDivider = index > 0)
+            }
         }
+        //the handle that tells the strip can be pulled down
+        Box(
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .size(width = 40.dp, height = 4.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f))
+        )
+    }
+    if (panel) {
+        HomeMainPanel(tiles = tiles, onDismiss = { panel = false })
     }
 
     when (dialog) {
@@ -335,6 +405,8 @@ fun HomeMainStrip(
 
         StripDialog.SKINS -> TokitoSkinsDialog(onDismiss = { dialog = null })
         StripDialog.NEWS -> TokitoWhatsNewDialog(onDismiss = { dialog = null })
+        StripDialog.MUSIC -> TokitoMusicDialog(onDismiss = { dialog = null })
+        StripDialog.STATS -> TokitoStatsDialog(onDismiss = { dialog = null })
         StripDialog.TOKIAUTH -> {
             val name = account?.username
             if (name != null) TokiAuthPasswordDialog(userName = name, onDismiss = { dialog = null })
@@ -343,6 +415,67 @@ fun HomeMainStrip(
         StripDialog.CHAT -> TokitoChatDialog(onDismiss = { dialog = null })
         StripDialog.ABOUT -> HomeAboutDialog(onDismiss = { dialog = null })
         null -> Unit
+    }
+}
+
+/**
+ * Plag Launcher: the Main Menu panel (the strip dragged down). Every tile of the strip is here, bigger and together,
+ * and a tap on one closes the panel and opens it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HomeMainPanel(tiles: List<StripTile>, onDismiss: () -> Unit) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        DialogSurface(modifier = Modifier.fillMaxWidth(0.94f).widthIn(max = 760.dp)) {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.home_menu_panel_title),
+                    style = MaterialTheme.typography.titleLarge
+                )
+                sectionsOf(tiles).forEach { section ->
+                    Text(
+                        text = stringResource(section.group.labelRes),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        section.tiles.forEach { tile ->
+                            StripTileView(
+                                tile = StripTile(
+                                    key = tile.key,
+                                    iconRes = tile.iconRes,
+                                    label = tile.label,
+                                    onClick = {
+                                        onDismiss()
+                                        tile.onClick()
+                                    },
+                                    badge = tile.badge,
+                                    dot = tile.dot,
+                                    highlight = tile.highlight
+                                )
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.home_menu_panel_hint),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
 
@@ -355,7 +488,7 @@ private class StripSection(val group: HomeMainGroup, val tiles: List<StripTile>)
 private fun groupOf(key: String): HomeMainGroup = when {
     key == "notices" || key == "updates" -> HomeMainGroup.UPDATES
     key.startsWith("lib_") -> HomeMainGroup.LIBRARY
-    key == "modes" || key == "skins" || key == "wallpaper" || key == "news" -> HomeMainGroup.GAME
+    key == "modes" || key == "skins" || key == "wallpaper" || key == "news" || key == "music" -> HomeMainGroup.GAME
     key == "stream" || key == "chat" || key == "discord" -> HomeMainGroup.LIVE
     else -> HomeMainGroup.MORE
 }

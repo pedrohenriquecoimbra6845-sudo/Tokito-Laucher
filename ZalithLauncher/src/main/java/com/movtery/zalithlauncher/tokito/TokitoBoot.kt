@@ -100,6 +100,28 @@ object TokitoBoot {
     @Volatile
     private var lastLineMs = 0L
 
+    /**
+     * The last line of the log of the game. The loading screen reads it once a second, so no state is written for
+     * every line (the game can print hundreds of lines in a second).
+     */
+    @Volatile
+    private var lastLine: String = ""
+
+    fun lastLogLine(): String = lastLine
+
+    /**
+     * The Java that the game runs on (for example "Java 21"). The launcher of the game writes it when it picks the
+     * runtime; the loading screen reads it once a second.
+     */
+    @Volatile
+    private var javaText: String = ""
+
+    fun noteJava(text: String) {
+        javaText = text
+    }
+
+    fun javaText(): String = javaText
+
     /** Milliseconds without any new line in the log of the game (0 while no line arrived yet) */
     fun quietMillis(): Long = if (lastLineMs == 0L) 0L else SystemClock.elapsedRealtime() - lastLineMs
 
@@ -128,6 +150,8 @@ object TokitoBoot {
         }
         atlases = 0
         lastLineMs = 0L
+        lastLine = ""
+        javaText = ""
         progress = 0.05f
         stage = Stage.START
         ready = false
@@ -140,6 +164,7 @@ object TokitoBoot {
 
     private fun onLogLine(line: String) {
         lastLineMs = SystemClock.elapsedRealtime()
+        lastLine = line.trim().take(140)
         if (!loading || ready) return
         when {
             //the sound engine is the last thing that starts before the title screen

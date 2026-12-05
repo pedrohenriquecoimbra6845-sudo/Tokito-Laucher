@@ -33,6 +33,7 @@ import com.movtery.zalithlauncher.setting.enums.AppLanguage
 import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
 import com.movtery.zalithlauncher.setting.enums.DarkMode
 import com.movtery.zalithlauncher.setting.enums.FpsDisplayMode
+import com.movtery.zalithlauncher.setting.enums.LoadingTheme
 import com.movtery.zalithlauncher.setting.enums.GamepadInputMode
 import com.movtery.zalithlauncher.setting.enums.GestureActionType
 import com.movtery.zalithlauncher.setting.enums.MirrorSourceType
@@ -1003,6 +1004,29 @@ object AllSettings : SettingsRegistry() {
      */
     val perfRenderDistance = intSetting("perfRenderDistance", 0, 0, 32)
 
+    // ---------------------------------------------------------------------------------- Plag: statistics (see TokitoStats)
+
+    /** Plag Launcher: how many times the game was opened */
+    val statsLaunches = intSetting("statsLaunches", 0, 0, Int.MAX_VALUE)
+
+    /** Plag Launcher: the time played, in milliseconds (only while the game is drawing on the screen) */
+    val statsPlayedMs = longSetting("statsPlayedMs", 0L, 0L, Long.MAX_VALUE)
+
+    /** Plag Launcher: the longest session, in milliseconds */
+    val statsLongestMs = longSetting("statsLongestMs", 0L, 0L, Long.MAX_VALUE)
+
+    /** Plag Launcher: the first time the game was opened (0 = never) and the last time it was on the screen */
+    val statsFirstMs = longSetting("statsFirstMs", 0L, 0L, Long.MAX_VALUE)
+    val statsLastMs = longSetting("statsLastMs", 0L, 0L, Long.MAX_VALUE)
+
+    /** Plag Launcher: the name of the last version that was played */
+    val statsLastVersion = stringSetting("statsLastVersion", "")
+
+    /** Plag Launcher: the sum and the number of the FPS measures (for the average) and the best FPS */
+    val statsFpsSum = longSetting("statsFpsSum", 0L, 0L, Long.MAX_VALUE)
+    val statsFpsCount = longSetting("statsFpsCount", 0L, 0L, Long.MAX_VALUE)
+    val statsBestFps = intSetting("statsBestFps", 0, 0, 100000)
+
     /**
      * Plag Launcher (Performance): the launcher wrote `enableVsync:true` in the options of the game at the last start
      * (so it can write `false` again when the switch is turned off)
@@ -1035,4 +1059,24 @@ object AllSettings : SettingsRegistry() {
      * Plag Launcher (Performance): sends the frame work of the game to the Android scheduler (ADPF, Android 12+)
      */
     val perfAdpf = boolSetting("perfAdpf", true)
+
+    /**
+     * Plag Launcher (Chat): the servers of the friends chat that this phone is in, as a JSON list
+     * (code of the server, name that only this phone shows, channels). The messages are not saved.
+     */
+    val chatRooms = stringSetting("chatRooms", "[]")
+
+    /** Plag Launcher (Chat): who this install is (random), so that the chat knows which messages are mine */
+    val chatUserId = stringSetting("chatUserId", "")
+
+    /** Plag Launcher: the look of the loading screen of the game (see [LoadingTheme]) */
+    val loadingTheme = enumSetting("loadingTheme", LoadingTheme.GLASS)
+
+    /**
+     * Plag Launcher: name of the GPU and version of the graphics driver of the phone. The launcher asks the driver
+     * once, every time it opens; the game process only reads them (it does not open another graphics context while
+     * the game starts).
+     */
+    val deviceGpuName = stringSetting("deviceGpuName", "")
+    val deviceGlVersion = stringSetting("deviceGlVersion", "")
 }

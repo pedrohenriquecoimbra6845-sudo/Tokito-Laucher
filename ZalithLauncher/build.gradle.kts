@@ -164,8 +164,9 @@ android {
         }
         debug {
             isMinifyEnabled = false
+            //Plag Launcher: the id keeps its ".debug" suffix on purpose (changing it would install a second app and the
+            //saved accounts/settings of the first one would not follow). The version has NO suffix: it is only r0.0.1.
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
             signingConfig = signingConfigs.getByName("debugBuild")
         }
     }
@@ -290,7 +291,7 @@ androidComponents {
                 }
 
                 (output.getFilter(ABI)?.identifier ?: "all").let { abi ->
-                    val baseName = "$launcherName-${if (variant.buildType == "release") launcherVersionName else "Debug-$launcherVersionName"}"
+                    val baseName = "$launcherName-$launcherVersionName"
                     output.outputFileName = if (abi == "all") "$baseName.apk" else "$baseName-$abi.apk"
                 }
             }

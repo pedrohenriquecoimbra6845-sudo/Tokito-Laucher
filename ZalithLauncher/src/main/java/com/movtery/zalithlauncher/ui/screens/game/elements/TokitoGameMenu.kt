@@ -74,6 +74,7 @@ import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.FpsColoredText
 import com.movtery.zalithlauncher.ui.components.TokitoStreamGameTab
+import com.movtery.zalithlauncher.tokito.TokitoChat
 import com.movtery.zalithlauncher.ui.components.chat.TokitoChatGameTab
 import com.movtery.zalithlauncher.ui.components.gameFpsColor
 import com.movtery.zalithlauncher.ui.components.music.MiniPlayerChip
@@ -128,13 +129,18 @@ fun TokitoGameMenu(
     onRefreshWindowSize: () -> Unit,
     onReplacementControl: () -> Unit,
     onEditLayout: () -> Unit,
-    onShowToast: (AndroidStringText, Int) -> Unit
+    onShowToast: (AndroidStringText, Int) -> Unit,
+    playerName: String? = null
 ) {
     val context = LocalContext.current
 
     //the music follows the menu (the settings of the player say if it plays in the game and if it goes on after)
     LaunchedEffect(visible) {
         if (visible) TokitoMusic.menuOpened(context) else TokitoMusic.menuClosed()
+    }
+    //the chat connects when the menu is opened (only if the player is in a server of the chat)
+    LaunchedEffect(visible) {
+        if (visible) TokitoChat.start(context)
     }
     BackHandler(enabled = visible) { onClose() }
 
@@ -250,7 +256,7 @@ fun TokitoGameMenu(
                         MenuTab.GESTURES -> ControlGesture(modifier = Modifier.fillMaxSize())
                         MenuTab.GYROSCOPE -> ControlGyroscope(modifier = Modifier.fillMaxSize())
                         MenuTab.STREAM -> TokitoStreamGameTab(modifier = Modifier.fillMaxSize())
-                        MenuTab.CHAT -> TokitoChatGameTab(modifier = Modifier.fillMaxSize())
+                        MenuTab.CHAT -> TokitoChatGameTab(modifier = Modifier.fillMaxSize(), playerName = playerName)
                     }
                 }
             }
@@ -298,6 +304,7 @@ private fun MenuHeader(
                     selected = index == tabIndex,
                     iconRes = tab.iconRes,
                     text = stringResource(tab.labelRes),
+                    badge = if (tab == MenuTab.CHAT) TokitoChat.totalUnread else 0,
                     onClick = { onTabChange(index) }
                 )
             }

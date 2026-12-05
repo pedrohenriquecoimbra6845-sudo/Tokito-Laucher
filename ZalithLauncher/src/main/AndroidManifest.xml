@@ -249,6 +249,19 @@
         <package android:name="com.google.android.youtube"/>
         <package android:name="com.zhiliaoapp.musically"/>
         <package android:name="com.ss.android.ugc.trill"/>
+        <!-- Plag Launcher: the loading screen of the game looks for a root manager app (it only says which one is installed) -->
+        <package android:name="com.topjohnwu.magisk"/>
+        <package android:name="io.github.vvb2060.magisk"/>
+        <package android:name="io.github.huskydg.magisk"/>
+        <package android:name="me.weishu.kernelsu"/>
+        <package android:name="com.rifsxd.ksunext"/>
+        <package android:name="com.sukisu.ultra"/>
+        <package android:name="me.bmax.apatch"/>
+        <package android:name="eu.chainfire.supersu"/>
+        <package android:name="com.koushikdutta.superuser"/>
+        <package android:name="com.noshufou.android.su"/>
+        <package android:name="com.thirdparty.superuser"/>
+        <package android:name="com.kingroot.kinguser"/>
         <intent>
             <action android:name="android.intent.action.MAIN" />
         </intent>

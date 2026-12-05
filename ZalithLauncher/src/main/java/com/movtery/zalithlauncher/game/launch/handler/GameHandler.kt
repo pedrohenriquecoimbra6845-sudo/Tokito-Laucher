@@ -36,6 +36,7 @@ import com.movtery.zalithlauncher.game.launch.GameLauncher
 import com.movtery.zalithlauncher.game.launch.LaunchConfig
 import com.movtery.zalithlauncher.game.launch.MCOptions
 import com.movtery.zalithlauncher.tokito.TokitoPerf
+import com.movtery.zalithlauncher.tokito.TokitoSystemInfo
 import com.movtery.zalithlauncher.game.launch.OptimizationProfile
 import com.movtery.zalithlauncher.game.launch.loadLanguage
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
@@ -76,6 +77,9 @@ class GameHandler(
 ) {
     private val version = config.version
     private val account = config.account
+
+    /** Plag Launcher: who is playing (name, skin file, kind of account), for the loading screen */
+    val loadingPlayer: TokitoSystemInfo.Player = TokitoSystemInfo.player(account)
 
     private val _inputArea = MutableStateFlow<IntRect?>(null)
     override val inputArea = _inputArea.asStateFlow()

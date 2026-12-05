@@ -57,9 +57,11 @@ enum class HomeMainItem(
     SKINS("skins", HomeMainGroup.GAME, R.string.tokito_main_item_skins, R.string.home_item_skins_desc, R.drawable.ic_checkroom),
     POPUPS("popups", HomeMainGroup.GAME, R.string.tokito_main_item_popups, R.string.home_item_wall_desc, R.drawable.ic_photo_library_outlined),
     NEWS("news", HomeMainGroup.GAME, R.string.tokito_main_item_news, R.string.home_item_news_desc, R.drawable.ic_info_outlined),
+    MUSIC("music", HomeMainGroup.GAME, R.string.tokito_main_item_music, R.string.home_item_music_desc, R.drawable.ic_tk_music_note),
     STREAM("stream", HomeMainGroup.LIVE, R.string.home_stream, R.string.home_item_stream_desc, R.drawable.ic_video_settings),
     CHAT("chat", HomeMainGroup.LIVE, R.string.home_chat, R.string.home_item_chat_desc, R.drawable.ic_stream_chat),
     DISCORD("discord", HomeMainGroup.LIVE, R.string.home_discord, R.string.home_item_discord_desc, R.drawable.ic_link),
+    STATS("stats", HomeMainGroup.MORE, R.string.tokito_main_item_stats, R.string.home_item_stats_desc, R.drawable.ic_tk_speed),
     CARDS("cards", HomeMainGroup.MORE, R.string.home_cards, R.string.home_item_cards_desc, R.drawable.ic_dashboard_outlined)
 }
 

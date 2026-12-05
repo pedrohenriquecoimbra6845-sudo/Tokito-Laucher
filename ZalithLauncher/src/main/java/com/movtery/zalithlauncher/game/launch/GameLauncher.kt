@@ -42,6 +42,7 @@ import com.movtery.zalithlauncher.game.multirt.Runtime
 import com.movtery.zalithlauncher.game.multirt.RuntimesManager
 import com.movtery.zalithlauncher.game.plugin.Plugin
 import com.movtery.zalithlauncher.game.plugin.driver.DriverPluginManager
+import com.movtery.zalithlauncher.tokito.TokitoBoot
 import com.movtery.zalithlauncher.tokito.TokitoDriverGuard
 import com.movtery.zalithlauncher.tokito.TokitoRestart
 import com.movtery.zalithlauncher.game.plugin.renderer.RendererPluginManager
@@ -293,6 +294,8 @@ class GameLauncher(
         customArgs: String
     ): Int {
         val runtime = RuntimesManager.forceReload(javaRuntime)
+        //Tokito Launcher: the loading screen shows the Java that was really picked
+        TokitoBoot.noteJava(if (runtime.javaVersion > 0) "Java ${runtime.javaVersion}" else runtime.name)
 
         val gameDirPath = version.getGameDir()
 

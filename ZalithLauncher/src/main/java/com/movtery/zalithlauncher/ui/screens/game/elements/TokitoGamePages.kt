@@ -64,6 +64,7 @@ import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.launch.FpsGovernorState
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.FpsDisplayMode
+import com.movtery.zalithlauncher.setting.enums.LoadingTheme
 import com.movtery.zalithlauncher.setting.enums.OptimizationMode
 import com.movtery.zalithlauncher.setting.enums.ResolutionRule
 import com.movtery.zalithlauncher.setting.unit.floatRange
@@ -320,6 +321,25 @@ internal fun TokitoGamePage(
                 color = color,
                 contentColor = contentColor,
                 enabled = AllSettings.showMenuBall.state
+            )
+            //Plag Launcher: the look of the loading screen of the game (it shows the next time the game opens)
+            SectionTitle(stringResource(R.string.boot_theme_title))
+            MenuListLayout(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.boot_theme_title),
+                items = LoadingTheme.entries,
+                currentItem = AllSettings.loadingTheme.state,
+                onItemChange = { entry ->
+                    AllSettings.loadingTheme.save(entry)
+                },
+                getItemText = { stringResource(it.nameRes) },
+                color = color,
+                contentColor = contentColor
+            )
+            Text(
+                text = stringResource(R.string.boot_theme_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = contentColor.copy(alpha = 0.6f)
             )
         }
     }

@@ -22,6 +22,7 @@ import android.view.MotionEvent
 import com.movtery.zalithlauncher.tokito.TokitoAdpf
 import com.movtery.zalithlauncher.tokito.TokitoCaptureWatcher
 import com.movtery.zalithlauncher.tokito.TokitoLiveWatcher
+import com.movtery.zalithlauncher.tokito.TokitoStats
 import com.movtery.zalithlauncher.tokito.TokitoVoiceBridge
 import com.movtery.zalithlauncher.tokito.TokitoPerf
 import android.annotation.SuppressLint
@@ -160,6 +161,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -641,6 +643,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     override fun onResume() {
         super.onResume()
         fpsGovernor?.setBackground(false)
+        TokitoStats.setForeground(true)
         //the microphone permission may have been given while the game was paused
         voiceBridge?.update()
         withHandler { onResume() }
@@ -651,6 +654,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     override fun onPause() {
         super.onPause()
         fpsGovernor?.setBackground(true)
+        TokitoStats.setForeground(false)
         withHandler { onPause() }
         CallbackBridge.resetInputState()
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_FOCUSED, 0)
@@ -749,6 +753,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     override fun onDestroy() {
+        TokitoStats.flush()
         fpsGovernor?.stop()
         fpsGovernor = null
         adpfJob?.cancel()
@@ -1028,6 +1033,17 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         liveWatcher = TokitoLiveWatcher(lifecycleScope).also { it.start() }
         //Plag Launcher: "My voice in the live" (headphones needed; it follows the switch and the voice mode)
         voiceBridge = TokitoVoiceBridge(this).also { it.start() }
+        //Plag Launcher: the statistics of the player (time played, times opened, FPS): real numbers, kept on this phone
+        TokitoStats.gameStarted(runCatching { vmViewModel.session.activityTitle }.getOrNull())
+        lifecycleScope.launch {
+            var tick = 0
+            while (isActive) {
+                delay(5000L)
+                TokitoStats.sampleFps(CallbackBridge.getCurrentFps())
+                tick += 1
+                if (tick % 6 == 0) TokitoStats.flush()
+            }
+        }
         lifecycleScope.launch {
             snapshotFlow { AllSettings.liveVoiceBridge.state to AllSettings.liveVoiceMode.state }
                 .drop(1)

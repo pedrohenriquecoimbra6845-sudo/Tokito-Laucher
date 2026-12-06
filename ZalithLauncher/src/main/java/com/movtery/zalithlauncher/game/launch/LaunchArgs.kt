@@ -48,7 +48,9 @@ import com.movtery.zalithlauncher.utils.string.isLowerTo
 import com.movtery.zalithlauncher.utils.string.isNotEmptyOrBlank
 import com.movtery.zalithlauncher.utils.string.splitPreservingQuotes
 import com.movtery.zalithlauncher.utils.string.toUnicodeEscaped
+import com.movtery.zalithlauncher.tokito.Brand
 import java.io.File
+import java.util.Locale
 
 private const val TAG = "LaunchArgs"
 
@@ -236,6 +238,9 @@ class LaunchArgs(
         argsList.add("-Dminecraft.client.jar=${clientJar.absolutePath}")
         argsList.add("-Dminecraft.launcher.brand=${BuildKeys.LAUNCHER_NAME}")
         argsList.add("-Dminecraft.launcher.version=${BuildConfig.VERSION_NAME}")
+        //Núcleo (mod): says which launcher this is and its language, so the mod does not have to guess
+        argsList.add("-Dnucleo.launcher=${Brand.id}")
+        argsList.add("-Dnucleo.lang=${Locale.getDefault().language}")
 
         return argsList
     }

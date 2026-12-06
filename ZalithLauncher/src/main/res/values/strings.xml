@@ -3861,7 +3861,7 @@
     <string name="nucleo_in_use">in use</string>
     <string name="nucleo_pc_note">The PC launchers are found inside the game, by their files. These badges are made by the Plag Launcher: they are not the official logos.</string>
     <string name="nucleo_mod_title">Nucleo mod</string>
-    <string name="nucleo_mod_body">A Minecraft mod that shows the logo of the launcher in use, on the left, and the logos of the others beside it. It finds the launcher with simple rules (files, folders and properties of the game): it is not artificial intelligence and it can be wrong. The files of the mod are on the downloads page, with the versions that were built.</string>
+    <string name="nucleo_mod_body">A Minecraft mod that draws, on the left of the title screen, the Plag Launcher logo and small tags of the other launchers (phone and PC), and marks the one in use. It finds the launcher with simple rules (files, folders and properties of the game): it is not artificial intelligence and it can be wrong. The files of the mod are on the downloads page, only for the versions that were built.</string>
     <string name="nucleo_open_downloads">Downloads</string>
     <string name="renderer_zink_mesa23_name">Zink Mesa 23 (experimental)</string>
     <string name="renderer_zink_mesa23_summary">Vulkan with the newest Mesa. It tries to be the fastest, but it is new: if the game crashes or the screen turns black, go back to Kopper Zink.</string>

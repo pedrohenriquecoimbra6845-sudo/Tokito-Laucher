@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "plagnucleo",
+    "name": "Nucleo (Plag Launcher)",
+    "description": "Shows the Plag Launcher logo and small tags of other launchers (phone and computer) on the title screen and marks the one that seems to be in use. The detection is a guess made from files and properties, not artificial intelligence.",
+    "version": "0.1.0",
+    "mcversion": "1.8.9",
+    "url": "https://github.com/pedrohenriquecoimbra6845-sudo/Tokito-Laucher",
+    "updateUrl": "",
+    "authorList": [
+      "Claude", "pedznb"
+    ],
+    "credits": "Plag Launcher",
+    "logoFile": "assets/plagnucleo/icon.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

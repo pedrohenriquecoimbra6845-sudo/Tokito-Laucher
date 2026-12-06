@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - '**'
+    # the Nucleo mod has its own workflow (nucleo-mod.yml)
+    paths-ignore:
+      - 'nucleo-mod/**'
+      - '.github/workflows/nucleo-mod.yml'
   workflow_dispatch:
 
 jobs:

@@ -1,0 +1,140 @@
+name: Nucleo Mod
+
+# Builds the Nucleo mod (the panel with the launcher logos on the Minecraft title screen):
+#   Fabric 1.21.11, Fabric 26.2 and Forge 1.8.9.
+# On the "plag" branch the jars are also published in the release "nucleo-latest".
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nucleo-mod/**'
+      - '.github/workflows/nucleo-mod.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Shared code (Java 8) and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compile for Java 8 and run the tests
+        run: |
+          mkdir -p out test-out
+          javac --release 8 -Xlint:all -d out $(find nucleo-mod/common/java -name '*.java')
+          javac -cp out -d test-out $(find nucleo-mod/common/test -name '*.java')
+          java -Djava.awt.headless=true -cp out:test-out com.plag.nucleo.NucleoSelfTest
+
+      - name: Draw pictures of the panel
+        continue-on-error: true
+        run: java -Djava.awt.headless=true -cp out:test-out com.plag.nucleo.NucleoSelfTest --png pictures
+
+      - name: Save the pictures
+        uses: actions/upload-artifact@v7
+        with:
+          name: nucleo-pictures
+          path: pictures/
+          if-no-files-found: ignore
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: fabric-1.21.11
+            dir: nucleo-mod/fabric-1.21.11
+            java: '25'
+            distribution: microsoft
+          - name: fabric-26.2
+            dir: nucleo-mod/fabric-26.2
+            java: '25'
+            distribution: microsoft
+          - name: forge-1.8.9
+            dir: nucleo-mod/forge-1.8.9
+            java: '17'
+            distribution: temurin
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: ${{ matrix.distribution }}
+
+      - name: Setup Gradle (cache)
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build
+        working-directory: ${{ matrix.dir }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --stacktrace
+
+      - name: Collect the jar
+        run: |
+          mkdir -p dist
+          for jar in ${{ matrix.dir }}/build/libs/*.jar; do
+            case "$jar" in
+              *-sources.jar|*-dev.jar|*-without-deps.jar) continue ;;
+            esac
+            cp "$jar" dist/
+          done
+          ls -la dist
+          test -n "$(ls dist/*.jar 2>/dev/null)"
+
+      - name: Save the jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: nucleo-${{ matrix.name }}
+          path: dist/*.jar
+          if-no-files-found: error
+
+  release:
+    name: Publish the jars
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' && (github.ref_name == 'plag' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download the jars
+        uses: actions/download-artifact@v8
+        with:
+          pattern: nucleo-f*
+          merge-multiple: true
+          path: dist
+
+      - name: Show what will be published
+        run: ls -la dist
+
+      - name: Publish in the release nucleo-latest
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: nucleo-latest
+          name: Nucleo mod (latest build)
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: dist/*.jar
+          body: |
+            The Nucleo mod of the Plag Launcher: a small panel on the Minecraft title screen with the Plag Launcher logo, tags of other launchers (phone and PC) and the one that seems to be in use.
+
+            Put the .jar of your game version in the `mods` folder of that version (Fabric needs Fabric API; Forge 1.8.9 needs Forge).
+
+            O mod Núcleo do Plag Launcher: um painel na tela inicial do Minecraft com a logo do Plag Launcher, selos de outros launchers (celular e PC) e o que parece estar em uso.
+
+            Coloque o .jar da versão do seu jogo na pasta `mods` dessa versão (o Fabric precisa do Fabric API; o Forge 1.8.9 precisa do Forge).
+
+            Only the versions that appear in the files below were built. / Só as versões que aparecem nos arquivos abaixo foram compiladas.

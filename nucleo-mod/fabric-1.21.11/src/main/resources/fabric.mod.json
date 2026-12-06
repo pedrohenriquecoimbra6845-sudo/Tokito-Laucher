@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "plag_nucleo",
+	"version": "${version}",
+	"name": "Nucleo (Plag Launcher)",
+	"description": "Shows the Plag Launcher logo and small tags of other launchers (phone and computer) on the title screen and marks the one that seems to be in use. The detection is a guess made from files and properties, not artificial intelligence.",
+	"authors": [
+		"Claude", "pedznb"
+	],
+	"contact": {
+		"sources": "https://github.com/pedrohenriquecoimbra6845-sudo/Tokito-Laucher"
+	},
+	"license": "GPL-3.0-only",
+	"icon": "assets/plag_nucleo/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.plag.nucleo.fabric.NucleoClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

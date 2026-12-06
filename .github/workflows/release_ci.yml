@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   Build:
+    # the release that only holds the Nucleo mod jars is not an app release
+    if: ${{ github.event.release.tag_name != 'nucleo-latest' }}
     uses: ./.github/workflows/build.yml
     with:
       variant: Release

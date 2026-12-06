@@ -62,6 +62,7 @@ enum class HomeMainItem(
     CHAT("chat", HomeMainGroup.LIVE, R.string.home_chat, R.string.home_item_chat_desc, R.drawable.ic_stream_chat),
     DISCORD("discord", HomeMainGroup.LIVE, R.string.home_discord, R.string.home_item_discord_desc, R.drawable.ic_link),
     STATS("stats", HomeMainGroup.MORE, R.string.tokito_main_item_stats, R.string.home_item_stats_desc, R.drawable.ic_tk_speed),
+    NUCLEO("nucleo", HomeMainGroup.MORE, R.string.tokito_main_item_nucleo, R.string.home_item_nucleo_desc, R.drawable.ic_dashboard_filled),
     CARDS("cards", HomeMainGroup.MORE, R.string.home_cards, R.string.home_item_cards_desc, R.drawable.ic_dashboard_outlined)
 }
 

@@ -262,6 +262,19 @@
         <package android:name="com.noshufou.android.su"/>
         <package android:name="com.thirdparty.superuser"/>
         <package android:name="com.kingroot.kinguser"/>
+        <!-- Plag Launcher: the Nucleo lists the launchers that are installed on this phone -->
+        <package android:name="net.kdt.pojavlaunch"/>
+        <package android:name="net.kdt.pojavlaunch.debug"/>
+        <package android:name="com.movtery.zalithlauncher"/>
+        <package android:name="com.movtery.zalithlauncher.debug"/>
+        <package android:name="com.tungsten.fcl"/>
+        <package android:name="git.artdeell.mojo"/>
+        <package android:name="com.tokito.laucher"/>
+        <package android:name="com.tokito.laucher.debug"/>
+        <package android:name="com.tokito.laucher.preview"/>
+        <package android:name="com.tokito.laucher.preview.debug"/>
+        <package android:name="com.plag.launcher"/>
+        <package android:name="com.plag.launcher.debug"/>
         <intent>
             <action android:name="android.intent.action.MAIN" />
         </intent>

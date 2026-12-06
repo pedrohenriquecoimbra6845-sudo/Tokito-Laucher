@@ -37,6 +37,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.window.DialogProperties
+import com.movtery.zalithlauncher.ui.components.TokitoNucleoDialog
 import com.movtery.zalithlauncher.ui.components.TokitoStatsDialog
 import com.movtery.zalithlauncher.ui.components.music.TokitoMusicDialog
 import com.movtery.zalithlauncher.ui.components.pixel.DialogSurface
@@ -97,7 +98,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /** Which window of the strip is open */
-private enum class StripDialog { NOTICES, UPDATES, MODES, STREAM, SKINS, NEWS, MUSIC, STATS, TOKIAUTH, CHAT, ABOUT }
+private enum class StripDialog { NOTICES, UPDATES, MODES, STREAM, SKINS, NEWS, MUSIC, STATS, NUCLEO, TOKIAUTH, CHAT, ABOUT }
 
 /** One tile of the strip */
 private class StripTile(
@@ -261,6 +262,15 @@ fun HomeMainStrip(
                     )
                 )
 
+                HomeMainItem.NUCLEO -> add(
+                    StripTile(
+                        key = "nucleo",
+                        iconRes = R.drawable.ic_dashboard_filled,
+                        label = stringResource(R.string.tokito_main_item_nucleo),
+                        onClick = { dialog = StripDialog.NUCLEO }
+                    )
+                )
+
                 HomeMainItem.STREAM -> add(
                     StripTile(
                         key = "stream",
@@ -407,6 +417,7 @@ fun HomeMainStrip(
         StripDialog.NEWS -> TokitoWhatsNewDialog(onDismiss = { dialog = null })
         StripDialog.MUSIC -> TokitoMusicDialog(onDismiss = { dialog = null })
         StripDialog.STATS -> TokitoStatsDialog(onDismiss = { dialog = null })
+        StripDialog.NUCLEO -> TokitoNucleoDialog(onOpenLink = openLink, onDismiss = { dialog = null })
         StripDialog.TOKIAUTH -> {
             val name = account?.username
             if (name != null) TokiAuthPasswordDialog(userName = name, onDismiss = { dialog = null })

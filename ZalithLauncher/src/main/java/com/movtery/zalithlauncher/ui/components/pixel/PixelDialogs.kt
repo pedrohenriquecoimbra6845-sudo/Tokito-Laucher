@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -209,13 +208,14 @@ private fun PixelDialogShell(
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 contentAlignment = Alignment.Center
             ) {
+                val availableHeight = maxHeight
                 PixelSparkles(modifier = Modifier.matchParentSize())
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     PixelPanel(
                         modifier = Modifier
                             .widthIn(max = maxWidth)
                             .fillMaxWidth()
-                            .heightIn(max = maxHeight - (if (caption != null) 34.dp else 0.dp))
+                            .heightIn(max = availableHeight - (if (caption != null) 34.dp else 0.dp))
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null

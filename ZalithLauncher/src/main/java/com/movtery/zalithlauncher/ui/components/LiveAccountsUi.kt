@@ -626,7 +626,7 @@ fun LiveGameStatus() {
         } else {
             stringResource(
                 R.string.live_game_accounts,
-                accounts.joinToString(", ") { stringResource(it.platform.labelRes) + " " + it.name }
+                accounts.map { stringResource(it.platform.labelRes) + " " + it.name }.joinToString(", ")
             )
         },
         style = MaterialTheme.typography.bodySmall,

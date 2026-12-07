@@ -1068,8 +1068,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
      * Plag Launcher: "Zero-Latency Touch". On the first touch of a gesture the window asks Android to deliver the
      * next events as soon as they come, not grouped with the screen frames.
      */
-    override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
-        if (ev != null && ev.actionMasked == MotionEvent.ACTION_DOWN && TokitoPerf.zeroLatencyTouch()) {
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN && TokitoPerf.zeroLatencyTouch()) {
             runCatching { window.decorView.requestUnbufferedDispatch(ev) }
         }
         return super.dispatchTouchEvent(ev)

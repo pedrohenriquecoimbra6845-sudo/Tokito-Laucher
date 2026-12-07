@@ -2308,17 +2308,10 @@
     <string name="music_keep_playing">Continuar tocando quando o menu fechar</string>
     <string name="music_cat_all">Todas</string>
     <string name="music_cat_all_desc">Todas as músicas originais do launcher. Foram feitas para ele: sem samples e sem melodias copiadas.</string>
-    <string name="music_cat_killstreak">Killstreak</string>
-    <string name="music_cat_killstreak_desc">Músicas que ficam mais rápidas conforme a sequência cresce: 5, 10, 25, 50 e 100.</string>
     <string name="music_cat_chill">Chill</string>
     <string name="music_cat_chill_desc">Músicas calmas e suaves para construir e explorar.</string>
     <string name="music_cat_retro">Retrô</string>
     <string name="music_cat_retro_desc">Músicas de aventura no estilo 8 bits.</string>
-    <string name="music_track_streak_05">Killstreak 5 · Aquecendo</string>
-    <string name="music_track_streak_10">Killstreak 10 · Embalo</string>
-    <string name="music_track_streak_25">Killstreak 25 · Fúria</string>
-    <string name="music_track_streak_50">Killstreak 50 · Imparável</string>
-    <string name="music_track_streak_100">Killstreak 100 · Lenda</string>
     <string name="music_track_chill_horizonte">Horizonte</string>
     <string name="music_track_chill_luar">Luar</string>
     <string name="music_track_retro_aventura">Aventura</string>

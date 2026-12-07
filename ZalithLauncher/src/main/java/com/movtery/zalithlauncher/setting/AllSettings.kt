@@ -585,14 +585,14 @@ object AllSettings : SettingsRegistry() {
     val menuMusicVolume = intSetting("menuMusicVolume", 55, 0..100)
 
     /**
-     * Tokito Launcher: the game menu plays the music while it is open
+     * Tokito Launcher: the game menu starts the music by itself when it opens (off: only the play button starts it)
      */
-    val menuMusicInGame = boolSetting("menuMusicInGame", true)
+    val menuMusicInGame = boolSetting("menuMusicInGame", false)
 
     /**
      * Tokito Launcher: the music keeps playing after the game menu is closed (it only stops when the player pauses it)
      */
-    val menuMusicKeepPlaying = boolSetting("menuMusicKeepPlaying", false)
+    val menuMusicKeepPlaying = boolSetting("menuMusicKeepPlaying", true)
 
     /**
      * Tokito Launcher: music player, shuffle

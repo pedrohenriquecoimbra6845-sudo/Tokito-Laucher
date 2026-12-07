@@ -104,8 +104,8 @@ fun FloatingBall(
                     ballSize = size
                     if (isInitialized || currentPosition != Offset.Zero) return@onSizeChanged
                     val x = ((parentWidth - ballSize.width) / 2f) //默认位置 TopCenter
-                    val positionX = x.coerceIn(0f, (parentWidth - ballSize.width).toFloat())
-                    val positionY = 0f.coerceIn(0f, (parentHeight - ballSize.height).toFloat())
+                    val positionX = x.coerceIn(0f, (parentWidth - ballSize.width).toFloat().coerceAtLeast(0f))
+                    val positionY = 0f.coerceIn(0f, (parentHeight - ballSize.height).toFloat().coerceAtLeast(0f))
                     onPositionChanged(Offset(positionX, positionY))
                 }
                 .offset {
@@ -150,8 +150,8 @@ fun FloatingBall(
                                 val newX = dragPosition.x + deltaX
                                 val newY = dragPosition.y + delta.y
                                 dragPosition = Offset(
-                                    newX.coerceIn(0f, (parentWidth - ballSize.width).toFloat()),
-                                    newY.coerceIn(0f, (parentHeight - ballSize.height).toFloat())
+                                    newX.coerceIn(0f, (parentWidth - ballSize.width).toFloat().coerceAtLeast(0f)),
+                                    newY.coerceIn(0f, (parentHeight - ballSize.height).toFloat().coerceAtLeast(0f))
                                 )
                             }
                             change.consume()

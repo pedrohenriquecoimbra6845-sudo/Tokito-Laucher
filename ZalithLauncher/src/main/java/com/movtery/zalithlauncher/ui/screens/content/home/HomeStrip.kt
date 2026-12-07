@@ -348,12 +348,18 @@ fun HomeMainStrip(
             //Plag Launcher: dragging the strip down opens the Main Menu panel (a sideways drag still moves the strip)
             val threshold = with(density) { 40.dp.toPx() }
             var total = 0f
+            var opened = false
             detectVerticalDragGestures(
-                onDragStart = { total = 0f },
-                onVerticalDrag = { _, amount ->
+                onDragStart = {
+                    total = 0f
+                    opened = false
+                },
+                onVerticalDrag = { change, amount ->
+                    if (opened) return@detectVerticalDragGestures
                     total += amount
                     if (total > threshold) {
-                        total = Float.NEGATIVE_INFINITY
+                        opened = true
+                        change.consume()
                         panel = true
                     }
                 }

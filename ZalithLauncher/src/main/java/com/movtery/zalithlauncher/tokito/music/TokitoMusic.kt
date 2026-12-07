@@ -18,10 +18,12 @@
 
 package com.movtery.zalithlauncher.tokito.music
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
@@ -37,7 +39,6 @@ private const val TAG = "TokitoMusic"
 
 /** The shelves of the music tab */
 enum class MusicCategory(@StringRes val nameRes: Int, @StringRes val descRes: Int) {
-    KILLSTREAK(R.string.music_cat_killstreak, R.string.music_cat_killstreak_desc),
     CHILL(R.string.music_cat_chill, R.string.music_cat_chill_desc),
     RETRO(R.string.music_cat_retro, R.string.music_cat_retro_desc)
 }
@@ -48,7 +49,7 @@ enum class MusicRepeat { OFF, ALL, ONE }
  * One song. All of them are original: they were synthesized for this launcher (tools/dev/music/gen_music.py),
  * there are no samples and no copied melodies.
  *
- * @param badge the number that is written on the cover (the streak of the Killstreak songs)
+ * @param badge a short text written on the cover (empty for the original songs)
  * @param level how intense it is, from 1 to 5 (the speed of the little equalizer and the glow of the cover)
  */
 data class MusicTrack(
@@ -73,16 +74,6 @@ data class MusicTrack(
  */
 object TokitoMusic {
     val tracks: List<MusicTrack> = listOf(
-        MusicTrack("streak_05", R.raw.tk_streak_05, R.string.music_track_streak_05, MusicCategory.KILLSTREAK, 140, 1,
-            Color(0xFF2D7DFF), Color(0xFF12D8FA), "5"),
-        MusicTrack("streak_10", R.raw.tk_streak_10, R.string.music_track_streak_10, MusicCategory.KILLSTREAK, 150, 2,
-            Color(0xFF7B2FF7), Color(0xFFF107A3), "10"),
-        MusicTrack("streak_25", R.raw.tk_streak_25, R.string.music_track_streak_25, MusicCategory.KILLSTREAK, 160, 3,
-            Color(0xFFFF512F), Color(0xFFDD2476), "25"),
-        MusicTrack("streak_50", R.raw.tk_streak_50, R.string.music_track_streak_50, MusicCategory.KILLSTREAK, 170, 4,
-            Color(0xFFE52D27), Color(0xFFB31217), "50"),
-        MusicTrack("streak_100", R.raw.tk_streak_100, R.string.music_track_streak_100, MusicCategory.KILLSTREAK, 174, 5,
-            Color(0xFFF7971E), Color(0xFFFFD200), "100"),
         MusicTrack("chill_horizonte", R.raw.tk_chill_horizonte, R.string.music_track_chill_horizonte, MusicCategory.CHILL, 84, 1,
             Color(0xFF11998E), Color(0xFF38EF7D)),
         MusicTrack("chill_luar", R.raw.tk_chill_luar, R.string.music_track_chill_luar, MusicCategory.CHILL, 76, 1,
@@ -129,7 +120,13 @@ object TokitoMusic {
     private var userPaused = false
 
     private var fade = 1f
-    private var fader: ValueAnimator? = null
+
+    /** The launcher paused the song because it left the screen (it goes on when the launcher comes back) */
+    private var pausedByHide = false
+
+    //the fades run on a handler, not on an animator: an animator stops ticking when the app is not on the screen
+    private val handler = Handler(Looper.getMainLooper())
+    private var fadeStep: Runnable? = null
 
     private fun readSettings() {
         if (settingsRead) return
@@ -242,7 +239,8 @@ object TokitoMusic {
 
     /** Everything stops and the memory of the player is released */
     fun stop() {
-        fader?.cancel()
+        cancelFade()
+        pausedByHide = false
         wantPlaying = false
         playing = false
         preparing = false
@@ -267,17 +265,23 @@ object TokitoMusic {
         if (wantPlaying || playing) pauseSoft()
     }
 
-    /** The launcher is on the screen */
+    /** The launcher is on the screen again: only a song that the launcher itself paused goes on, nothing starts by itself */
     fun launcherShown(context: Context) {
+        if (!pausedByHide) return
+        pausedByHide = false
         if (!isEnabled() || userPaused) return
         appContext = context.applicationContext
-        readSettings()
-        if (player != null && current != null) resumeSoft() else startFirst()
+        if (player != null && current != null) resumeSoft()
     }
 
-    /** The launcher left the screen (another app, the game) */
+    /** The launcher left the screen (another app, the game): the sound stops now, with no fade that could be left half done */
     fun launcherHidden() {
-        if (wantPlaying || playing) pauseSoft(150L)
+        if (!wantPlaying && !playing) return
+        pausedByHide = true
+        wantPlaying = false
+        cancelFade()
+        runCatching { player?.pause() }
+        playing = false
     }
 
     /** The music was turned off in the settings */
@@ -290,7 +294,7 @@ object TokitoMusic {
 
     private fun startFirst() {
         readSettings()
-        val first = current ?: tracks.filter { it.category == MusicCategory.KILLSTREAK }.randomOrNull() ?: tracks.first()
+        val first = current ?: tracks.random()
         queue = tracks.filter { it.category == first.category }
         startTrack(first)
     }
@@ -385,30 +389,39 @@ object TokitoMusic {
     }
 
     private fun fadeTo(target: Float, ms: Long, onEnd: () -> Unit = {}) {
-        fader?.cancel()
-        val animator = ValueAnimator.ofFloat(fade, target).apply {
-            duration = ms
-            addUpdateListener {
-                fade = it.animatedValue as Float
-                applyVolume()
-            }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                private var cancelled = false
-                override fun onAnimationCancel(animation: android.animation.Animator) {
-                    cancelled = true
-                }
-
-                override fun onAnimationEnd(animation: android.animation.Animator) {
-                    if (!cancelled) onEnd()
-                }
-            })
+        cancelFade()
+        val from = fade
+        if (ms <= 0L || from == target) {
+            fade = target
+            applyVolume()
+            onEnd()
+            return
         }
-        fader = animator
-        animator.start()
+        val started = SystemClock.uptimeMillis()
+        val step = object : Runnable {
+            override fun run() {
+                val k = ((SystemClock.uptimeMillis() - started).toFloat() / ms).coerceIn(0f, 1f)
+                fade = from + (target - from) * k
+                applyVolume()
+                if (k >= 1f) {
+                    fadeStep = null
+                    onEnd()
+                } else {
+                    handler.postDelayed(this, 16L)
+                }
+            }
+        }
+        fadeStep = step
+        handler.post(step)
+    }
+
+    private fun cancelFade() {
+        fadeStep?.let { handler.removeCallbacks(it) }
+        fadeStep = null
     }
 
     private fun release() {
-        fader?.cancel()
+        cancelFade()
         val p = player
         player = null
         if (p != null) {

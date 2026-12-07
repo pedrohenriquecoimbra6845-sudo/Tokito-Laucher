@@ -3835,17 +3835,10 @@
     <string name="music_keep_playing">Keep playing when the menu closes</string>
     <string name="music_cat_all">All</string>
     <string name="music_cat_all_desc">All the original songs of the launcher. They were made for it: no samples and no copied melodies.</string>
-    <string name="music_cat_killstreak">Killstreak</string>
-    <string name="music_cat_killstreak_desc">Songs that get faster as your streak grows: 5, 10, 25, 50 and 100.</string>
     <string name="music_cat_chill">Chill</string>
     <string name="music_cat_chill_desc">Slow and soft songs to build and explore.</string>
     <string name="music_cat_retro">Retro</string>
     <string name="music_cat_retro_desc">Adventure songs in the 8-bit style.</string>
-    <string name="music_track_streak_05">Killstreak 5 · Warming Up</string>
-    <string name="music_track_streak_10">Killstreak 10 · On a Roll</string>
-    <string name="music_track_streak_25">Killstreak 25 · Fury</string>
-    <string name="music_track_streak_50">Killstreak 50 · Unstoppable</string>
-    <string name="music_track_streak_100">Killstreak 100 · Legend</string>
     <string name="music_track_chill_horizonte">Horizon</string>
     <string name="music_track_chill_luar">Moonlight</string>
     <string name="music_track_retro_aventura">Adventure</string>

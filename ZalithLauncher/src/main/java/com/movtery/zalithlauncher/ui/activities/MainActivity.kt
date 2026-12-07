@@ -43,6 +43,7 @@ import com.movtery.petlib.PetGazeRouter
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.tokito.Brand
 import com.movtery.zalithlauncher.tokito.TokiAuthLicense
+import com.movtery.zalithlauncher.tokito.music.TokitoMusic
 import com.movtery.zalithlauncher.context.COPY_LABEL_LINK
 import com.movtery.zalithlauncher.coroutine.Task
 import com.movtery.zalithlauncher.coroutine.TaskSystem
@@ -866,6 +867,15 @@ class MainActivity : BaseAppCompatActivity() {
     override fun onResume() {
         super.onResume()
         ControlManager.checkDefaultAndRefresh(this@MainActivity)
+        //Plag Launcher: a song that the launcher paused when it left the screen goes on (nothing starts by itself)
+        TokitoMusic.launcherShown(this)
+    }
+
+    override fun onPause() {
+        //Plag Launcher: the launcher music stops the moment the game (or another app) covers it, so it never plays
+        //over the music of the game menu
+        TokitoMusic.launcherHidden()
+        super.onPause()
     }
 
     @SuppressLint("RestrictedApi")

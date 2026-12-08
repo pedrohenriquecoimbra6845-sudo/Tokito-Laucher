@@ -197,6 +197,25 @@ object TokitoPack {
         FileUtils.deleteQuietly(file)
     }
 
+    /** Deletes every wallpaper of the ZIP packs (the library). Returns how many images were deleted. */
+    fun deleteAllWallpapers(): Int {
+        val all = listWallpapers()
+        all.forEach { deleteWallpaper(it) }
+        return all.size
+    }
+
+    /** The mouse pointers that were replaced by an image (from a ZIP pack, or one by one in the Control settings) */
+    fun replacedPointers(): List<PointerSlot> = PointerSlot.entries.filter { it.file().isFile }
+
+    /**
+     * Puts the original mouse pointers back: the image files are deleted, which is what "reset" does one by one in the
+     * Control settings (without the file the game uses the pointer drawn by the launcher). Returns how many came back.
+     */
+    fun resetPointers(): Int = PointerSlot.entries.count { slot ->
+        val file = slot.file()
+        file.isFile && FileUtils.deleteQuietly(file)
+    }
+
     /**
      * Reads the ZIP and puts what it brings where the launcher keeps it:
      * pointers over the pointer files, wallpapers in the library and HUD files in the control layouts

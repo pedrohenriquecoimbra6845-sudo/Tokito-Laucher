@@ -49,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -290,6 +291,7 @@ fun TokitoStyleSettings(
         PackCard(
             modifier = Modifier.fillMaxWidth(),
             position = CardPosition.Middle,
+            backgroundViewModel = backgroundViewModel,
             onImported = { libraryVersion++ }
         )
 
@@ -330,12 +332,6 @@ fun TokitoStyleSettings(
             summary = stringResource(R.string.tokito_fastboot_summary)
         )
 
-        //CurseForge needs a key: without it the list of mods comes empty
-        CurseForgeKeyCard(
-            modifier = Modifier.fillMaxWidth(),
-            position = CardPosition.Middle
-        )
-
         //game controls in the style of the launcher
         SwitchSettingsCard(
             modifier = Modifier.fillMaxWidth(),
@@ -348,9 +344,13 @@ fun TokitoStyleSettings(
 }
 
 /** Imports a ZIP with mouse pointers, wallpapers and a control HUD */
+/** What the "remove" buttons of the ZIP pack card take away */
+private enum class PackRemoval { POINTERS, WALLPAPERS, ALL }
+
 @Composable
 private fun PackCard(
     position: CardPosition,
+    backgroundViewModel: BackgroundViewModel?,
     onImported: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -361,12 +361,23 @@ private fun PackCard(
     var result by remember { mutableStateOf<PackImportResult?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
 
+    //what a pack left in the launcher (pointers that were replaced and wallpapers of the library), and what is being removed
+    var tick by remember { mutableIntStateOf(0) }
+    val pointerCount by produceState(0, tick) {
+        value = withContext(Dispatchers.IO) { TokitoPack.replacedPointers().size }
+    }
+    val wallpaperCount by produceState(0, tick) {
+        value = withContext(Dispatchers.IO) { TokitoPack.listWallpapers().size }
+    }
+    var removing by remember { mutableStateOf<PackRemoval?>(null) }
+
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null && !importing) {
             importing = true
             scope.launch {
                 try {
                     result = TokitoPack.import(context, uri)
+                    tick++
                     onImported()
                 } catch (e: Exception) {
                     Logger.warning(TAG, "Failed to import the ZIP pack!", e)
@@ -399,7 +410,64 @@ private fun PackCard(
                 text = stringResource(if (importing) R.string.tokito_pack_importing else R.string.tokito_pack_import),
                 enabled = !importing
             )
+
+            //remove what a pack put in the launcher: the pointers (arrows) go back to the original ones, the wallpapers go away
+            HorizontalDivider()
+            TitleAndSummary(
+                title = stringResource(R.string.tokito_pack_remove_title),
+                summary = stringResource(R.string.tokito_pack_remove_state, pointerCount, wallpaperCount)
+            )
+            IconTextButton(
+                onClick = { removing = PackRemoval.POINTERS },
+                painter = painterResource(R.drawable.ic_restore_from_trash_filled),
+                text = stringResource(R.string.tokito_pack_remove_pointers),
+                enabled = pointerCount > 0
+            )
+            IconTextButton(
+                onClick = { removing = PackRemoval.WALLPAPERS },
+                painter = painterResource(R.drawable.ic_delete_outlined),
+                text = stringResource(R.string.tokito_pack_remove_wallpapers),
+                enabled = wallpaperCount > 0
+            )
+            IconTextButton(
+                onClick = { removing = PackRemoval.ALL },
+                painter = painterResource(R.drawable.ic_delete_forever_filled),
+                text = stringResource(R.string.tokito_pack_remove_all),
+                enabled = pointerCount > 0 || wallpaperCount > 0
+            )
         }
+    }
+
+    removing?.let { kind ->
+        SimpleAlertDialog(
+            title = stringResource(R.string.tokito_pack_remove_title),
+            text = stringResource(
+                when (kind) {
+                    PackRemoval.POINTERS -> R.string.tokito_pack_remove_pointers_ask
+                    PackRemoval.WALLPAPERS -> R.string.tokito_pack_remove_wallpapers_ask
+                    PackRemoval.ALL -> R.string.tokito_pack_remove_all_ask
+                }
+            ),
+            confirmText = stringResource(R.string.tokito_pack_remove_confirm),
+            onConfirm = {
+                removing = null
+                scope.launch {
+                    //a wallpaper of the library that is the background of the launcher goes away with the library
+                    val usedFromLibrary = AllSettings.launcherWallpaper.getValue().startsWith(TokitoPack.ID_PREFIX)
+                    withContext(Dispatchers.IO) {
+                        if (kind != PackRemoval.WALLPAPERS) TokitoPack.resetPointers()
+                        if (kind != PackRemoval.POINTERS) TokitoPack.deleteAllWallpapers()
+                    }
+                    if (kind != PackRemoval.POINTERS && usedFromLibrary) {
+                        runCatching { backgroundViewModel?.delete() }
+                            .onFailure { Logger.warning(TAG, "Failed to clear the wallpaper!", it) }
+                    }
+                    tick++
+                    onImported()
+                }
+            },
+            onDismiss = { removing = null }
+        )
     }
 
     result?.let { done ->

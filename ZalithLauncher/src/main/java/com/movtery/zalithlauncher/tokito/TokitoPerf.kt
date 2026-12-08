@@ -76,18 +76,37 @@ object TokitoPerf {
     /** The Twitch or YouTube account of the player says that the live is on (see [TokitoLiveWatcher]) */
     var detectedLive by mutableStateOf(false)
 
-    /** What the player chose in the game menu: -1 = automatic, 0 = off, 1 = on */
-    var forcedCapture by mutableIntStateOf(-1)
+    /** What the player chose: -1 = automatic, 0 = off, 1 = on. It is kept between games. */
+    val forcedCapture: Int get() = AllSettings.captureMode.state
+
+    fun setForcedCapture(value: Int) {
+        AllSettings.captureMode.save(value.coerceIn(-1, 1))
+    }
 
     /**
-     * Recording and live: [CAPTURE_ON] while it is on. The preset only touches the frame limit (60), the refresh
-     * rate of the screen (60 Hz) and the steady clock, and only while it lasts. The FPS mode of the player is not changed.
+     * Recording and live: [CAPTURE_ON] while it is on.
+     * While it is on the launcher lightens its own work ([lightUi]). It only touches the frame limit (60), the refresh
+     * rate of the screen (60 Hz) and the steady clock when the player turned on "limit the FPS" ([limitsFps]), so by
+     * default nothing lowers the FPS on purpose. The FPS mode of the player is never changed.
      */
-    fun captureNow(): Int = when {
-        forcedCapture >= 0 -> forcedCapture
-        AllSettings.captureAssist.state -> if (detectedLive) CAPTURE_ON else detectedCapture
-        else -> CAPTURE_NONE
+    fun captureNow(): Int = when (AllSettings.captureMode.state) {
+        1 -> CAPTURE_ON
+        0 -> CAPTURE_NONE
+        else -> if (AllSettings.captureAssist.state) {
+            if (detectedLive) CAPTURE_ON else detectedCapture
+        } else {
+            CAPTURE_NONE
+        }
     }
+
+    /** Recording or live is on and the player wants the 60 FPS / 60 Hz / steady clock preset too */
+    fun limitsFps(): Boolean = captureNow() != CAPTURE_NONE && AllSettings.captureLimitFps.state
+
+    /**
+     * The launcher stops its own effects (blur, moving backgrounds, animated bars, snow): recording or live is on and
+     * the player left "lighten the launcher" on. It is a state read, so the screens change by themselves.
+     */
+    fun lightUi(): Boolean = AllSettings.captureLightUi.state && captureNow() != CAPTURE_NONE
 
     private const val SUPER_BACKUP = "tokito_super_backup.txt"
     private const val ABSENT = "~absent~"
@@ -138,7 +157,7 @@ object TokitoPerf {
             }
             else -> AllSettings.perfFpsCeiling.getValue()
         }
-        return if (captureNow() != CAPTURE_NONE && (base == 0 || base > CAPTURE_FPS)) CAPTURE_FPS else base
+        return if (limitsFps() && (base == 0 || base > CAPTURE_FPS)) CAPTURE_FPS else base
     }
 
     /** Vertical sync that is really used */
@@ -150,7 +169,7 @@ object TokitoPerf {
 
     /** The refresh rate that the screen is asked for (0 = the launcher decides) */
     fun effectiveHz(): Int = when {
-        captureNow() != CAPTURE_NONE -> CAPTURE_FPS
+        limitsFps() -> CAPTURE_FPS
         maxFpsOn() -> maxSelectableHz()
         batteryOn() -> BATTERY_FPS
         else -> AllSettings.perfDisplayHz.getValue().coerceAtMost(maxSelectableHz())

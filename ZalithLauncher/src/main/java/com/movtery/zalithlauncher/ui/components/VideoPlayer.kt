@@ -43,6 +43,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.tokito.TokitoPerf
 
 /**
  * 简单的沉浸式视频播放层
@@ -96,8 +97,10 @@ fun VideoPlayer(
         player.prepare()
     }
 
-    LaunchedEffect(autoPlay) {
-        player.playWhenReady = autoPlay
+    //Plag Launcher: the video stops while the screen is recorded or a live is on (it costs decoder and battery)
+    val lightOn = TokitoPerf.lightUi()
+    LaunchedEffect(autoPlay, lightOn) {
+        player.playWhenReady = autoPlay && !lightOn
     }
 
     LaunchedEffect(loop) {
@@ -114,7 +117,7 @@ fun VideoPlayer(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> {
-                    player.playWhenReady = autoPlay
+                    player.playWhenReady = autoPlay && !TokitoPerf.lightUi()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     player.playWhenReady = false

@@ -2308,10 +2308,17 @@
     <string name="music_keep_playing">Continuar tocando quando o menu fechar</string>
     <string name="music_cat_all">Todas</string>
     <string name="music_cat_all_desc">Todas as músicas originais do launcher. Foram feitas para ele: sem samples e sem melodias copiadas.</string>
+    <string name="music_cat_killstreak">Killstreak</string>
+    <string name="music_cat_killstreak_desc">Músicas que ficam mais rápidas conforme a sequência cresce: 5, 10, 25, 50 e 100.</string>
     <string name="music_cat_chill">Chill</string>
     <string name="music_cat_chill_desc">Músicas calmas e suaves para construir e explorar.</string>
     <string name="music_cat_retro">Retrô</string>
     <string name="music_cat_retro_desc">Músicas de aventura no estilo 8 bits.</string>
+    <string name="music_track_streak_05">Killstreak 5 · Aquecendo</string>
+    <string name="music_track_streak_10">Killstreak 10 · Embalo</string>
+    <string name="music_track_streak_25">Killstreak 25 · Fúria</string>
+    <string name="music_track_streak_50">Killstreak 50 · Imparável</string>
+    <string name="music_track_streak_100">Killstreak 100 · Lenda</string>
     <string name="music_track_chill_horizonte">Horizonte</string>
     <string name="music_track_chill_luar">Luar</string>
     <string name="music_track_retro_aventura">Aventura</string>
@@ -2378,5 +2385,20 @@
     <string name="perf_not_available_title">O que o launcher não consegue</string>
     <string name="perf_not_available_text">Perfil de GPU por etapa e leaf culling dependem do motor do jogo e o launcher não alcança, então não estão aqui. As opções acima têm todas efeito de verdade.</string>
     <string name="perf_sustained_note">Clocks estáveis</string>
+    <string name="plag_capture_assist_title">Perceber gravação e live sozinho</string>
+    <string name="plag_capture_assist_summary">Usado pela opção Automático acima. O Android 15 ou mais novo avisa quando a tela está sendo gravada; uma conta do Twitch ou do YouTube ligada avisa quando a live está no ar.</string>
+    <string name="plag_capture_light_ui">Aliviar o launcher durante gravação ou live</string>
+    <string name="plag_capture_light_ui_summary">Para o desfoque, os fundos que se mexem, as barras animadas e a neve enquanto a tela é gravada ou uma live está no ar.</string>
+    <string name="plag_capture_limit_fps">Limitar também a 60 FPS e 60 Hz</string>
+    <string name="plag_capture_limit_fps_summary">Desligado por padrão: o launcher não derruba o seu FPS de propósito. Ligue só se o seu gravador acompanha no máximo 60 FPS.</string>
+    <string name="restart_title">Reiniciar o jogo?</string>
+    <string name="restart_body_mod">%1$s mudou. O jogo precisa fechar e abrir de novo para carregar ou descarregar. Leva alguns segundos e o seu mundo é salvo.</string>
+    <string name="restart_body_menu">O jogo fecha (o mundo é salvo) e abre de novo com a mesma versão e conta.</string>
+    <string name="restart_now">Reiniciar agora</string>
+    <string name="restart_later">Agora não</string>
+    <string name="restart_closing_title">Fechando o jogo…</string>
+    <string name="restart_closing_body">Salvando o mundo e fechando… %1$d s</string>
+    <string name="restart_slow_hint">Está demorando mais que o normal (mod pesado demora um pouco). Você pode esperar ou forçar agora, mas o que não foi salvo se perde.</string>
+    <string name="restart_force_now">Forçar agora</string>
     <!-- ==== Plag p2 end ==== -->
 </resources>

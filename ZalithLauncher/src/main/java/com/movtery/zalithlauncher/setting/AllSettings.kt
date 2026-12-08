@@ -936,6 +936,24 @@ object AllSettings : SettingsRegistry() {
     val captureAssist = boolSetting("captureAssist", true)
 
     /**
+     * Plag Launcher: the preset of recording and live. -1 = automatic (the launcher notices it), 0 = always off,
+     * 1 = always on. It is kept between games (it used to go back to automatic every time the game opened).
+     */
+    val captureMode = intSetting("captureMode", -1, -1, 1)
+
+    /**
+     * Plag Launcher: while recording or live, also limit the game to 60 FPS, ask the screen for 60 Hz and keep the
+     * clock steady. Off by default: the launcher never lowers the FPS on purpose, it only lightens its own work.
+     */
+    val captureLimitFps = boolSetting("captureLimitFps", false)
+
+    /**
+     * Plag Launcher: while recording or live, the launcher stops its own effects (blur, moving backgrounds, animated
+     * bars, snow) so the phone has more room for the game and for the recorder
+     */
+    val captureLightUi = boolSetting("captureLightUi", true)
+
+    /**
      * Plag Launcher: the home screen panel ("Menu Principal") can be dragged down to show the background
      */
     val homePanelDrag = boolSetting("homePanelDrag", true)

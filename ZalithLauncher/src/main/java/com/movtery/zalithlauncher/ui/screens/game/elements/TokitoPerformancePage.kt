@@ -41,6 +41,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -453,11 +454,21 @@ private fun CaptureCard() {
             ).forEach { (value, label) ->
                 FilterChip(
                     selected = forced == value,
-                    onClick = { TokitoPerf.forcedCapture = value },
+                    onClick = { TokitoPerf.setForcedCapture(value) },
                     label = { Text(stringResource(label)) }
                 )
             }
         }
+        CaptureSwitchRow(
+            text = stringResource(R.string.plag_capture_light_ui),
+            checked = AllSettings.captureLightUi.state,
+            onChange = { AllSettings.captureLightUi.save(it) }
+        )
+        CaptureSwitchRow(
+            text = stringResource(R.string.plag_capture_limit_fps),
+            checked = AllSettings.captureLimitFps.state,
+            onChange = { AllSettings.captureLimitFps.save(it) }
+        )
         Text(
             text = stringResource(if (now) R.string.perf_capture_now_on else R.string.perf_capture_now_off),
             style = MaterialTheme.typography.labelMedium,
@@ -471,5 +482,26 @@ private fun CaptureCard() {
             style = MaterialTheme.typography.bodySmall,
             color = cs.onSurfaceVariant
         )
+    }
+}
+
+/** One line of the recording and live card: the text and its switch */
+@Composable
+private fun CaptureSwitchRow(
+    text: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.weight(1f)
+        )
+        Switch(checked = checked, onCheckedChange = onChange)
     }
 }

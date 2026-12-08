@@ -1003,7 +1003,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     AllSettings.perfDisplayHz.state,
                     AllSettings.perfBatteryMode.state,
                     AllSettings.perfMaxFpsMode.state,
-                    TokitoPerf.captureNow()
+                    TokitoPerf.captureNow(),
+                    AllSettings.captureLimitFps.state
                 )
             }
                 .drop(1)
@@ -1012,12 +1013,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     applyMaxRefreshRatePolicy()
                 }
         }
-        //Plag Launcher: while the screen is recorded or a live goes out the clock is kept steady
+        //Plag Launcher: while the screen is recorded or a live goes out, and only when the player asked to limit the FPS
+        //for it, the clock is kept steady (the steady clock lowers the peak speed, so it is never on by itself)
         lifecycleScope.launch {
-            snapshotFlow { TokitoPerf.captureNow() }
+            snapshotFlow { TokitoPerf.limitsFps() }
                 .drop(1)
-                .collect { now ->
-                    val steady = now != TokitoPerf.CAPTURE_NONE ||
+                .collect { limiting ->
+                    val steady = limiting ||
                             AllSettings.sustainedPerformance.getValue() ||
                             OptimizationProfile.wantsSustainedPerformance()
                     runCatching { window?.setSustainedPerformanceMode(steady) }

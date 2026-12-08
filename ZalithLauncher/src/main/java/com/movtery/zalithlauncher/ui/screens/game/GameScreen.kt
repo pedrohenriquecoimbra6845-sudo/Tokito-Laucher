@@ -87,6 +87,7 @@ import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.setting.enums.toAction
 import com.movtery.zalithlauncher.terracotta.Terracotta
+import com.movtery.zalithlauncher.tokito.TokitoRestart
 import com.movtery.zalithlauncher.tokito.TokitoSystemInfo
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.MenuState
@@ -106,6 +107,7 @@ import com.movtery.zalithlauncher.ui.control.mouse.SwitchableMouseLayout
 import com.movtery.zalithlauncher.ui.screens.game.elements.DraggableGameBall
 import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoGameMenu
 import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoLoadingOverlay
+import com.movtery.zalithlauncher.ui.screens.game.elements.TokitoRestartOverlay
 import com.movtery.zalithlauncher.ui.screens.game.elements.ForceCloseOperation
 import com.movtery.zalithlauncher.ui.screens.game.elements.GamepadModePromptDialog
 import com.movtery.zalithlauncher.ui.screens.game.elements.LogBox
@@ -598,9 +600,11 @@ fun GameScreen(
         getUserName = getAccountName
     )
 
-    LaunchedEffect(viewModel.isEditingLayout, viewModel.gameMenuState) {
+    //Plag Launcher: while the restart question (or the wait for the game to close) is on the screen, the keys are not for the game
+    val restartBusy = TokitoRestart.asking != null || TokitoRestart.closing
+    LaunchedEffect(viewModel.isEditingLayout, viewModel.gameMenuState, restartBusy) {
         //向VMActivity同步状态，编辑控制布局或打开游戏菜单时，不会继续处理按键事件
-        val allowKeyHandle = !viewModel.isEditingLayout && viewModel.gameMenuState != MenuState.SHOW
+        val allowKeyHandle = !viewModel.isEditingLayout && viewModel.gameMenuState != MenuState.SHOW && !restartBusy
         eventViewModel.sendEvent(EventViewModel.Event.Game.KeyHandle(allowKeyHandle))
     }
 
@@ -807,6 +811,14 @@ fun GameScreen(
                 eventViewModel.sendToast(text, duration)
             },
             playerName = getAccountName()
+        )
+
+        //Plag Launcher: the question and the wait of the quick restart (mods, menu); it covers everything
+        TokitoRestartOverlay(
+            onForceNow = {
+                Terracotta.setWaiting(false)
+                ZLNativeInvoker.jvmExit(0, false)
+            }
         )
 
         if (AllSettings.gamepadControl.state) {

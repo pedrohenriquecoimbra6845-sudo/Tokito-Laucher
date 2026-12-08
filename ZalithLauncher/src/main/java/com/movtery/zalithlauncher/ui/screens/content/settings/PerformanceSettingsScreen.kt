@@ -147,15 +147,50 @@ fun PerformanceSettingsScreen(
                 ) {
                     GroupTitle(R.string.plag_capture_title)
                     SettingsCardColumn(modifier = Modifier.fillMaxWidth()) {
-                        SwitchSettingsCard(
+                        //automatic / always on / always off: kept between games (it used to go back to automatic)
+                        ListSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
-                            position = CardPosition.Single,
-                            unit = AllSettings.captureAssist,
+                            position = CardPosition.Top,
+                            items = listOf(-1, 1, 0),
+                            currentId = AllSettings.captureMode.state.toString(),
+                            defaultId = "-1",
                             title = stringResource(R.string.plag_capture_title),
                             summary = stringResource(
                                 if (TokitoCaptureWatcher.supported()) R.string.plag_capture_summary_new
                                 else R.string.plag_capture_summary_old
-                            )
+                            ),
+                            getItemText = {
+                                stringResource(
+                                    when (it) {
+                                        1 -> R.string.perf_capture_on
+                                        0 -> R.string.perf_capture_off
+                                        else -> R.string.perf_capture_auto
+                                    }
+                                )
+                            },
+                            getItemId = { it.toString() },
+                            onValueChange = { AllSettings.captureMode.save(it) }
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = AllSettings.captureAssist,
+                            title = stringResource(R.string.plag_capture_assist_title),
+                            summary = stringResource(R.string.plag_capture_assist_summary)
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = AllSettings.captureLightUi,
+                            title = stringResource(R.string.plag_capture_light_ui),
+                            summary = stringResource(R.string.plag_capture_light_ui_summary)
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            unit = AllSettings.captureLimitFps,
+                            title = stringResource(R.string.plag_capture_limit_fps),
+                            summary = stringResource(R.string.plag_capture_limit_fps_summary)
                         )
                     }
                 }

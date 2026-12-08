@@ -35,8 +35,8 @@ private const val TAG = "TokitoRestart"
 /**
  * Tokito Launcher: opens the game again (for example after a mod was installed from the game menu).
  *
- * 1. [ask] shows the question (the game menu and the mods page call it; a mod installed by the mods page starts a
- *    countdown, the player can cancel it).
+ * 1. [ask] shows the question (the game menu, the mods page and the performance tab call it); the screen that draws
+ *    it is `TokitoRestartOverlay`, and the player can say "not now".
  * 2. [confirm] creates a flag file. The Java side of the game (the GLFW of the launcher, both LWJGL versions) looks for
  *    the file, marks the window as "should close" and Minecraft closes the same way as when the window is closed:
  *    the world is saved.

@@ -87,6 +87,7 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedColumn
 import com.movtery.zalithlauncher.ui.components.IconTextButton
 import com.movtery.zalithlauncher.ui.components.MarqueeText
+import com.movtery.zalithlauncher.ui.components.PlagColorsContent
 import com.movtery.zalithlauncher.ui.components.RadioCard
 import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
 import com.movtery.zalithlauncher.ui.components.SimpleEditDialog
@@ -158,6 +159,18 @@ fun LauncherSettingsScreen(
                         .animated(ctx),
                     backgroundViewModel = LocalBackgroundViewModel.current
                 )
+            }
+
+            //Plag Launcher: Cores Plag (arco-íris, gradiente e grafite), o extra de R$ 1 que vale em todos os temas
+            AnimatedItem { ctx ->
+                SettingsCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx),
+                    position = CardPosition.Single
+                ) {
+                    PlagColorsContent(modifier = Modifier.padding(all = 16.dp))
+                }
             }
 
             AnimatedItem { ctx ->

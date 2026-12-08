@@ -857,6 +857,7 @@ class MainActivity : BaseAppCompatActivity() {
         intent.data = null //so the same link is not handled twice
         val message = when (val result = TokiAuthLicense.activateFromLink(link)) {
             is TokiAuthLicense.LinkResult.Activated -> getString(R.string.tokiauth_license_link_done, result.name)
+            is TokiAuthLicense.LinkResult.ColorsActivated -> getString(R.string.plag_colors_link_done)
             TokiAuthLicense.LinkResult.Invalid -> getString(R.string.tokiauth_license_link_invalid)
             TokiAuthLicense.LinkResult.SaveFailed -> getString(R.string.tokiauth_license_link_failed)
         }

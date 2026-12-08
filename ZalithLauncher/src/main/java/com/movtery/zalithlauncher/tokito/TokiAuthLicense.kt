@@ -48,7 +48,8 @@ private const val TAG = "TokiAuthLicense"
  *
  *     TKA1.<base64url(payload)>.<base64url(signature)>
  *
- * - the payload is a small JSON `{"n": "<player name in lower case>", "k": "std" | "admin", "i": <unix seconds>}`;
+ * - the payload is a small JSON `{"n": "<player name in lower case>", "k": "std" | "admin" | "colors", "i": <unix seconds>}`
+ *   (`colors` is the license of the Plag Colors, a second product of the shop that costs [PRICE_COLORS_BRL] real);
  * - the signature is an ECDSA P-256 / SHA-256 signature of the payload bytes, either in DER (what `openssl` makes)
  *   or as the raw 64 bytes `r || s` (what the WebCrypto of a browser / Deno makes);
  * - a license works for one player name only, so a key that was shared does not work for another name.
@@ -74,6 +75,10 @@ object TokiAuthLicense {
     const val PREFIX = "TKA1"
     const val KIND_STANDARD = "std"
     const val KIND_ADMIN = "admin"
+
+    /** The license of the Plag Colors (rainbow, gradient and graphite colors): one time, [PRICE_COLORS_BRL] real */
+    const val KIND_COLORS = "colors"
+    const val PRICE_COLORS_BRL = 1
 
     /** The admin of the Tokito Launcher; this player does not pay (the license for it is issued by the admin) */
     const val ADMIN_NAME = "OPedzGoat"
@@ -107,6 +112,14 @@ object TokiAuthLicense {
     fun buyUrl(player: String): String =
         "$SHOP_URL/?player=${Uri.encode(player.trim())}&return=${Uri.encode(returnUrl)}&price=$PRICE_BRL"
 
+    /**
+     * The page of the shop for the Plag Colors of [player]: the same address plus `&product=colors`.
+     * The shop decides the price of each product on its own server (the `price` here is only what the launcher shows).
+     */
+    fun buyColorsUrl(player: String): String =
+        "$SHOP_URL/?player=${Uri.encode(player.trim())}&return=${Uri.encode(returnUrl)}" +
+                "&price=$PRICE_COLORS_BRL&product=colors"
+
     /** A public key that is accepted to check licenses */
     private class SigningKey(base64: String, val mayIssueAdmin: Boolean) {
         val publicKey: PublicKey by lazy {
@@ -131,11 +144,20 @@ object TokiAuthLicense {
     /** What a license says (only trustworthy after the signature was checked) */
     data class Info(val name: String, val kind: String, val issuedAt: Long) {
         val isAdmin: Boolean get() = kind == KIND_ADMIN
+
+        /** The license of the Plag Colors (the admin license unlocks them too) */
+        val unlocksColors: Boolean get() = kind == KIND_COLORS || kind == KIND_ADMIN
+
+        /** The license of the TokiAuth Original account (a Plag Colors license is not one) */
+        val unlocksAccount: Boolean get() = kind != KIND_COLORS
     }
 
     /** What happened with a link that the shop opened in the launcher */
     sealed interface LinkResult {
         data class Activated(val name: String) : LinkResult
+
+        /** The Plag Colors were unlocked on this phone (the license was bought for [name]) */
+        data class ColorsActivated(val name: String) : LinkResult
         data object Invalid : LinkResult
         data object SaveFailed : LinkResult
     }
@@ -280,7 +302,7 @@ object TokiAuthLicense {
     /** What the saved license of [name] says, or null when there is none */
     fun infoFor(name: String): Info? = check(tokenFor(name))
 
-    fun isLicensed(name: String): Boolean = name.isNotBlank() && tokenFor(name) != null
+    fun isLicensed(name: String): Boolean = name.isNotBlank() && infoFor(name)?.unlocksAccount == true
 
     fun isAdmin(name: String): Boolean = infoFor(name)?.isAdmin == true
 
@@ -289,11 +311,70 @@ object TokiAuthLicense {
     fun activate(name: String, token: String): Boolean {
         val key = clean(token)
         if (!verify(name, key)) return false
+        //a Plag Colors license does not make a TokiAuth account Original: it has its own place (activateColors)
+        if (check(key)?.unlocksAccount != true) return false
         val json = read()
         json.put(normalize(name), key)
         val saved = write(json)
-        if (saved) _changes.update { it + 1 }
+        if (saved) {
+            _changes.update { it + 1 }
+            PlagColors.refreshOwned()
+        }
         return saved
+    }
+
+    // ------------------------------------------------------------------------------------------------ Plag Colors
+
+    private val colorsFile: File
+        get() = File(PathManager.DIR_FILES_PRIVATE, "tokito_colors_license.txt")
+
+    private fun readColorsToken(): String? = try {
+        colorsFile.takeIf { it.isFile }?.readText()?.let { clean(it) }?.takeIf { it.isNotEmpty() }
+    } catch (e: Exception) {
+        Logger.warning(TAG, "Could not read the Plag Colors license", e)
+        null
+    }
+
+    /** What the saved Plag Colors license says, or null when there is none (or it is not a real license) */
+    fun colorsInfo(): Info? = check(readColorsToken())?.takeIf { it.unlocksColors }
+
+    /**
+     * True when the Plag Colors are unlocked on this phone: a saved Plag Colors license, or the admin license (it is
+     * free for the admin of the Tokito and it unlocks everything).
+     */
+    @Synchronized
+    fun hasColors(): Boolean {
+        if (colorsInfo() != null) return true
+        val json = read()
+        return json.keys().asSequence().any { check(json.optString(it, ""))?.isAdmin == true }
+    }
+
+    /** Saves [token] as the Plag Colors license of this phone when it is a real Plag Colors (or admin) license */
+    @Synchronized
+    fun activateColors(token: String): Boolean {
+        val key = clean(token)
+        if (check(key)?.unlocksColors != true) return false
+        val saved = try {
+            val file = colorsFile
+            file.parentFile?.mkdirs()
+            file.writeText(key)
+            true
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Could not save the Plag Colors license", e)
+            false
+        }
+        if (saved) {
+            _changes.update { it + 1 }
+            PlagColors.refreshOwned()
+        }
+        return saved
+    }
+
+    @Synchronized
+    fun removeColors() {
+        runCatching { colorsFile.delete() }
+        _changes.update { it + 1 }
+        PlagColors.refreshOwned()
     }
 
     /**
@@ -303,6 +384,9 @@ object TokiAuthLicense {
     fun activateFromLink(uri: Uri): LinkResult {
         val token = uri.getQueryParameter("license") ?: uri.getQueryParameter("key") ?: return LinkResult.Invalid
         val info = check(token) ?: return LinkResult.Invalid
+        if (info.kind == KIND_COLORS) {
+            return if (activateColors(token)) LinkResult.ColorsActivated(info.name) else LinkResult.SaveFailed
+        }
         return if (activate(info.name, token)) LinkResult.Activated(info.name) else LinkResult.SaveFailed
     }
 
@@ -311,7 +395,10 @@ object TokiAuthLicense {
         val json = read()
         if (json.has(normalize(name))) {
             json.remove(normalize(name))
-            if (write(json)) _changes.update { it + 1 }
+            if (write(json)) {
+                _changes.update { it + 1 }
+                PlagColors.refreshOwned()
+            }
         }
     }
 }

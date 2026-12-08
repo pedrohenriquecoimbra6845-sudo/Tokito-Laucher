@@ -53,7 +53,9 @@ verificação do app (ECDSA P-256 / SHA-256, assinatura crua de 64 bytes).
 const b64url = (bytes) =>
   btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
-export async function signLicense(player) {
+// kind: "std" (TokiAuth Original, R$ 3) ou "colors" (Cores Plag, R$ 1). Qualquer outro valor é recusado.
+export async function signLicense(player, kind = "std") {
+  if (kind !== "std" && kind !== "colors") throw new Error("produto inválido");
   const pem = Deno.env.get("TOKIAUTH_SHOP_KEY"); // no Node: process.env.TOKIAUTH_SHOP_KEY
   const der = Uint8Array.from(
     atob(pem.replace(/-----[A-Z ]+-----/g, "").replace(/\s+/g, "")),
@@ -61,7 +63,7 @@ export async function signLicense(player) {
   );
   const key = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const payload = new TextEncoder().encode(
-    JSON.stringify({ n: player.trim().toLowerCase(), k: "std", i: Math.floor(Date.now() / 1000) }),
+    JSON.stringify({ n: player.trim().toLowerCase(), k: kind, i: Math.floor(Date.now() / 1000) }),
   );
   const signature = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, payload);
   return `TKA1.${b64url(payload)}.${b64url(signature)}`;
@@ -69,7 +71,8 @@ export async function signLicense(player) {
 ```
 
 Formato da licença: `TKA1.<payload em base64url>.<assinatura em base64url>`. A chave do site **só** pode emitir licença
-comum (`"k": "std"`); a licença `admin` só existe com a chave do admin (workflow `tokiauth-license.yml`).
+comum (`"k": "std"`) e a das Cores Plag (`"k": "colors"`); a licença `admin` só existe com a chave do admin
+(workflow `tokiauth-license.yml`). Uma licença `colors` **não** vira conta Original (o app confere o tipo).
 
 ## 4. Prompt pronto para colar no Base44
 
@@ -99,9 +102,37 @@ comum (`"k": "std"`); a licença `admin` só existe com a chave do admin (workfl
 3. Depois de montar o site, faça uma compra real de R$ 3 com um nome de teste e confira que o botão
    "Voltar para o Plag Launcher" abre o app.
 
-## 6. Limites honestos
+## 6. Segundo produto: Cores Plag (R$ 1)
+
+As **Cores Plag** (arco-íris, gradiente e grafite, valem em todos os temas) usam **a mesma loja e a mesma chave**,
+só muda o produto. O botão **Comprar por R$ 1,00** (Temas / Configs → Cores Plag) abre:
+
+```
+https://tokitolauncher.base44.app/?player=<nome>&return=<link de volta>&price=1&product=colors
+```
+
+O que o site precisa fazer de diferente:
+
+1. Ler também `product` (aceitar só `colors`; sem `product` é o TokiAuth Original, `std`).
+2. **O preço vem do servidor, não da URL:** `std` = R$ 3,00, `colors` = R$ 1,00. Ignore o `price` da URL na hora de cobrar
+   (quem editar o link não pode pagar menos).
+3. Depois do pagamento confirmado, chamar `signLicense(player, "colors")` e voltar com
+   `return + "?license=" + encodeURIComponent(license)`. O app reconhece o tipo sozinho, abre a tela das cores e avisa
+   "Cores Plag liberadas".
+4. Guardar `product` no Pedido, para que `getLicense(orderId)` assine o tipo certo (`std` ou `colors`).
+
+Acrescente ao prompt da seção 4:
+
+> **Segundo produto "Cores Plag"**: a página inicial também aceita `&product=colors`. Nesse caso mostre "Cores Plag (arco-íris, gradiente e grafite)" por R$ 1,00 (pagamento único), guarde `product = "colors"` no Pedido e, em `getLicense`, use `signLicense(player, "colors")`. Sem `product`, continua o TokiAuth Original (`signLicense(player, "std")`, R$ 3,00). O valor cobrado é sempre o do servidor (R$ 3,00 ou R$ 1,00), nunca o `price` da URL. Rejeite qualquer outro valor de `product`.
+
+Teste sem pagar: abra no celular `plag://tokiauth/activate?license=<licença colors>`; o app deve avisar "Cores Plag liberadas"
+(e **não** deve transformar nenhuma conta em Original). A licença de admin libera as cores de graça.
+
+## 7. Limites honestos
 
 - TokiAuth Original **não é** uma conta Mojang / Microsoft: servidores que checam o login premium não a aceitam.
 - A conferência é feita no aparelho (sem servidor). Quem editar o app consegue burlar; isso protege contra
   compartilhamento casual, não contra quem modifica o launcher.
+- As **Cores Plag** valem pela mesma conferência no aparelho: quem editar o app consegue liberar as cores sem pagar.
+  O app é de código aberto (GPL), então isso é esperado e a conferência existe para o uso normal.
 - Se a chave privada do site vazar, gere outra, troque a chave pública em `TokiAuthLicense.kt` e lance uma versão nova.

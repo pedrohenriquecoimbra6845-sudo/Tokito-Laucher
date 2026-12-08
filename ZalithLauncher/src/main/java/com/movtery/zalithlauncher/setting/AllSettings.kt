@@ -953,6 +953,37 @@ object AllSettings : SettingsRegistry() {
      */
     val captureLightUi = boolSetting("captureLightUi", true)
 
+    // ------------------------------------------------------------------------------------------- Plag Colors (paid)
+
+    /**
+     * Plag Launcher: the kind of Plag Colors in use. 0 = off, 1 = rainbow, 2 = gradient, 3 = graphite.
+     * It only applies when the colors are unlocked (see [com.movtery.zalithlauncher.tokito.PlagColors]).
+     */
+    val plagColorsMode = intSetting("plagColorsMode", 0, 0, 3)
+
+    /** Plag Launcher: the three colors of the Gradient kind (ARGB) */
+    val plagColorA = intSetting("plagColorA", 0xFFFF5C8A.toInt())
+    val plagColorB = intSetting("plagColorB", 0xFF7C4DFF.toInt())
+    val plagColorC = intSetting("plagColorC", 0xFF00E5FF.toInt())
+
+    /** Plag Launcher: direction of the gradient, in degrees */
+    val plagColorAngle = intSetting("plagColorAngle", 45, 0, 360)
+
+    /** Plag Launcher: how fast the colors move. 0 = still, 1 = slow, 2 = normal, 3 = fast */
+    val plagColorSpeed = intSetting("plagColorSpeed", 2, 0, 3)
+
+    /** Plag Launcher: the buttons, switches, sliders and highlights of the whole app take the colors */
+    val plagColorAccent = boolSetting("plagColorAccent", true)
+
+    /** Plag Launcher: the cards get an animated outline of the colors */
+    val plagColorOutline = boolSetting("plagColorOutline", true)
+
+    /** Plag Launcher: the backgrounds of the app are painted by the colors too */
+    val plagColorSurfaces = boolSetting("plagColorSurfaces", false)
+
+    /** Plag Launcher: the hue of the whole theme turns slowly (costs a little more battery) */
+    val plagColorShift = boolSetting("plagColorShift", false)
+
     /**
      * Plag Launcher: the home screen panel ("Menu Principal") can be dragged down to show the background
      */

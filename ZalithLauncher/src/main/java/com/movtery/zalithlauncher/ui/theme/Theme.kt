@@ -48,6 +48,9 @@ import com.movtery.zalithlauncher.utils.festival.Festival
 import com.movtery.zalithlauncher.utils.festival.LocalFestivals
 import com.movtery.zalithlauncher.viewmodel.BackgroundViewModel
 import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
+import com.movtery.zalithlauncher.tokito.PlagColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val embermireLight = lightColorScheme(
     primary = primaryLight.embermire,
@@ -623,11 +626,16 @@ fun ZalithLauncherTheme(
 
     val context = LocalContext.current
 
+    //Plag Launcher: the Plag Colors (paid) put their accent over the colors of any theme
+    val premium = PlagColors.activePalette()
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { PlagColors.refreshOwned() } }
+    val plagPhase = rememberPlagPhase(premium)
+
     val targetColorScheme = remember(
-        darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle, launcherStyle, glassMode
+        darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle, launcherStyle, glassMode, premium
     ) {
         val ownPalette = launcherStyle.ownPalette(glassMode, darkTheme)
-        when {
+        val themeScheme = when {
             //Neon e Minecraft têm paleta própria (só no tema escuro); o Liquid Glass Leve e Frio também
             ownPalette != null -> ownPalette
 
@@ -673,6 +681,7 @@ fun ZalithLauncherTheme(
                 else -> embermireLight
             }
         }
+        premium?.let { PlagColors.applyTo(it, themeScheme, darkTheme) } ?: themeScheme
     }
 
     var currentDarkTheme by remember { mutableStateOf(darkTheme) }
@@ -712,7 +721,9 @@ fun ZalithLauncherTheme(
     CompositionLocalProvider(
         LocalDensity provides launcherDensity,
         LocalBackgroundViewModel provides backgroundViewModel,
-        LocalFestivals provides festivals
+        LocalFestivals provides festivals,
+        LocalPlagPalette provides premium,
+        LocalPlagPhase provides plagPhase
     ) {
         MaterialExpressiveTheme(
             colorScheme = currentDisplayScheme,

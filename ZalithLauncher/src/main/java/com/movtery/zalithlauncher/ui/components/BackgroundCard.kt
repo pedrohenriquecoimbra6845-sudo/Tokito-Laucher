@@ -39,6 +39,7 @@ import com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.cardTitleColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
+import com.movtery.zalithlauncher.ui.theme.plagOutline
 
 @Composable
 private fun flatCardElevation() = CardDefaults.cardElevation(
@@ -69,7 +70,8 @@ fun BackgroundCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier,
+        //Plag Launcher: the animated outline of the Plag Colors (nothing when they are not applied)
+        modifier = modifier.plagOutline(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,
@@ -104,7 +106,7 @@ fun BackgroundCard(
     content: @Composable @UiComposable ColumnScope.() -> Unit
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.plagOutline(shape),
         shape = shape,
         colors = colors,
         elevation = elevation,

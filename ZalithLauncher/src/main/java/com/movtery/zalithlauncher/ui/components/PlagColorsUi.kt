@@ -92,7 +92,10 @@ fun PlagColorsContent(
     val licenseChanges by TokiAuthLicense.changes.collectAsStateWithLifecycle()
     val owned = PlagColors.owned
     val info = remember(licenseChanges, owned) { TokiAuthLicense.colorsInfo() }
-    val viaAdmin = owned && info == null
+    val licensed = remember(licenseChanges, owned) { PlagColors.licensed() }
+    //open only because of the free period of the test version (no license at all)
+    val viaFree = owned && !licensed
+    val viaAdmin = licensed && info == null
 
     val saved = PlagColors.settingsPalette()
     //one animation for the three tiles (it stays still while the launcher lightens itself for a recording)
@@ -129,6 +132,7 @@ fun PlagColorsContent(
                     .background(if (owned) scheme.tertiaryContainer else scheme.secondaryContainer)
                     .padding(horizontal = 10.dp, vertical = 4.dp),
                 text = when {
+                    viaFree -> stringResource(R.string.plag_colors_badge_free)
                     viaAdmin -> stringResource(R.string.plag_colors_badge_admin)
                     owned -> stringResource(R.string.plag_colors_badge_owned)
                     else -> stringResource(R.string.plag_colors_badge_price, TokiAuthLicense.PRICE_COLORS_BRL)
@@ -147,7 +151,7 @@ fun PlagColorsContent(
                     palette = saved,
                     phase = phase,
                     selected = saved.mode == mode,
-                    onClick = { PlagColors.changeMode(mode) }
+                    onClick = { AllSettings.plagColorsMode.save(mode.id) }
                 )
             }
         }
@@ -260,20 +264,19 @@ fun PlagColorsContent(
                     onChange = { AllSettings.plagColorShift.save(it) }
                 )
             }
-            SwitchLine(
-                title = stringResource(R.string.plag_colors_drop),
-                summary = stringResource(R.string.plag_colors_drop_summary),
-                checked = AllSettings.plagColorDrop.state,
-                onChange = { AllSettings.plagColorDrop.save(it) }
-            )
         }
 
         if (owned) {
             Text(
-                text = if (viaAdmin) {
-                    stringResource(R.string.plag_colors_owner_admin)
-                } else {
-                    stringResource(R.string.plag_colors_owner, info?.name.orEmpty())
+                text = when {
+                    viaFree -> stringResource(
+                        R.string.plag_colors_free_note,
+                        PlagColors.FREE_UNTIL.dayOfMonth,
+                        PlagColors.FREE_UNTIL.monthValue,
+                        TokiAuthLicense.PRICE_COLORS_BRL
+                    )
+                    viaAdmin -> stringResource(R.string.plag_colors_owner_admin)
+                    else -> stringResource(R.string.plag_colors_owner, info?.name.orEmpty())
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = scheme.onSurfaceVariant

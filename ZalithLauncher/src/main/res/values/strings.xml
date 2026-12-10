@@ -3916,6 +3916,7 @@
     <string name="plag_colors_badge_price">R$ %1$d.00 · one-time payment</string>
     <string name="plag_colors_badge_owned">Unlocked</string>
     <string name="plag_colors_badge_admin">Admin · free</string>
+    <string name="plag_colors_badge_free">Free until Christmas</string>
     <string name="plag_colors_mode_off">Off</string>
     <string name="plag_colors_mode_rainbow">Rainbow</string>
     <string name="plag_colors_mode_gradient">Gradient</string>
@@ -3945,6 +3946,7 @@
     <string name="plag_colors_shift_summary">The colors of the whole app slowly turn. Uses a little more battery.</string>
     <string name="plag_colors_owner">License of %1$s</string>
     <string name="plag_colors_owner_admin">Unlocked by the admin license.</string>
+    <string name="plag_colors_free_note">Test version: the Plag Colors are free for everybody until %1$02d/%2$02d. After that day they cost R$ %3$d.00 (one time).</string>
     <string name="plag_colors_locked">Plag Colors cost R$ %1$d.00, paid once. The license is tied to the player name.</string>
     <string name="plag_colors_buy_name">Player name of the license</string>
     <string name="plag_colors_buy_hint">Use the same name as your account: the key only works for that name.</string>
@@ -3953,8 +3955,10 @@
     <string name="plag_colors_key_text">If the browser did not bring you back to the launcher, paste here the key you got from the shop.</string>
     <string name="plag_colors_key_invalid">Invalid key. Check that you copied all of it (it starts with TKA1.).</string>
     <string name="plag_colors_link_done">Plag Colors unlocked! Open Themes to pick yours.</string>
-    <string name="plag_colors_drop">Color drop animation</string>
-    <string name="plag_colors_drop_summary">When you switch to Rainbow, Gradient or Graphite, a drop of color falls on your skin and the color spreads over the launcher. It is skipped while the launcher is lightened for a recording or a live.</string>
+    <string name="plag_intro_title">Opening video</string>
+    <string name="plag_intro_summary">Plays the Plag Launcher Studios video when the launcher opens. Tap the screen to skip it. It is left out while the launcher is lightened for a recording or a live.</string>
+    <string name="plag_intro_sound_title">Sound of the opening video</string>
+    <string name="plag_intro_sound_summary">Turn it off to play the video muted.</string>
     <string name="tokito_pack_remove_title">Remove what was imported</string>
     <string name="tokito_pack_remove_state">%1$d mouse pointers (arrows) replaced, %2$d wallpapers in the library.</string>
     <string name="tokito_pack_remove_pointers">Remove the arrows (back to the original ones)</string>

@@ -367,13 +367,31 @@ fun LauncherSettingsScreen(
 
                     IntSliderSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
-                        position = CardPosition.Bottom,
+                        position = CardPosition.Middle,
                         unit = AllSettings.launcherAnimateSpeedLevel,
                         title = stringResource(R.string.settings_launcher_animate_speed_title),
                         summary = stringResource(R.string.settings_launcher_animate_speed_summary),
                         valueRange = AllSettings.launcherAnimateSpeedLevel.floatRange,
                         valueText = { value -> "×" + (value / 10f) },
                         enabled = AllSettings.launcherSwapAnimEnabled.state,
+                    )
+
+                    //Plag Launcher: the opening video
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = AllSettings.plagIntroVideo,
+                        title = stringResource(R.string.plag_intro_title),
+                        summary = stringResource(R.string.plag_intro_summary)
+                    )
+
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Bottom,
+                        unit = AllSettings.plagIntroSound,
+                        title = stringResource(R.string.plag_intro_sound_title),
+                        summary = stringResource(R.string.plag_intro_sound_summary),
+                        enabled = AllSettings.plagIntroVideo.state
                     )
                 }
             }

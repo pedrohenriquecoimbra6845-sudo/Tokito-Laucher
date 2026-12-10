@@ -681,6 +681,16 @@ object AllSettings : SettingsRegistry() {
     val launcherAnimateSpeedLevel = intSetting("launcherAnimateSpeedLevel", 10, 1..30)
 
     /**
+     * Plag Launcher: the opening video ("Plag Launcher Studios") plays when the launcher opens (a tap skips it)
+     */
+    val plagIntroVideo = boolSetting("plagIntroVideo", true)
+
+    /**
+     * Plag Launcher: the opening video has sound (off = it plays muted)
+     */
+    val plagIntroSound = boolSetting("plagIntroSound", true)
+
+    /**
      * 主界面操作菜单的停泊侧
      */
     val launcherActionMenuSide = enumSetting("launcherActionMenuSide", ActionMenuSide.END)
@@ -983,12 +993,6 @@ object AllSettings : SettingsRegistry() {
 
     /** Plag Launcher: the hue of the whole theme turns slowly (costs a little more battery) */
     val plagColorShift = boolSetting("plagColorShift", false)
-
-    /**
-     * Plag Launcher: when the kind of Plag Colors changes, a drop of color falls on the skin of the player and the
-     * color spreads over the app (it is skipped while the launcher is lightened for a recording or a live)
-     */
-    val plagColorDrop = boolSetting("plagColorDrop", true)
 
     /**
      * Plag Launcher: the home screen panel ("Menu Principal") can be dragged down to show the background

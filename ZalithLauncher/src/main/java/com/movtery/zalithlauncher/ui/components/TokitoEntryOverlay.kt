@@ -67,7 +67,9 @@ import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.ui.screens.content.elements.ProfileAvatar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * State shared between the entry screen and the rest of the launcher.
@@ -79,6 +81,12 @@ object TokitoEntry {
 
     /** true once the entry screen is gone (or will not be shown at all); the first-run guide waits for it */
     val finished = MutableStateFlow(false)
+
+    /**
+     * true once the opening video is over (or will not be shown at all); the entry screen waits for it.
+     * See [PlagIntroOverlay].
+     */
+    val introFinished = MutableStateFlow(false)
 }
 
 /**
@@ -120,6 +128,8 @@ fun TokitoEntryOverlay(
     var leaving by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
+        //Plag Launcher: the opening video goes first (it never holds the entry screen for more than a few seconds)
+        withTimeoutOrNull(9000) { TokitoEntry.introFinished.first { it } }
         launch { logo.animateTo(1f, tween(durationMillis = 350, easing = FastOutSlowInEasing)) }
         delay(120)
         launch { name.animateTo(1f, tween(durationMillis = 250, easing = FastOutSlowInEasing)) }

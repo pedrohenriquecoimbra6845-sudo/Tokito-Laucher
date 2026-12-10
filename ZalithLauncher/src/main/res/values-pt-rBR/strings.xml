@@ -2389,6 +2389,7 @@
     <string name="plag_colors_badge_price">R$ %1$d,00 · pagamento único</string>
     <string name="plag_colors_badge_owned">Liberado</string>
     <string name="plag_colors_badge_admin">Admin · grátis</string>
+    <string name="plag_colors_badge_free">Grátis até o Natal</string>
     <string name="plag_colors_mode_off">Desligado</string>
     <string name="plag_colors_mode_rainbow">Arco-íris</string>
     <string name="plag_colors_mode_gradient">Gradiente</string>
@@ -2418,6 +2419,7 @@
     <string name="plag_colors_shift_summary">As cores do app inteiro giram devagar. Gasta um pouco mais de bateria.</string>
     <string name="plag_colors_owner">Licença de %1$s</string>
     <string name="plag_colors_owner_admin">Liberado pela licença de admin.</string>
+    <string name="plag_colors_free_note">Versão de teste: as Cores Plag são de graça para todo mundo até %1$02d/%2$02d. Depois desse dia custam R$ %3$d,00 (pagamento único).</string>
     <string name="plag_colors_locked">As Cores Plag custam R$ %1$d,00, pagamento único. A licença fica ligada ao nome do jogador.</string>
     <string name="plag_colors_buy_name">Nome do jogador da licença</string>
     <string name="plag_colors_buy_hint">Use o mesmo nome da sua conta: a chave só vale para esse nome.</string>
@@ -2426,8 +2428,10 @@
     <string name="plag_colors_key_text">Se o navegador não te trouxe de volta ao launcher, cole aqui a chave que você recebeu na loja.</string>
     <string name="plag_colors_key_invalid">Chave inválida. Confira se copiou ela inteira (começa com TKA1.).</string>
     <string name="plag_colors_link_done">Cores Plag liberadas! Abra Temas para escolher as suas.</string>
-    <string name="plag_colors_drop">Animação da gota de cores</string>
-    <string name="plag_colors_drop_summary">Ao trocar para Arco-íris, Gradiente ou Grafite, uma gota de cor cai na sua skin e a cor se espalha pelo launcher. Ela é pulada enquanto o launcher está leve por causa de gravação ou live.</string>
+    <string name="plag_intro_title">Vídeo de abertura</string>
+    <string name="plag_intro_summary">Toca o vídeo Plag Launcher Studios quando o launcher abre. Toque na tela para pular. Ele não toca enquanto o launcher está leve por causa de gravação ou live.</string>
+    <string name="plag_intro_sound_title">Som do vídeo de abertura</string>
+    <string name="plag_intro_sound_summary">Desligue para tocar o vídeo sem som.</string>
     <string name="tokito_pack_remove_title">Remover o que foi importado</string>
     <string name="tokito_pack_remove_state">%1$d setas do mouse trocadas, %2$d wallpapers na biblioteca.</string>
     <string name="tokito_pack_remove_pointers">Remover as setas (voltar às originais)</string>

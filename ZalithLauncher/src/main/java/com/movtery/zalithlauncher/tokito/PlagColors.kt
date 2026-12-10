@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import com.movtery.zalithlauncher.setting.AllSettings
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -46,20 +47,6 @@ enum class PlagColorMode(val id: Int) {
 
     companion object {
         fun of(id: Int): PlagColorMode = entries.firstOrNull { it.id == id } ?: OFF
-    }
-}
-
-/**
- * A "color drop" animation: [apply] makes the change that the animation announces. It runs once, whoever asks first
- * (the animation at the moment of the impact, or whoever cuts the animation short).
- */
-class PlagDrop(val mode: PlagColorMode, private val apply: () -> Unit) {
-    private var applied = false
-
-    fun applyOnce() {
-        if (applied) return
-        applied = true
-        apply()
     }
 }
 
@@ -108,56 +95,24 @@ data class PlagPalette(
 object PlagColors {
     private val ownedState = mutableStateOf(false)
 
-    /** The Plag Colors are unlocked on this phone (a Plag Colors license, or the admin license) */
+    /** The Plag Colors are unlocked on this phone (a Plag Colors license, the admin license, or the free period) */
     val owned: Boolean get() = ownedState.value
 
-    /** Reads the license again. Called after every change of a license and when the theme starts. */
-    fun refreshOwned() {
-        ownedState.value = runCatching { TokiAuthLicense.hasColors() }.getOrDefault(false)
-    }
-
-    // ------------------------------------------------------------------------------------------------ the color drop
-
-    private val dropState = mutableStateOf<PlagDrop?>(null)
-
-    /** How many overlays that can draw the color drop are on the screen (only the main screen has one) */
-    private var dropHosts = 0
-
-    /** An overlay that draws the color drop came to the screen */
-    fun dropHostAttached() {
-        dropHosts++
-    }
-
-    /** An overlay that draws the color drop left the screen */
-    fun dropHostDetached() {
-        dropHosts = (dropHosts - 1).coerceAtLeast(0)
-    }
-
-    /** The color drop that is playing (or waiting to play); the overlay of the main screen draws it */
-    val drop: PlagDrop? get() = dropState.value
-
     /**
-     * Changes the kind of Plag Colors. When the colors are unlocked and the player did not turn the animation off,
-     * a drop of color falls on the skin of the player first, and the change is made at the moment it hits the head.
+     * Last day of the free period of the test version: the Plag Colors are free for everybody until Christmas of 2026
+     * (this day included). After that day they need the license again. The date is the one of the phone.
      */
-    fun changeMode(mode: PlagColorMode) {
-        val current = AllSettings.plagColorsMode.getValue()
-        //without an overlay on the screen nobody could draw the drop (and nobody would make the change), so no drop
-        val animate = owned && mode != PlagColorMode.OFF && mode.id != current && dropHosts > 0 &&
-            AllSettings.plagColorDrop.getValue()
-        //a drop that is still falling lands at once, so two quick taps never lose a change
-        dropState.value?.applyOnce()
-        if (!animate) {
-            dropState.value = null
-            AllSettings.plagColorsMode.save(mode.id)
-            return
-        }
-        dropState.value = PlagDrop(mode) { AllSettings.plagColorsMode.save(mode.id) }
-    }
+    val FREE_UNTIL: LocalDate = LocalDate.of(2026, 12, 25)
 
-    /** The overlay finished (or gave up on) the animation of [drop] */
-    fun dropFinished(drop: PlagDrop) {
-        if (dropState.value === drop) dropState.value = null
+    /** The free period of the test version is running right now */
+    fun freeNow(): Boolean = !LocalDate.now().isAfter(FREE_UNTIL)
+
+    /** A license (Plag Colors or admin) unlocks the colors, whatever the free period says */
+    fun licensed(): Boolean = runCatching { TokiAuthLicense.hasColors() }.getOrDefault(false)
+
+    /** Reads the license and the date again. Called after every change of a license and when the theme starts. */
+    fun refreshOwned() {
+        ownedState.value = freeNow() || licensed()
     }
 
     // ---------------------------------------------------------------------------------------------------- palettes

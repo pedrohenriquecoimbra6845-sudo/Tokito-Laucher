@@ -985,6 +985,12 @@ object AllSettings : SettingsRegistry() {
     val plagColorShift = boolSetting("plagColorShift", false)
 
     /**
+     * Plag Launcher: when the kind of Plag Colors changes, a drop of color falls on the skin of the player and the
+     * color spreads over the app (it is skipped while the launcher is lightened for a recording or a live)
+     */
+    val plagColorDrop = boolSetting("plagColorDrop", true)
+
+    /**
      * Plag Launcher: the home screen panel ("Menu Principal") can be dragged down to show the background
      */
     val homePanelDrag = boolSetting("homePanelDrag", true)

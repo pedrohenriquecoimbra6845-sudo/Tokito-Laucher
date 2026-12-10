@@ -50,6 +50,20 @@ enum class PlagColorMode(val id: Int) {
 }
 
 /**
+ * A "color drop" animation: [apply] makes the change that the animation announces. It runs once, whoever asks first
+ * (the animation at the moment of the impact, or whoever cuts the animation short).
+ */
+class PlagDrop(val mode: PlagColorMode, private val apply: () -> Unit) {
+    private var applied = false
+
+    fun applyOnce() {
+        if (applied) return
+        applied = true
+        apply()
+    }
+}
+
+/**
  * What the Plag Colors say right now, as a plain value (so the theme can compare it and only repaints when it changes).
  *
  * @param a first color of the gradient (ARGB), [b] second, [c] third; only the Gradient mode uses them
@@ -100,6 +114,50 @@ object PlagColors {
     /** Reads the license again. Called after every change of a license and when the theme starts. */
     fun refreshOwned() {
         ownedState.value = runCatching { TokiAuthLicense.hasColors() }.getOrDefault(false)
+    }
+
+    // ------------------------------------------------------------------------------------------------ the color drop
+
+    private val dropState = mutableStateOf<PlagDrop?>(null)
+
+    /** How many overlays that can draw the color drop are on the screen (only the main screen has one) */
+    private var dropHosts = 0
+
+    /** An overlay that draws the color drop came to the screen */
+    fun dropHostAttached() {
+        dropHosts++
+    }
+
+    /** An overlay that draws the color drop left the screen */
+    fun dropHostDetached() {
+        dropHosts = (dropHosts - 1).coerceAtLeast(0)
+    }
+
+    /** The color drop that is playing (or waiting to play); the overlay of the main screen draws it */
+    val drop: PlagDrop? get() = dropState.value
+
+    /**
+     * Changes the kind of Plag Colors. When the colors are unlocked and the player did not turn the animation off,
+     * a drop of color falls on the skin of the player first, and the change is made at the moment it hits the head.
+     */
+    fun changeMode(mode: PlagColorMode) {
+        val current = AllSettings.plagColorsMode.getValue()
+        //without an overlay on the screen nobody could draw the drop (and nobody would make the change), so no drop
+        val animate = owned && mode != PlagColorMode.OFF && mode.id != current && dropHosts > 0 &&
+            AllSettings.plagColorDrop.getValue()
+        //a drop that is still falling lands at once, so two quick taps never lose a change
+        dropState.value?.applyOnce()
+        if (!animate) {
+            dropState.value = null
+            AllSettings.plagColorsMode.save(mode.id)
+            return
+        }
+        dropState.value = PlagDrop(mode) { AllSettings.plagColorsMode.save(mode.id) }
+    }
+
+    /** The overlay finished (or gave up on) the animation of [drop] */
+    fun dropFinished(drop: PlagDrop) {
+        if (dropState.value === drop) dropState.value = null
     }
 
     // ---------------------------------------------------------------------------------------------------- palettes

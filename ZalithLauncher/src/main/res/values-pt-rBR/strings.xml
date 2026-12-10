@@ -2426,6 +2426,8 @@
     <string name="plag_colors_key_text">Se o navegador não te trouxe de volta ao launcher, cole aqui a chave que você recebeu na loja.</string>
     <string name="plag_colors_key_invalid">Chave inválida. Confira se copiou ela inteira (começa com TKA1.).</string>
     <string name="plag_colors_link_done">Cores Plag liberadas! Abra Temas para escolher as suas.</string>
+    <string name="plag_colors_drop">Animação da gota de cores</string>
+    <string name="plag_colors_drop_summary">Ao trocar para Arco-íris, Gradiente ou Grafite, uma gota de cor cai na sua skin e a cor se espalha pelo launcher. Ela é pulada enquanto o launcher está leve por causa de gravação ou live.</string>
     <string name="tokito_pack_remove_title">Remover o que foi importado</string>
     <string name="tokito_pack_remove_state">%1$d setas do mouse trocadas, %2$d wallpapers na biblioteca.</string>
     <string name="tokito_pack_remove_pointers">Remover as setas (voltar às originais)</string>

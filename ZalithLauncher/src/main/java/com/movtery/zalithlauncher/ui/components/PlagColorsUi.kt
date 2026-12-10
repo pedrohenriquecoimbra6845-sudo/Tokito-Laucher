@@ -147,7 +147,7 @@ fun PlagColorsContent(
                     palette = saved,
                     phase = phase,
                     selected = saved.mode == mode,
-                    onClick = { AllSettings.plagColorsMode.save(mode.id) }
+                    onClick = { PlagColors.changeMode(mode) }
                 )
             }
         }
@@ -260,6 +260,12 @@ fun PlagColorsContent(
                     onChange = { AllSettings.plagColorShift.save(it) }
                 )
             }
+            SwitchLine(
+                title = stringResource(R.string.plag_colors_drop),
+                summary = stringResource(R.string.plag_colors_drop_summary),
+                checked = AllSettings.plagColorDrop.state,
+                onChange = { AllSettings.plagColorDrop.save(it) }
+            )
         }
 
         if (owned) {

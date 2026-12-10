@@ -3953,6 +3953,8 @@
     <string name="plag_colors_key_text">If the browser did not bring you back to the launcher, paste here the key you got from the shop.</string>
     <string name="plag_colors_key_invalid">Invalid key. Check that you copied all of it (it starts with TKA1.).</string>
     <string name="plag_colors_link_done">Plag Colors unlocked! Open Themes to pick yours.</string>
+    <string name="plag_colors_drop">Color drop animation</string>
+    <string name="plag_colors_drop_summary">When you switch to Rainbow, Gradient or Graphite, a drop of color falls on your skin and the color spreads over the launcher. It is skipped while the launcher is lightened for a recording or a live.</string>
     <string name="tokito_pack_remove_title">Remove what was imported</string>
     <string name="tokito_pack_remove_state">%1$d mouse pointers (arrows) replaced, %2$d wallpapers in the library.</string>
     <string name="tokito_pack_remove_pointers">Remove the arrows (back to the original ones)</string>

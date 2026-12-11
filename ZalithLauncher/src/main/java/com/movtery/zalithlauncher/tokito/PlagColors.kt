@@ -119,18 +119,23 @@ object PlagColors {
 
     /** What the settings say, whether the colors are unlocked or not (the preview of the Themes page uses it) */
     @Composable
-    fun settingsPalette(shift: Int = 0): PlagPalette = PlagPalette(
-        mode = PlagColorMode.of(AllSettings.plagColorsMode.state),
-        a = AllSettings.plagColorA.state,
-        b = AllSettings.plagColorB.state,
-        c = AllSettings.plagColorC.state,
-        angle = AllSettings.plagColorAngle.state,
-        speed = AllSettings.plagColorSpeed.state,
-        accent = AllSettings.plagColorAccent.state,
-        outline = AllSettings.plagColorOutline.state,
-        surfaces = AllSettings.plagColorSurfaces.state,
-        shift = shift
-    )
+    fun settingsPalette(shift: Int = 0): PlagPalette {
+        val mode = PlagColorMode.of(AllSettings.plagColorsMode.state)
+        //the player can keep the Rainbow still: then its colors do not move at all
+        val still = mode == PlagColorMode.RAINBOW && !AllSettings.plagRainbowAnim.state
+        return PlagPalette(
+            mode = mode,
+            a = AllSettings.plagColorA.state,
+            b = AllSettings.plagColorB.state,
+            c = AllSettings.plagColorC.state,
+            angle = AllSettings.plagColorAngle.state,
+            speed = if (still) 0 else AllSettings.plagColorSpeed.state,
+            accent = AllSettings.plagColorAccent.state,
+            outline = AllSettings.plagColorOutline.state,
+            surfaces = AllSettings.plagColorSurfaces.state,
+            shift = shift
+        )
+    }
 
     /**
      * The palette that the theme applies, or null when nothing is applied: the colors are not unlocked, or the mode is
@@ -139,7 +144,10 @@ object PlagColors {
     @Composable
     fun activePalette(): PlagPalette? {
         val mode = PlagColorMode.of(AllSettings.plagColorsMode.state)
-        val animateHue = AllSettings.plagColorShift.state && mode != PlagColorMode.GRAPHITE && !TokitoPerf.lightUi()
+        val animateHue = AllSettings.plagColorShift.state &&
+            mode != PlagColorMode.GRAPHITE &&
+            (mode != PlagColorMode.RAINBOW || AllSettings.plagRainbowAnim.state) &&
+            !TokitoPerf.lightUi()
         val shift by produceState(0, animateHue) {
             if (!animateHue) {
                 value = 0

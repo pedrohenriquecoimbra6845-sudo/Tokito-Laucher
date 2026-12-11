@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -118,6 +119,7 @@ fun TokitoStreamKeysDialog(showLive: Boolean, onDismiss: () -> Unit) {
                     )
                 }
                 TextButton(
+                    shape = PlagCorners.buttonShape,
                     onClick = {
                         picking = null
                         AllSettings.tokitoStreamKeys.save("")
@@ -150,7 +152,7 @@ private fun KeyRow(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(PlagCorners.of(12.dp)),
         color = MaterialTheme.colorScheme.surfaceContainerHighest
     ) {
         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) {
@@ -174,7 +176,7 @@ private fun KeyRow(
                 )
                 Surface(
                     onClick = onPick,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(PlagCorners.of(8.dp)),
                     color = if (picking) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
                     contentColor = if (picking) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                 ) {
@@ -230,7 +232,7 @@ private fun LetterPicker(selected: Char, onPick: (Char) -> Unit) {
                         modifier = Modifier
                             .weight(1f)
                             .height(34.dp),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(PlagCorners.of(8.dp)),
                         color = if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
                         contentColor = if (chosen) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                     ) {

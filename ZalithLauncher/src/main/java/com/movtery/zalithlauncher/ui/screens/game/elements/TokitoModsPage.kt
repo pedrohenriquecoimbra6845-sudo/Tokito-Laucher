@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -231,7 +232,7 @@ internal fun TokitoModsPage(
                 value = query,
                 onValueChange = { query = it.take(80) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(PlagCorners.of(16.dp)),
                 placeholder = { Text(stringResource(R.string.mods_search_hint)) },
                 leadingIcon = {
                     Icon(
@@ -244,7 +245,7 @@ internal fun TokitoModsPage(
                     if (searching) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     } else {
-                        TextButton(onClick = {
+                        TextButton(shape = PlagCorners.buttonShape, onClick = {
                             keyboard?.hide()
                             search()
                         }) {
@@ -311,7 +312,7 @@ private fun InstalledRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
             .background(cs.surfaceVariant.copy(alpha = 0.45f))
             .padding(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -343,7 +344,7 @@ private fun HitRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
             .background(cs.surfaceVariant.copy(alpha = 0.45f))
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -352,7 +353,7 @@ private fun HitRow(
         AsyncImage(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(10.dp)))
                 .background(cs.surfaceContainerHigh),
             model = hit.iconUrl,
             contentDescription = null,
@@ -389,6 +390,7 @@ private fun HitRow(
             )
             busy -> CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
             else -> FilledTonalButton(
+                shape = PlagCorners.buttonShape,
                 onClick = onGet,
                 enabled = !anyBusy,
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp)

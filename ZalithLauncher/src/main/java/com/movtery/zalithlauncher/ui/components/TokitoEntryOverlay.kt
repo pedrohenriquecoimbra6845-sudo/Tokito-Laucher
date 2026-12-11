@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -269,6 +270,7 @@ fun TokitoEntryOverlay(
                             maxLines = 1
                         )
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.widthIn(min = 260.dp),
                             onClick = {
                                 onLoginMicrosoft()
@@ -278,6 +280,7 @@ fun TokitoEntryOverlay(
                             Text(text = stringResource(R.string.tokito_entry_microsoft))
                         }
                         OutlinedButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.widthIn(min = 260.dp),
                             onClick = {
                                 onLoginOther()
@@ -287,6 +290,7 @@ fun TokitoEntryOverlay(
                             Text(text = stringResource(R.string.tokito_entry_other))
                         }
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = { leaving = true }
                         ) {
                             Text(text = stringResource(R.string.tokito_entry_skip))

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.vulkan_checker
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -195,6 +196,7 @@ fun VulkanChecker(
                                 horizontalArrangement = Arrangement.End
                             ) {
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier.focusProperties { canFocus = false },
                                     onClick = {
                                         confirmResult()

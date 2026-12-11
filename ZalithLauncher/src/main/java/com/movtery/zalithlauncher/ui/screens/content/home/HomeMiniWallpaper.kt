@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -268,7 +269,7 @@ private fun MiniWallpaperCard(
     val density = LocalDensity.current
     val frameWidthPx = with(density) { frameWidth.toPx() }
     val frameHeightPx = with(density) { frameHeight.toPx() }
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(24.dp))
 
     val isPhoto = kind == WallpaperKind.PHOTO
     val bitmap by rememberMiniWallpaperBitmap(
@@ -666,7 +667,7 @@ fun HomeMiniWallpaperDialog(onDismiss: () -> Unit) {
                     LauncherWallpaper.entries.filter { it.listed && !it.video }.forEach { wallpaper ->
                         val selected = fileName.isEmpty() &&
                                 (readyId == wallpaper.id || (readyId.isEmpty() && wallpaper == slot.fallback))
-                        val tile = RoundedCornerShape(12.dp)
+                        val tile = RoundedCornerShape(PlagCorners.of(12.dp))
                         Image(
                             modifier = Modifier
                                 .size(width = 84.dp, height = 52.dp)
@@ -744,7 +745,7 @@ private fun ShapeChoice(
     Surface(
         onClick = onClick,
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(PlagCorners.of(14.dp)),
         color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
         border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
     ) {

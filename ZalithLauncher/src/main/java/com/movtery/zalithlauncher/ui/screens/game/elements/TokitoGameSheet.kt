@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
@@ -154,7 +155,7 @@ fun TokitoGameSheet(
             exit = slideOutVertically(animationSpec = tween(180)) { it } + fadeOut(tween(140))
         ) {
             BackgroundCard(
-                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                shape = RoundedCornerShape(topStart = PlagCorners.of(24.dp), topEnd = PlagCorners.of(24.dp)),
                 influencedByBackground = false,
                 modifier = Modifier
                     .widthIn(max = 640.dp)
@@ -234,16 +235,16 @@ fun TokitoGameSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        FilledTonalButton(onClick = onSwitchLog) {
+                        FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onSwitchLog) {
                             Text(stringResource(R.string.game_menu_option_switch_log))
                         }
-                        FilledTonalButton(onClick = onInputMethod) {
+                        FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onInputMethod) {
                             Text(stringResource(R.string.game_menu_option_input_method))
                         }
-                        FilledTonalButton(onClick = onSendKeycode) {
+                        FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onSendKeycode) {
                             Text(stringResource(R.string.game_menu_option_send_keycode))
                         }
-                        FilledTonalButton(onClick = onForceClose) {
+                        FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onForceClose) {
                             Text(stringResource(R.string.game_button_force_close))
                         }
                     }
@@ -258,7 +259,7 @@ fun TokitoGameSheet(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        TextButton(onClick = onMore) {
+                        TextButton(shape = PlagCorners.buttonShape, onClick = onMore) {
                             Text(stringResource(R.string.tokito_sheet_more))
                         }
                     }

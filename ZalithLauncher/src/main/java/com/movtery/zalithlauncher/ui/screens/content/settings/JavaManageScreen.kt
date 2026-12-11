@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.app.Activity
 import android.content.Context
 import android.net.Uri
@@ -510,6 +511,7 @@ private fun SelectJavaRuntimeDialog(
                     }
 
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onDismissRequest
                     ) {

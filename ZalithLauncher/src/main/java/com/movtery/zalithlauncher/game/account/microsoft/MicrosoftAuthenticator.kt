@@ -18,7 +18,6 @@
 
 package com.movtery.zalithlauncher.game.account.microsoft
 
-import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.game.account.Account
 import com.movtery.zalithlauncher.game.account.AccountType
 import com.movtery.zalithlauncher.game.account.AccountsManager
@@ -103,15 +102,28 @@ const val MINECRAFT_SERVICES_URL = "https://api.minecraftservices.com"
  * 设备代码用于在单独的设备或浏览器上授权用户
  */
 suspend fun fetchDeviceCodeResponse(context: CoroutineContext): DeviceCodeResponse = coroutineScope {
-    withRetry {
-        submitForm(
-            url = "$MICROSOFT_AUTH_URL$TENANT/oauth2/v2.0/devicecode",
-            parameters = Parameters.build {
-                append("client_id", BuildKeys.OAUTH_CLIENT_ID)
-                append("scope", SCOPES.joinToString(" "))
-            },
-            context = context
-        )
+    //Plag Launcher: without a valid ID of an app there is nothing to ask Microsoft, and the player is told how to fix it
+    val clientId = MicrosoftClientId.current()
+    if (!MicrosoftClientId.isValid(clientId)) throw MicrosoftClientIdMissingException()
+    try {
+        withRetry {
+            submitForm<DeviceCodeResponse>(
+                url = "$MICROSOFT_AUTH_URL$TENANT/oauth2/v2.0/devicecode",
+                parameters = Parameters.build {
+                    append("client_id", clientId.trim())
+                    append("scope", SCOPES.joinToString(" "))
+                },
+                context = context
+            )
+        }
+    } catch (e: ClientRequestException) {
+        //400/401: Microsoft does not know the app (or it is not set for personal accounts / public client flows)
+        val body = runCatching { e.response.safeBodyAsJson<JsonObject>() }.getOrNull()
+        val detail = body?.get("error_description")?.jsonPrimitive?.content
+            ?: body?.get("error")?.jsonPrimitive?.content
+            ?: ""
+        Logger.error(TAG, "Microsoft rejected the device code request: ${e.response.status}, $detail", e)
+        throw MicrosoftClientIdRejectedException(detail.lineSequence().firstOrNull().orEmpty().take(220))
     }
 }
 
@@ -149,7 +161,7 @@ suspend fun getTokenResponse(
                     formParameters = Parameters.build {
                         append("grant_type", "urn:ietf:params:oauth:grant-type:device_code")
                         append("device_code", codeResponse.deviceCode)
-                        append("client_id", BuildKeys.OAUTH_CLIENT_ID)
+                        append("client_id", MicrosoftClientId.current())
                         append("tenant", TENANT)
                     }
                 ) {
@@ -289,7 +301,7 @@ private suspend fun refreshAccessToken(
             val response = submitForm<JsonObject>(
                 url = "$LIVE_AUTH_URL/oauth20_token.srf",
                 parameters = Parameters.build {
-                    append("client_id", BuildKeys.OAUTH_CLIENT_ID)
+                    append("client_id", MicrosoftClientId.current())
                     append("refresh_token", refreshToken)
                     append("grant_type", "refresh_token")
                 },
@@ -418,7 +430,17 @@ private suspend fun authenticateMinecraft(
             if (e is ResponseException) {
                 when (e.response.status.value) {
                     429 -> throw MinecraftProfileException(FREQUENT)
-                    403 -> throw MinecraftProfileException(BLOCKED_IP)
+                    403 -> {
+                        //Plag Launcher: an app that Mojang did not approve is answered with 403 "Invalid app registration".
+                        //That is not a block of the IP of the player, so the player is told the truth.
+                        val body = runCatching { e.response.safeBodyAsText() }.getOrNull().orEmpty() + e.message.orEmpty()
+                        if (body.contains("Invalid app registration", ignoreCase = true) ||
+                            body.contains("AppRegInfo", ignoreCase = true)
+                        ) {
+                            throw MicrosoftAppNotApprovedException()
+                        }
+                        throw MinecraftProfileException(BLOCKED_IP)
+                    }
                 }
             }
         }.getOrThrow()

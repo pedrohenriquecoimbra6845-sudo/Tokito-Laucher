@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -264,7 +265,7 @@ private fun PackRow(
     highlight: Boolean,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(12.dp))
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -277,7 +278,7 @@ private fun PackRow(
         AsyncImage(
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(10.dp)))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh),
             model = iconUrl,
             contentDescription = null,

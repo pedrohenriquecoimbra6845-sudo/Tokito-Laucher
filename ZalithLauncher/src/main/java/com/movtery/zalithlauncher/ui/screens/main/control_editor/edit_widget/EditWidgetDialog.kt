@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_widget
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -224,6 +225,7 @@ fun EditWidgetDialog(
                         ) {
                             if (dialogTransparent != EditWidgetDialogState.SEMI_TRANSPARENT) {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = {
                                         dialogTransparent = dialogTransparent.nextByUser()
                                     }
@@ -250,6 +252,7 @@ fun EditWidgetDialog(
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = {
                                         onDelete(data.data, data.layer)
                                     }
@@ -258,6 +261,7 @@ fun EditWidgetDialog(
                                 }
 
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = {
                                         onClone(data.data, data.layer)
                                     }
@@ -266,6 +270,7 @@ fun EditWidgetDialog(
                                 }
 
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = onDismissRequest
                                 ) {
                                     MarqueeText(text = stringResource(R.string.generic_close))

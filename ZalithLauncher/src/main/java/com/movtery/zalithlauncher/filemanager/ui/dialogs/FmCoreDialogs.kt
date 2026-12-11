@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.dialogs
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -133,12 +134,14 @@ fun FmCreateDialog(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
         ) {
             FilledTonalButton(
+                shape = PlagCorners.buttonShape,
                 onClick = onDismiss
             ) {
                 Text(stringResource(R.string.generic_cancel))
             }
 
             Button(
+                shape = PlagCorners.buttonShape,
                 enabled = !isError,
                 onClick = {
                     when (type) {

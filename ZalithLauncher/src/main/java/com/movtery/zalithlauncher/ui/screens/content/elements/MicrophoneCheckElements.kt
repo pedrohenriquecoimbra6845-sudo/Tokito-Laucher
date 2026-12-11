@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -182,6 +183,7 @@ fun MicrophoneCheckDialog(
                     Spacer(modifier = Modifier.size(16.dp))
 
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             micMeter.stop()

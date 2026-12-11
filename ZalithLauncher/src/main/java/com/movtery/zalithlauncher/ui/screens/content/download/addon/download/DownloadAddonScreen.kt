@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.download
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -594,7 +595,7 @@ private fun ProjectInfo(
                             ) {
                                 ShimmerBox(
                                     modifier = Modifier
-                                        .clip(shape = RoundedCornerShape(10.dp))
+                                        .clip(shape = RoundedCornerShape(PlagCorners.of(10.dp)))
                                         .size(72.dp)
                                 )
                                 Column(
@@ -645,7 +646,7 @@ private fun ProjectInfo(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 AddonIcon(
-                                    modifier = Modifier.clip(shape = RoundedCornerShape(10.dp)),
+                                    modifier = Modifier.clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                                     size = 72.dp,
                                     iconUrl = iconUrl
                                 )

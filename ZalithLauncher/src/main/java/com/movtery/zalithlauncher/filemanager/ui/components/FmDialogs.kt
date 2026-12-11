@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -126,6 +127,7 @@ internal fun FmDialogButtons(
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         FilledTonalButton(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.weight(1f),
             onClick = onDismiss
         ) {
@@ -133,6 +135,7 @@ internal fun FmDialogButtons(
         }
 
         Button(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.weight(1f),
             enabled = confirmEnabled,
             onClick = onConfirm

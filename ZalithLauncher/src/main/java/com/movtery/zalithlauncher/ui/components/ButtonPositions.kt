@@ -1,5 +1,6 @@
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -41,7 +42,7 @@ enum class ButtonPosition {
 @Composable
 fun rememberButtonPosShape(
     position: ButtonPosition,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     outerShapePressed: Dp = outerShape,
     innerShape: Dp = 4.dp,
     innerShapePressed: Dp = innerShape,

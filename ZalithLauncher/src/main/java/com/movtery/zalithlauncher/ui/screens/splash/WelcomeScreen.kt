@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.splash
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -289,7 +290,7 @@ private fun WelcomeTerminal(
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(if (compact) 22.dp else 36.dp),
+        shape = RoundedCornerShape(if (compact) PlagCorners.of(22.dp) else PlagCorners.of(36.dp)),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
     ) {
@@ -310,7 +311,7 @@ private fun WelcomeTerminal(
                     .rotate(18f)
                     .background(
                         color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f),
-                        shape = RoundedCornerShape(if (compact) 24.dp else 44.dp)
+                        shape = RoundedCornerShape(if (compact) PlagCorners.of(24.dp) else PlagCorners.of(44.dp))
                     )
             )
             Box(

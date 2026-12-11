@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -1206,7 +1207,7 @@ private fun ModItemLayout(
         ) {
             //模组的封面图标
             ModIcon(
-                modifier = Modifier.clip(shape = RoundedCornerShape(10.dp)),
+                modifier = Modifier.clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                 mod = mod,
                 iconSize = 48.dp
             )

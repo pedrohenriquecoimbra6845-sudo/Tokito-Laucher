@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
@@ -701,7 +702,7 @@ private fun ResourcePackItemLayout(
             ByteArrayIcon(
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(shape = RoundedCornerShape(10.dp)),
+                    .clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                 triggerRefresh = resourcePackInfo,
                 icon = resourcePackInfo.icon
             )

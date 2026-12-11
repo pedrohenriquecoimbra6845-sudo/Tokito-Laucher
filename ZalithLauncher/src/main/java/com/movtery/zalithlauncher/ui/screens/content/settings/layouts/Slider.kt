@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings.layouts
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -48,7 +49,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -130,7 +131,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -179,7 +180,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,

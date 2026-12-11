@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -125,7 +126,7 @@ fun FpsChart(
             modifier = modifier
                 .width(170.dp)
                 .height(95.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
                 .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f))
                 .padding(horizontal = 6.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),

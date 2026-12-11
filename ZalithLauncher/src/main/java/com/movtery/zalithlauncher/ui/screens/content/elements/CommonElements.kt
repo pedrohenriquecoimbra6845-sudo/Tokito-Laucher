@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -417,6 +418,7 @@ fun TitleTaskFlowDialog(
                     }
 
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onCancel
                     ) {
@@ -604,7 +606,7 @@ fun MemoryPreview(
     Box(
         modifier = modifier
             .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
             .background(backgroundColor)
     ) {
         val usedText = usedText(usedMemory, totalMemory)
@@ -651,10 +653,10 @@ fun MemoryPreview(
                         .fillMaxWidth(usedRatio)
                         .clip(
                             RoundedCornerShape(
-                                topStart = 12.dp,
-                                bottomStart = 12.dp,
-                                topEnd = if (usedRatio == 1f) 12.dp else 0.dp,
-                                bottomEnd = if (usedRatio == 1f) 12.dp else 0.dp
+                                topStart = PlagCorners.of(12.dp),
+                                bottomStart = PlagCorners.of(12.dp),
+                                topEnd = if (usedRatio == 1f) PlagCorners.of(12.dp) else 0.dp,
+                                bottomEnd = if (usedRatio == 1f) PlagCorners.of(12.dp) else 0.dp
                             )
                         )
                         .background(mainColor),
@@ -685,10 +687,10 @@ fun MemoryPreview(
                             .fillMaxWidth(previewRatio)
                             .clip(
                                 RoundedCornerShape(
-                                    topStart = if (usedRatio == 0f) 12.dp else 0.dp,
-                                    bottomStart = if (usedRatio == 0f) 12.dp else 0.dp,
-                                    topEnd = if (previewRatio == 1f) 12.dp else 0.dp,
-                                    bottomEnd = if (previewRatio == 1f) 12.dp else 0.dp
+                                    topStart = if (usedRatio == 0f) PlagCorners.of(12.dp) else 0.dp,
+                                    bottomStart = if (usedRatio == 0f) PlagCorners.of(12.dp) else 0.dp,
+                                    topEnd = if (previewRatio == 1f) PlagCorners.of(12.dp) else 0.dp,
+                                    bottomEnd = if (previewRatio == 1f) PlagCorners.of(12.dp) else 0.dp
                                 )
                             )
                             .background(mainColor.copy(alpha = 0.5f)),

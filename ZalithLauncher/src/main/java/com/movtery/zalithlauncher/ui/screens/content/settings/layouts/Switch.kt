@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings.layouts
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -42,7 +43,7 @@ fun SwitchSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     enabled: Boolean = true,
@@ -107,7 +108,7 @@ fun SwitchSettingsCard(
     onCheckedChange: (Boolean) -> Unit = {},
     title: String,
     position: CardPosition,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     enabled: Boolean = true,

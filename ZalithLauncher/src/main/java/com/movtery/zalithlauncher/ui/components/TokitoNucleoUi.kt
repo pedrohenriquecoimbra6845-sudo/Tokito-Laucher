@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -190,7 +191,7 @@ private fun LauncherRow(item: FoundLauncher) {
         modifier = Modifier
             .fillMaxWidth()
             .alpha(if (installed) 1f else 0.55f)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -202,7 +203,7 @@ private fun LauncherRow(item: FoundLauncher) {
                 contentDescription = null,
                 modifier = Modifier
                     .size(40.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(PlagCorners.of(10.dp)))
             )
         } else {
             LetterBadge(item.known, 40.dp)

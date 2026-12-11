@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.crashlogs
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import com.movtery.zalithlauncher.ui.components.pixel.TokitoAlertDialog
@@ -90,6 +91,7 @@ fun ShareLinkOperation(
                 },
                 confirmButton = {
                     FilledTonalButton(
+                        shape = PlagCorners.buttonShape,
                         onClick = onUploadChancel
                     ) {
                         Text(text = stringResource(R.string.generic_cancel))

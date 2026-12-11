@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.multiplayer
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
@@ -287,6 +288,7 @@ fun MultiplayerDialog(
 
                         //查看日志
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = onShowLog,
                             enabled = logOperation !is TerracottaLogOperation.CollectingLog
                         ) {
@@ -300,6 +302,7 @@ fun MultiplayerDialog(
 
                         //关闭
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = onClose
                         ) {
                             Text(text = stringResource(R.string.generic_close))

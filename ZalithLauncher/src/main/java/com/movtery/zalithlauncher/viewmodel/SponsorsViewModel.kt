@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.viewmodel
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -435,6 +436,7 @@ fun SponsorsDialog(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier.weight(0.5f),
                                     onClick = viewModel::refresh,
                                     enabled = data !is DataOperation.Loading,
@@ -443,6 +445,7 @@ fun SponsorsDialog(
                                 }
 
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier.weight(0.5f),
                                     onClick = viewModel::closeDialog
                                 ) {
@@ -533,6 +536,7 @@ private fun LastMonthReportDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(0.5f),
                             onClick = onSupportClick
                         ) {
@@ -540,6 +544,7 @@ private fun LastMonthReportDialog(
                         }
 
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(0.5f),
                             onClick = onClose
                         ) {

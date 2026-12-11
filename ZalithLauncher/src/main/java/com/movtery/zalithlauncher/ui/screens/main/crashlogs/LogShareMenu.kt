@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.crashlogs
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -79,6 +80,7 @@ fun LogShareMenu(
                     ) {
                         //查看日志
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 onView()
@@ -94,6 +96,7 @@ fun LogShareMenu(
                         }
                         //分享日志
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 onShare()
@@ -109,6 +112,7 @@ fun LogShareMenu(
                         }
                         //分享链接
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.fillMaxWidth(),
                             enabled = canUpload,
                             onClick = {
@@ -125,6 +129,7 @@ fun LogShareMenu(
                         }
                         //关闭
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 onChange(LogShareMenuOperation.None)

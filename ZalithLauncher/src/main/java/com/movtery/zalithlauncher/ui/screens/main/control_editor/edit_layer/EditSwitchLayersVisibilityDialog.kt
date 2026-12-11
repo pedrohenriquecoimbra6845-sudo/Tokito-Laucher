@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_layer
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -170,6 +171,7 @@ fun EditSwitchLayersVisibilityDialog(
                         }
                     }
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onDismissRequest
                     ) {

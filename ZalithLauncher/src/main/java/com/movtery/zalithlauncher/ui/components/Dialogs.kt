@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -127,12 +128,12 @@ fun SimpleAlertDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onConfirm) {
+            Button(shape = PlagCorners.buttonShape, onClick = onConfirm) {
                 MarqueeText(text = confirmText)
             }
         },
         dismissButton = {
-            FilledTonalButton(onClick = onDismiss) {
+            FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onDismiss) {
                 MarqueeText(text = dismissText)
             }
         }
@@ -176,7 +177,7 @@ fun SimpleAlertDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss) {
+            Button(shape = PlagCorners.buttonShape, onClick = onDismiss) {
                 MarqueeText(text = confirmText)
             }
         }
@@ -212,12 +213,12 @@ fun SimpleAlertDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onConfirm) {
+            Button(shape = PlagCorners.buttonShape, onClick = onConfirm) {
                 MarqueeText(text = confirmText)
             }
         },
         dismissButton = {
-            FilledTonalButton(onClick = onCancel) {
+            FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onCancel) {
                 MarqueeText(text = dismissText)
             }
         }
@@ -257,7 +258,7 @@ fun SimpleAlertDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss) {
+            Button(shape = PlagCorners.buttonShape, onClick = onDismiss) {
                 MarqueeText(text = confirmText)
             }
         }
@@ -325,12 +326,14 @@ fun SimpleEditDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onCancel
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onConfirm
                         ) {
@@ -398,6 +401,7 @@ fun SimpleEditDialog(
                     ).invoke(this)
 
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onConfirm
                     ) {
@@ -606,6 +610,7 @@ fun <T> SimpleListDialog(
 
                     if (showConfirm) {
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 if (selectedItem != null) {

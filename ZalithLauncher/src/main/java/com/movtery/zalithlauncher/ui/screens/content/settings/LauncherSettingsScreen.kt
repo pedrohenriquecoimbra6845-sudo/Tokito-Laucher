@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -109,6 +110,8 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.ListSettin
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCard
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCardColumn
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
+import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.TextInputSettingsCard
+import com.movtery.zalithlauncher.game.account.microsoft.MicrosoftClientId
 import com.movtery.zalithlauncher.ui.systemLocaleStringResource
 import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import com.movtery.zalithlauncher.ui.theme.cardColor
@@ -392,6 +395,39 @@ fun LauncherSettingsScreen(
                         title = stringResource(R.string.plag_intro_sound_title),
                         summary = stringResource(R.string.plag_intro_sound_summary),
                         enabled = AllSettings.plagIntroVideo.state
+                    )
+                }
+            }
+
+            //Plag Launcher: the Microsoft login needs an app registered with Microsoft and approved by Mojang
+            AnimatedItem { ctx ->
+                SettingsCardColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx)
+                ) {
+                    val clientId = AllSettings.microsoftClientId.state
+                    val clientIdValid = MicrosoftClientId.isValid(clientId)
+                    TextInputSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Single,
+                        unit = AllSettings.microsoftClientId,
+                        title = stringResource(R.string.plag_ms_client_title),
+                        summary = stringResource(R.string.plag_ms_client_summary),
+                        label = stringResource(R.string.plag_ms_client_label),
+                        isError = clientId.isNotBlank() && !clientIdValid,
+                        supportingText = {
+                            Text(
+                                text = stringResource(
+                                    when {
+                                        clientId.isNotBlank() && clientIdValid -> R.string.plag_ms_client_hint_ok
+                                        clientId.isNotBlank() -> R.string.plag_ms_client_hint_invalid
+                                        MicrosoftClientId.isValid(MicrosoftClientId.builtIn()) -> R.string.plag_ms_client_hint_built_in
+                                        else -> R.string.plag_ms_client_hint_none
+                                    }
+                                )
+                            )
+                        }
                     )
                 }
             }
@@ -691,6 +727,7 @@ private fun CustomThemeDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 onChangeFinished()
@@ -700,6 +737,7 @@ private fun CustomThemeDialog(
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 onConfirm(selectedColor)

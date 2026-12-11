@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.upgrade
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -153,6 +154,7 @@ fun UpgradeDialog(
                             Spacer(Modifier.weight(1f))
                         } else {
                             FilledTonalButton(
+                                shape = PlagCorners.buttonShape,
                                 onClick = {
                                     if (cloudDrive.links.isEmpty()) {
                                         //未配置多网盘链接，使用默认链接（旧版兼容，必定会有）
@@ -171,6 +173,7 @@ fun UpgradeDialog(
                         }
 
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = {
                                 onIgnored()
                                 onDismissRequest()
@@ -180,6 +183,7 @@ fun UpgradeDialog(
                         }
 
                         Button(
+                            shape = PlagCorners.buttonShape,
                             onClick = onFilesClick
                         ) {
                             Text(text = stringResource(R.string.upgrade_more))

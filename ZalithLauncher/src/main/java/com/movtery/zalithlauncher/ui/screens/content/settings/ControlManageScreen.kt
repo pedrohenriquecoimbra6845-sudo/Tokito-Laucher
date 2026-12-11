@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.horizontalScroll
@@ -1065,12 +1066,14 @@ private fun CreateNewLayoutDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onDismissRequest
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onClick@{
                                 if (isNameError || isAuthorNameError || isVersionNameError) return@onClick

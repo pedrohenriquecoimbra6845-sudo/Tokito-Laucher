@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,8 +51,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -143,15 +147,24 @@ fun PlagColorsContent(
         }
 
         //the four choices; each one is a live preview
+        val centers = remember { mutableMapOf<PlagColorMode, Offset>() }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PlagColorMode.entries.forEach { mode ->
                 ModeTile(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .onGloballyPositioned { centers[mode] = it.boundsInWindow().center },
                     mode = mode,
                     palette = saved,
                     phase = phase,
                     selected = saved.mode == mode,
-                    onClick = { AllSettings.plagColorsMode.save(mode.id) }
+                    onClick = {
+                        AllSettings.plagColorsMode.save(mode.id)
+                        //a trail of flames in the chosen colors spreads from the tile (the colors of the theme have none)
+                        if (mode != PlagColorMode.OFF) {
+                            PlagFlame.fire(PlagColors.stops(saved.copy(mode = mode)), centers[mode])
+                        }
+                    }
                 )
             }
         }
@@ -199,6 +212,10 @@ fun PlagColorsContent(
                             AllSettings.plagColorB.save(preset.b)
                             AllSettings.plagColorC.save(preset.c)
                             AllSettings.plagColorAngle.save(preset.angle)
+                            PlagFlame.fire(
+                                listOf(Color(preset.a), Color(preset.b), Color(preset.c), Color(preset.a)),
+                                null
+                            )
                         },
                         label = { Text(stringResource(preset.nameRes)) }
                     )
@@ -232,12 +249,26 @@ fun PlagColorsContent(
                     3 to R.string.plag_colors_speed_fast
                 ).forEach { (value, label) ->
                     FilterChip(
-                        selected = saved.speed == value,
+                        selected = AllSettings.plagColorSpeed.state == value,
                         onClick = { AllSettings.plagColorSpeed.save(value) },
                         label = { Text(stringResource(label)) }
                     )
                 }
             }
+            if (saved.mode == PlagColorMode.RAINBOW) {
+                SwitchLine(
+                    title = stringResource(R.string.plag_colors_rainbow_anim),
+                    summary = stringResource(R.string.plag_colors_rainbow_anim_summary),
+                    checked = AllSettings.plagRainbowAnim.state,
+                    onChange = { AllSettings.plagRainbowAnim.save(it) }
+                )
+            }
+            SwitchLine(
+                title = stringResource(R.string.plag_colors_flame),
+                summary = stringResource(R.string.plag_colors_flame_summary),
+                checked = AllSettings.plagColorFlame.state,
+                onChange = { AllSettings.plagColorFlame.save(it) }
+            )
             SwitchLine(
                 title = stringResource(R.string.plag_colors_accent),
                 summary = stringResource(R.string.plag_colors_accent_summary),
@@ -311,6 +342,7 @@ fun PlagColorsContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.weight(1f),
                     enabled = buyName.isNotBlank(),
                     onClick = { shopFailed = !TokitoLinks.open(context, TokiAuthLicense.buyColorsUrl(buyName)) }
@@ -321,7 +353,7 @@ fun PlagColorsContent(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                TextButton(onClick = { keyDialog = true }) {
+                TextButton(shape = PlagCorners.buttonShape, onClick = { keyDialog = true }) {
                     Text(text = stringResource(R.string.tokiauth_license_have_key))
                 }
             }
@@ -361,7 +393,7 @@ private fun ModeTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(14.dp))
     val scheme = MaterialTheme.colorScheme
     Column(
         modifier = modifier

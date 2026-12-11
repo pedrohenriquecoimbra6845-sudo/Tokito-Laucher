@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -133,7 +134,7 @@ private fun GameBallContent(
             Image(
                 modifier = Modifier
                     .size(30.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(PlagCorners.of(8.dp)))
                     .graphicsLayer { rotationZ = spin },
                 painter = painterResource(R.drawable.tokito_logo),
                 contentDescription = null

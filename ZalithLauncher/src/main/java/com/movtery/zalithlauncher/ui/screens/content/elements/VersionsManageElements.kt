@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
@@ -675,7 +676,7 @@ fun CleanupOperation(
                         }
                     },
                     confirmButton = {
-                        Button(onClick = { changeOperation(CleanupOperation.None) }) {
+                        Button(shape = PlagCorners.buttonShape, onClick = { changeOperation(CleanupOperation.None) }) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                     }

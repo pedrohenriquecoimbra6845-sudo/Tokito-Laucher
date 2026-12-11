@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Column
@@ -132,6 +133,7 @@ fun TokitoModesCard() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         TextButton(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.align(Alignment.End),
             onClick = { showDialog = true }
         ) {
@@ -159,6 +161,7 @@ fun TokitoSkinsCard() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         TextButton(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.align(Alignment.End),
             onClick = { showDialog = true }
         ) {
@@ -214,6 +217,7 @@ fun TokitoPopupsCard() {
             )
         }
         TextButton(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.align(Alignment.End),
             onClick = { showDialog = true }
         ) {
@@ -249,10 +253,10 @@ fun TokitoNewsCard() {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = { shareTokitoAnnouncement(context) }) {
+            TextButton(shape = PlagCorners.buttonShape, onClick = { shareTokitoAnnouncement(context) }) {
                 Text(text = stringResource(R.string.tokito_whatsnew_share))
             }
-            Button(onClick = { showDialog = true }) {
+            Button(shape = PlagCorners.buttonShape, onClick = { showDialog = true }) {
                 Text(text = stringResource(R.string.tokito_news_card_button))
             }
         }

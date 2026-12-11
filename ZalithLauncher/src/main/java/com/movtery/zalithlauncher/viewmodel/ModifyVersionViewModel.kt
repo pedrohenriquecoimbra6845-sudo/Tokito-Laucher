@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.viewmodel
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -407,12 +408,14 @@ fun ModifyVersionOperation(
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier.weight(0.5f),
                                     onClick = { changeOperation(ModifyOperation.None) }
                                 ) {
                                     MarqueeText(text = stringResource(R.string.generic_cancel))
                                 }
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier.weight(0.5f),
                                     enabled = nameValid,
                                     onClick = { onModify(payload.copy(newVersionName = nameValue)) }
@@ -481,7 +484,7 @@ fun ModifyVersionOperation(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = dismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = dismiss) {
                         MarqueeText(text = stringResource(R.string.generic_confirm))
                     }
                 }

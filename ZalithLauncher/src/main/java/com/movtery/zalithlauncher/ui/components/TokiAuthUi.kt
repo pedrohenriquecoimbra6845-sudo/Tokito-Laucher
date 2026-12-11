@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -153,6 +154,7 @@ fun TokiAuthPasswordDialog(
                 }
                 if (hasPassword) {
                     TextButton(
+                        shape = PlagCorners.buttonShape,
                         onClick = {
                             if (TokiAuthPasswords.unlock(userName, current)) {
                                 TokiAuthPasswords.remove(userName)
@@ -258,7 +260,7 @@ fun TokiAuthLicenseDialog(
                         color = MaterialTheme.colorScheme.error
                     )
                 }
-                TextButton(onClick = { showKey = !showKey }) {
+                TextButton(shape = PlagCorners.buttonShape, onClick = { showKey = !showKey }) {
                     Text(text = stringResource(R.string.tokiauth_license_have_key))
                 }
                 if (showKey) {
@@ -278,6 +280,7 @@ fun TokiAuthLicenseDialog(
                         }
                     )
                     FilledTonalButton(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.fillMaxWidth(),
                         enabled = key.isNotBlank(),
                         onClick = { activate() }
@@ -331,6 +334,7 @@ fun TokiAuthLicenseRow(
             )
             if (!licensed) {
                 TextButton(
+                    shape = PlagCorners.buttonShape,
                     enabled = userName.isNotBlank(),
                     onClick = onActivate
                 ) {

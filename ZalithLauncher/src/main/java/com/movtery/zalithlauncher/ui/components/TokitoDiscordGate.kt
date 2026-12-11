@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -114,6 +115,7 @@ fun TokitoDiscordGate(
                 textAlign = TextAlign.Center
             )
             Button(
+                shape = PlagCorners.buttonShape,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     val ok = TokitoLinks.open(context, TokitoLinks.DISCORD)
@@ -134,6 +136,7 @@ fun TokitoDiscordGate(
                 textAlign = TextAlign.Center
             )
             Button(
+                shape = PlagCorners.buttonShape,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = opened,
                 onClick = { AllSettings.tokitoDiscordDone.save(true) },

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
@@ -332,6 +333,7 @@ private fun ModifyVersionContent(
                     horizontalArrangement = Arrangement.End
                 ) {
                     Button(
+                        shape = PlagCorners.buttonShape,
                         enabled = addonsVM.currentDiffs != null && modifyViewModel.installOperation is ModifyOperation.None,
                         onClick = {
                             val diffs = addonsVM.currentDiffs ?: return@Button

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions.export
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -119,6 +120,7 @@ fun ExportSelectFilesScreen(
             )
 
             Button(
+                shape = PlagCorners.buttonShape,
                 modifier = Modifier.padding(all = 12.dp),
                 onClick = onFinish,
                 enabled = !isSelectingFolder && selectedFiles

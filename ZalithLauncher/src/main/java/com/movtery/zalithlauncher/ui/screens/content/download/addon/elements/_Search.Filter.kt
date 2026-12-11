@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -292,10 +293,10 @@ private fun <E> SuggestionsText(
     ) {
         val fieldShape by animateShapeAsState(
             if (showSuggestions) RoundedCornerShape(
-                topStart = 16.0.dp, topEnd = 16.0.dp,
+                topStart = PlagCorners.of(16.0.dp), topEnd = PlagCorners.of(16.0.dp),
                 bottomStart = 0.dp, bottomEnd = 0.dp
             )
-            else RoundedCornerShape(16.0.dp)
+            else RoundedCornerShape(PlagCorners.of(16.0.dp))
         )
         OwnOutlinedTextField(
             modifier = modifier
@@ -336,7 +337,7 @@ private fun <E> SuggestionsText(
             },
             shape = RoundedCornerShape(
                 topStart = 0.dp, topEnd = 0.dp,
-                bottomStart = 16.0.dp, bottomEnd = 16.0.dp,
+                bottomStart = PlagCorners.of(16.0.dp), bottomEnd = PlagCorners.of(16.0.dp),
             )
         ) {
             suggestions.forEach { item ->

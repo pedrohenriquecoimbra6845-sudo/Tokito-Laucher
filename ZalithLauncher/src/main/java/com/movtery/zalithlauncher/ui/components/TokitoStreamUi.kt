@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.Manifest
 import android.content.pm.PackageManager
 import android.widget.Toast
@@ -239,7 +240,7 @@ internal fun PanelBlock(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(PlagCorners.of(18.dp)),
         color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
         Column(
@@ -614,7 +615,7 @@ private fun StreamKey(
     Surface(
         onClick = onClick,
         modifier = modifier.height(66.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(PlagCorners.of(14.dp)),
         color = background,
         contentColor = content
     ) {

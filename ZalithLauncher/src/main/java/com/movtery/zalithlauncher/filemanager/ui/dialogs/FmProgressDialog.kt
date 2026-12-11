@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.dialogs
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -98,6 +99,7 @@ fun FmProgressDialog(
         }
 
         Button(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.fillMaxWidth(),
             onClick = onCancel
         ) {

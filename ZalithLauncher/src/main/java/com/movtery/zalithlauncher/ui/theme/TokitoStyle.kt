@@ -125,12 +125,12 @@ enum class LauncherStyle(
     val buttonCornerDp: Int,
     val wallpaper: LauncherWallpaper?
 ) {
-    TOKITO(R.string.tokito_style_tokito, 28, 22, null),
-    LIQUID_GLASS(R.string.tokito_style_liquid_glass, 40, 32, LauncherWallpaper.GLASS),
-    TRANSPARENT(R.string.tokito_style_transparent, 32, 26, LauncherWallpaper.SAKURA),
-    NEON(R.string.tokito_style_neon, 16, 10, LauncherWallpaper.NEON),
+    TOKITO(R.string.tokito_style_tokito, 12, 10, null),
+    LIQUID_GLASS(R.string.tokito_style_liquid_glass, 14, 12, LauncherWallpaper.GLASS),
+    TRANSPARENT(R.string.tokito_style_transparent, 12, 10, LauncherWallpaper.SAKURA),
+    NEON(R.string.tokito_style_neon, 8, 6, LauncherWallpaper.NEON),
     MINECRAFT(R.string.tokito_style_minecraft, 0, 0, LauncherWallpaper.BLOCKS),
-    ZALITH(R.string.tokito_style_zalith, 28, 22, null);
+    ZALITH(R.string.tokito_style_zalith, 12, 10, null);
 
     /** Styles whose side menu and top bar float as separate panels (Tokito and Zalith keep the flat layout) */
     val isFloating: Boolean
@@ -304,20 +304,21 @@ internal val glassCold: ColorScheme = darkColorScheme(
     surfaceContainerHighest = Color(0xFF1E3347),
 )
 
+//Plag Launcher: squarer corners (a little round) in every theme but Minecraft; see PlagCorners
 private val GlassShapes = Shapes(
-    extraSmall = RoundedCornerShape(14.dp),
-    small = RoundedCornerShape(20.dp),
-    medium = RoundedCornerShape(28.dp),
-    large = RoundedCornerShape(36.dp),
-    extraLarge = RoundedCornerShape(44.dp),
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(10.dp),
+    large = RoundedCornerShape(12.dp),
+    extraLarge = RoundedCornerShape(14.dp),
 )
 
 private val NeonShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(20.dp),
+    extraSmall = RoundedCornerShape(2.dp),
+    small = RoundedCornerShape(3.dp),
+    medium = RoundedCornerShape(4.dp),
+    large = RoundedCornerShape(6.dp),
+    extraLarge = RoundedCornerShape(8.dp),
 )
 
 private val BlockShapes = Shapes(
@@ -334,7 +335,7 @@ internal fun LauncherStyle.shapes(): Shapes = when (this) {
     LauncherStyle.LIQUID_GLASS -> GlassShapes
     LauncherStyle.NEON -> NeonShapes
     LauncherStyle.MINECRAFT -> BlockShapes
-    LauncherStyle.ZALITH -> Shapes()
+    LauncherStyle.ZALITH -> PolyJavShapes
 }
 
 /**

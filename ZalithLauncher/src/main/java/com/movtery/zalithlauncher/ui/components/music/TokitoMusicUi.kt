@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components.music
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -136,7 +137,7 @@ fun TokitoMusicDialog(onDismiss: () -> Unit) {
                 .fillMaxWidth(0.94f)
                 .widthIn(max = 860.dp)
                 .fillMaxHeight(0.86f),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(PlagCorners.of(28.dp)),
             color = MaterialTheme.colorScheme.surface,
             contentColor = MaterialTheme.colorScheme.onSurface,
             tonalElevation = 6.dp
@@ -379,7 +380,7 @@ private fun TrackRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -451,7 +452,7 @@ private fun NowPlaying(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(20.dp)))
             .background(
                 Brush.verticalGradient(
                     listOf(
@@ -474,7 +475,7 @@ private fun NowPlaying(
                 Box(
                     modifier = Modifier
                         .size(64.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
                         .background(cs.surfaceVariant.copy(alpha = 0.6f)),
                     contentAlignment = Alignment.Center
                 ) {

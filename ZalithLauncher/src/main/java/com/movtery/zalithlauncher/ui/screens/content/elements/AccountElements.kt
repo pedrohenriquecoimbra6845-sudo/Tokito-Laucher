@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -579,6 +580,7 @@ fun LoginMenuDialog(
                     }
 
                     Button(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp)
@@ -1109,12 +1111,14 @@ fun LocalLoginDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onDismissRequest
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             enabled = tokiPasswordOk && tokiLicensed,
                             onClick = {
@@ -1317,12 +1321,14 @@ fun OtherServerLoginDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onDismissRequest
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = confirmAction
                         ) {
@@ -1458,6 +1464,7 @@ fun OtherAccountReloginDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             enabled = !logging,
                             onClick = onDismissRequest
@@ -1465,6 +1472,7 @@ fun OtherAccountReloginDialog(
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             enabled = !logging && password.isNotEmpty(),
                             onClick = { onConfirm(password) }
@@ -1802,6 +1810,7 @@ fun ChangeSkinDialog(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = onDismissRequest
                         ) {
@@ -1809,6 +1818,7 @@ fun ChangeSkinDialog(
                         }
 
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             enabled = skinState != ChangeSkin.None || capeState != ChangeCape.None,
                             onClick = {

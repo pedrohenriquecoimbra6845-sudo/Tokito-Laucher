@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -128,7 +129,7 @@ private fun LibraryTile(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(20.dp)))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp, horizontal = 2.dp),

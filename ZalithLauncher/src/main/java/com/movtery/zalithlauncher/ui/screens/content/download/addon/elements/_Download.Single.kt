@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.annotation.StringRes
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.Orientation
@@ -379,12 +380,14 @@ private fun DownloadDialog(
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             FilledTonalButton(
+                                shape = PlagCorners.buttonShape,
                                 modifier = Modifier.weight(0.5f),
                                 onClick = onDismiss
                             ) {
                                 MarqueeText(text = stringResource(R.string.generic_cancel))
                             }
                             Button(
+                                shape = PlagCorners.buttonShape,
                                 modifier = Modifier.weight(0.5f),
                                 enabled = selectedVersions.isNotEmpty(),
                                 onClick = {
@@ -596,7 +599,7 @@ private fun AddonUnavailableDependencyItem(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AddonIcon(
-                    modifier = Modifier.clip(shape = RoundedCornerShape(10.dp)),
+                    modifier = Modifier.clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                     size = 48.dp,
                     iconUrl = null
                 )
@@ -674,7 +677,7 @@ private fun AddonVersionDependencyItem(
                 modifier = Modifier.fillMaxHeight()
             ) {
                 AddonIcon(
-                    modifier = Modifier.clip(shape = RoundedCornerShape(10.dp)),
+                    modifier = Modifier.clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                     size = 48.dp,
                     iconUrl = iconUrl
                 )

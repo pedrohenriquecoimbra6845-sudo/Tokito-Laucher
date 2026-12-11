@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -116,7 +117,7 @@ private fun ActionTile(
     Column(
         modifier = modifier
             .width(108.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(16.dp)))
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 10.dp),
@@ -363,7 +364,7 @@ internal fun ModeCard(
     )
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(16.dp)))
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
@@ -438,7 +439,7 @@ internal fun StatPill(
     val cs = MaterialTheme.colorScheme
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
             .background(cs.surfaceVariant.copy(alpha = 0.5f))
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {

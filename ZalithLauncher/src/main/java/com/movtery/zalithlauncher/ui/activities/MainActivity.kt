@@ -68,6 +68,7 @@ import com.movtery.zalithlauncher.ui.buildAppendedText
 import com.movtery.zalithlauncher.ui.components.PrestigieLaunchAnimation
 import com.movtery.zalithlauncher.ui.components.TokitoDiscordGate
 import com.movtery.zalithlauncher.ui.components.TokitoDriverGuardNotice
+import com.movtery.zalithlauncher.ui.components.PlagFlameOverlay
 import com.movtery.zalithlauncher.ui.components.PlagIntroOverlay
 import com.movtery.zalithlauncher.ui.components.TokitoEntryOverlay
 import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
@@ -463,6 +464,7 @@ class MainActivity : BaseAppCompatActivity() {
 
                     //Plag Launcher: the opening video, over everything (the entry screen waits for it)
                     PlagIntroOverlay()
+                    PlagFlameOverlay()
                 }
 
                 //显示赞助支持的小弹窗

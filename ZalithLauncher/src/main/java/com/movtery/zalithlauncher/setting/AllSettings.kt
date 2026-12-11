@@ -691,6 +691,12 @@ object AllSettings : SettingsRegistry() {
     val plagIntroSound = boolSetting("plagIntroSound", true)
 
     /**
+     * Plag Launcher: the ID (Application / client ID) of the app registered with Microsoft that the player pasted for the
+     * Microsoft login. Empty = use the one that was built into this version (see MicrosoftClientId).
+     */
+    val microsoftClientId = stringSetting("microsoftClientId", "")
+
+    /**
      * 主界面操作菜单的停泊侧
      */
     val launcherActionMenuSide = enumSetting("launcherActionMenuSide", ActionMenuSide.END)
@@ -981,6 +987,12 @@ object AllSettings : SettingsRegistry() {
 
     /** Plag Launcher: how fast the colors move. 0 = still, 1 = slow, 2 = normal, 3 = fast */
     val plagColorSpeed = intSetting("plagColorSpeed", 2, 0, 3)
+
+    /** Plag Launcher: the Rainbow keeps moving (off = the Rainbow stays still, the other kinds follow the speed) */
+    val plagRainbowAnim = boolSetting("plagRainbowAnim", true)
+
+    /** Plag Launcher: a trail of flames in the chosen colors spreads over the screen when the colors change */
+    val plagColorFlame = boolSetting("plagColorFlame", true)
 
     /** Plag Launcher: the buttons, switches, sliders and highlights of the whole app take the colors */
     val plagColorAccent = boolSetting("plagColorAccent", true)

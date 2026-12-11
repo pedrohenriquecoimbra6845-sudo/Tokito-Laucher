@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -531,7 +532,7 @@ private fun StylePreviewTile(
 ) {
     //Neon, Minecraft and the Liquid Glass modes Leve and Frio show their own colors
     val scheme = style.ownPalette(mode, true) ?: MaterialTheme.colorScheme
-    val frameShape = RoundedCornerShape(12.dp)
+    val frameShape = RoundedCornerShape(PlagCorners.of(12.dp))
     val panelShape = RoundedCornerShape((style.panelCornerDp / 4).dp)
     val gap = if (style.isFloating) 3.dp else 1.dp
     val wallpaper = style.wallpaperFor(mode)
@@ -675,7 +676,7 @@ private fun WallpaperTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(12.dp))
 
     Column(
         modifier = modifier
@@ -719,7 +720,7 @@ private fun LibraryWallpaperTile(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(12.dp))
 
     Column(
         modifier = modifier

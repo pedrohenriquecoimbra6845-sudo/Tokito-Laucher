@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.viewmodel
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -268,6 +269,7 @@ fun ModpackImportOperation(
                 },
                 confirmButton = {
                     Button(
+                        shape = PlagCorners.buttonShape,
                         onClick = {
                             changeOperation(ModpackImportOperation.None)
                         }
@@ -321,7 +323,7 @@ fun ModpackImportOperation(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = dismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = dismiss) {
                         MarqueeText(text = stringResource(R.string.generic_confirm))
                     }
                 }

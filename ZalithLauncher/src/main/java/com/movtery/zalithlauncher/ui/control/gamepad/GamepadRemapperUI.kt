@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.control.gamepad
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.compose.animation.AnimatedVisibility
@@ -330,6 +331,7 @@ fun GamepadRemapperDialog(
                                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
                                 FilledTonalButton(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier
                                         .weight(1f)
                                         .focusProperties { canFocus = false },
@@ -340,6 +342,7 @@ fun GamepadRemapperDialog(
                                     MarqueeText(text = stringResource(R.string.settings_gamepad_remapping_previous))
                                 }
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     modifier = Modifier
                                         .weight(1f)
                                         .focusProperties { canFocus = false },
@@ -391,6 +394,7 @@ fun GamepadRemapperDialog(
                 },
                 confirmButton = {
                     Button(
+                        shape = PlagCorners.buttonShape,
                         onClick = {
                             changeOperation(GamepadRemapOperation.None)
                         },

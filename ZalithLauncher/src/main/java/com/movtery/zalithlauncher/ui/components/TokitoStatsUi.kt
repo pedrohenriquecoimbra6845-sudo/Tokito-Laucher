@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
@@ -118,7 +119,7 @@ private fun StatsRow(labelA: String, valueA: String, labelB: String, valueB: Str
 private fun StatCard(label: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -199,6 +200,7 @@ fun RendererConfigDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = { showResetDialog = true },
                             enabled = session.hasOverrides
                         ) {
@@ -209,7 +211,7 @@ fun RendererConfigDialog(
                                 )
                             )
                         }
-                        Button(onClick = onDismissRequest) {
+                        Button(shape = PlagCorners.buttonShape, onClick = onDismissRequest) {
                             MarqueeText(text = stringResource(R.string.generic_close))
                         }
                     }

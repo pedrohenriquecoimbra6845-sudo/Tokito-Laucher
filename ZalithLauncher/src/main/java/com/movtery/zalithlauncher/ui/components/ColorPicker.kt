@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -234,6 +235,7 @@ fun ColorPickerDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 onChangeFinished()
@@ -243,6 +245,7 @@ fun ColorPickerDialog(
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 onConfirm(selectedColor)

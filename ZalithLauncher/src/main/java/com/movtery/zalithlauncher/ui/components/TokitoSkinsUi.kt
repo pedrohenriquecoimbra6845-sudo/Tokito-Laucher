@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -407,6 +408,7 @@ private fun SkinSearchSection(
                 label = { Text(text = stringResource(R.string.tokito_skins_search_hint)) }
             )
             TextButton(
+                shape = PlagCorners.buttonShape,
                 onClick = { search() },
                 enabled = !searching && query.isNotBlank()
             ) {
@@ -447,6 +449,7 @@ private fun SkinSearchSection(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = {
                                 scope.launch {
                                     val kept = TokitoSkins.addDownloaded(result.file, result.name)
@@ -460,6 +463,7 @@ private fun SkinSearchSection(
                             Text(text = stringResource(R.string.tokito_skins_keep))
                         }
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = {
                                 scope.launch {
                                     val kept = TokitoSkins.addDownloaded(result.file, result.name)
@@ -514,6 +518,7 @@ private fun SkinTile(
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             TextButton(
+                shape = PlagCorners.buttonShape,
                 onClick = onUse,
                 enabled = canUse
             ) {

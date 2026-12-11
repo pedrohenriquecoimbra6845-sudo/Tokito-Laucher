@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -145,7 +146,7 @@ internal fun TokitoSideRail(
         Image(
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
                 .clickable { onSelect(TokitoDestination.HOME) },
             painter = painterResource(R.drawable.tokito_logo),
             contentDescription = BuildKeys.LAUNCHER_NAME

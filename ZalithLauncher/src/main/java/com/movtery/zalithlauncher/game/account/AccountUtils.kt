@@ -33,6 +33,9 @@ import com.movtery.zalithlauncher.game.account.auth_server.data.AuthServer
 import com.movtery.zalithlauncher.game.account.auth_server.getAuthServeInfo
 import com.movtery.zalithlauncher.game.account.microsoft.AsyncStatus
 import com.movtery.zalithlauncher.game.account.microsoft.AuthType
+import com.movtery.zalithlauncher.game.account.microsoft.MicrosoftAppNotApprovedException
+import com.movtery.zalithlauncher.game.account.microsoft.MicrosoftClientIdMissingException
+import com.movtery.zalithlauncher.game.account.microsoft.MicrosoftClientIdRejectedException
 import com.movtery.zalithlauncher.game.account.microsoft.MinecraftProfileException
 import com.movtery.zalithlauncher.game.account.microsoft.NotPurchasedMinecraftException
 import com.movtery.zalithlauncher.game.account.microsoft.XboxLoginException
@@ -193,6 +196,12 @@ fun microsoftLogin(
                 is NotPurchasedMinecraftException -> toLocal()
                 is MinecraftProfileException -> th.toLocal()
                 is XboxLoginException -> th.toLocal()
+                is MicrosoftClientIdMissingException -> androidText(R.string.account_microsoft_no_client_id)
+                is MicrosoftClientIdRejectedException -> androidText(
+                    R.string.account_microsoft_client_id_rejected,
+                    th.detail.ifBlank { "-" }
+                )
+                is MicrosoftAppNotApprovedException -> androidText(R.string.account_microsoft_app_not_approved)
                 is UnknownHostException, is UnresolvedAddressException -> androidText(R.string.error_network_unreachable)
                 is ConnectException -> androidText(R.string.error_connection_failed)
                 is KtorResponseException -> th.toLocal()
@@ -334,6 +343,12 @@ fun accountErrorText(th: Throwable): AndroidStringText = when (th) {
     is NotPurchasedMinecraftException -> toLocal()
     is MinecraftProfileException -> th.toLocal()
     is XboxLoginException -> th.toLocal()
+    is MicrosoftClientIdMissingException -> androidText(R.string.account_microsoft_no_client_id)
+    is MicrosoftClientIdRejectedException -> androidText(
+        R.string.account_microsoft_client_id_rejected,
+        th.detail.ifBlank { "-" }
+    )
+    is MicrosoftAppNotApprovedException -> androidText(R.string.account_microsoft_app_not_approved)
     is HttpRequestTimeoutException -> androidText(R.string.error_timeout)
     is UnknownHostException, is UnresolvedAddressException -> androidText(R.string.error_network_unreachable)
     is ConnectException -> androidText(R.string.error_connection_failed)

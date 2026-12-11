@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.splash
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -123,6 +124,7 @@ fun AgreementDocumentDialog(
                         )
 
                         TextButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = onDismissRequest
                         ) {
                             Text(text = stringResource(R.string.generic_close))

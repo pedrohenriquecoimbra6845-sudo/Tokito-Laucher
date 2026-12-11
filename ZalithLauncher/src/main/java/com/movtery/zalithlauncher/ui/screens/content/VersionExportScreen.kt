@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -696,7 +697,7 @@ private fun PackExportOperation(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = dismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = dismiss) {
                         MarqueeText(text = stringResource(R.string.generic_confirm))
                     }
                 }

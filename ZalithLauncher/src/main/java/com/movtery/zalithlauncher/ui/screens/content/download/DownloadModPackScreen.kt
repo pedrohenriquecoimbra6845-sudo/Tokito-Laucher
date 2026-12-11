@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -446,7 +447,7 @@ private fun ModPackInstallOperation(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = dismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = dismiss) {
                         MarqueeText(text = stringResource(R.string.generic_confirm))
                     }
                 }

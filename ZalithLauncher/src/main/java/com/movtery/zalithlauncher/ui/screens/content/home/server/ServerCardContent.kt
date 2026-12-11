@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home.server
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -504,6 +505,7 @@ private fun QuickLaunchButton(
             )
         }
         compact -> Button(
+            shape = PlagCorners.buttonShape,
             onClick = launch,
             modifier = modifier,
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
@@ -519,7 +521,7 @@ private fun QuickLaunchButton(
                 style = MaterialTheme.typography.labelSmall
             )
         }
-        else -> Button(onClick = launch, modifier = modifier) {
+        else -> Button(shape = PlagCorners.buttonShape, onClick = launch, modifier = modifier) {
             Icon(
                 modifier = Modifier.size(16.dp),
                 painter = painterResource(R.drawable.ic_play_arrow_filled),
@@ -784,12 +786,14 @@ private fun ServerCardSettingsDialog(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 FilledTonalButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.weight(1f),
                     onClick = onDismissRequest
                 ) {
                     MarqueeText(text = stringResource(R.string.generic_cancel))
                 }
                 Button(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.weight(1f),
                     onClick = {
                         ServerCardManager.setCardName(cardId, cardName)

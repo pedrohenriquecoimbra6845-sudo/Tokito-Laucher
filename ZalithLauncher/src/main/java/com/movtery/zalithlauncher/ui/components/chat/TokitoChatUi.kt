@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components.chat
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -132,7 +133,7 @@ fun TokitoChatDialog(onDismiss: () -> Unit) {
                 .fillMaxWidth(0.94f)
                 .widthIn(max = 860.dp)
                 .fillMaxHeight(0.86f),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(PlagCorners.of(28.dp)),
             color = MaterialTheme.colorScheme.surface,
             contentColor = MaterialTheme.colorScheme.onSurface,
             tonalElevation = 6.dp
@@ -218,8 +219,8 @@ fun TokitoChatPanel(modifier: Modifier = Modifier, playerName: String? = null) {
                     )
                 }
             }
-            TextButton(onClick = { dialog = ChatDialog.CREATE }) { Text(stringResource(R.string.chat_create)) }
-            TextButton(onClick = { dialog = ChatDialog.JOIN }) { Text(stringResource(R.string.chat_join)) }
+            TextButton(shape = PlagCorners.buttonShape, onClick = { dialog = ChatDialog.CREATE }) { Text(stringResource(R.string.chat_create)) }
+            TextButton(shape = PlagCorners.buttonShape, onClick = { dialog = ChatDialog.JOIN }) { Text(stringResource(R.string.chat_join)) }
         }
 
         if (room == null) {
@@ -358,8 +359,8 @@ private fun ChatRoomView(
                     )
                 }
             }
-            TextButton(onClick = onAddChannel) { Text("+ #") }
-            TextButton(onClick = onInfo) { Text(stringResource(R.string.chat_info_short)) }
+            TextButton(shape = PlagCorners.buttonShape, onClick = onAddChannel) { Text("+ #") }
+            TextButton(shape = PlagCorners.buttonShape, onClick = onInfo) { Text(stringResource(R.string.chat_info_short)) }
         }
 
         val list = TokitoChat.messages[room.code].orEmpty().filter { it.channel == channel }
@@ -401,7 +402,7 @@ private fun MessageBubble(message: ChatMessage) {
         Column(
             modifier = Modifier
                 .widthIn(max = 420.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
                 .background(if (message.mine) cs.primaryContainer else cs.surfaceVariant.copy(alpha = 0.7f))
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -496,7 +497,7 @@ private fun Composer(roomCode: String, channel: String, me: String) {
         ) {
             Text(text = "🎤", style = MaterialTheme.typography.titleMedium)
         }
-        Button(onClick = send, enabled = text.isNotBlank()) { Text(stringResource(R.string.chat_send)) }
+        Button(shape = PlagCorners.buttonShape, onClick = send, enabled = text.isNotBlank()) { Text(stringResource(R.string.chat_send)) }
     }
 }
 
@@ -633,12 +634,12 @@ private fun InfoDialog(room: ChatRoom, onDismiss: () -> Unit, onLeft: () -> Unit
                     fontWeight = FontWeight.Bold
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
+                    TextButton(shape = PlagCorners.buttonShape, onClick = {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         clipboard.setPrimaryClip(ClipData.newPlainText("Plag chat", pretty))
                         toast(context, R.string.chat_copied)
                     }) { Text(stringResource(R.string.chat_copy)) }
-                    TextButton(onClick = {
+                    TextButton(shape = PlagCorners.buttonShape, onClick = {
                         try {
                             val share = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"

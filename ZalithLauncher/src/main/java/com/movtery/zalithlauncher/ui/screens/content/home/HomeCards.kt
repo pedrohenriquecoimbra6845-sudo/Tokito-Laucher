@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -156,6 +157,7 @@ object HomeCards {
                     style = MaterialTheme.typography.bodyMedium
                 )
                 TextButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.align(Alignment.End),
                     onClick = { uriHandler.openUri("https://polyfrost.org/projects/oneclient") }
                 ) {

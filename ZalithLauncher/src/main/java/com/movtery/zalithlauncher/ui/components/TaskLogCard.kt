@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -88,7 +89,7 @@ fun TaskLogCard(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(PlagCorners.of(8.dp)))
                 .background(color = MaterialTheme.colorScheme.surfaceContainer),
             state = listState,
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)

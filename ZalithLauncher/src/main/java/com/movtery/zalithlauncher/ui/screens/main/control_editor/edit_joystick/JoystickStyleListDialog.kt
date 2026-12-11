@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_joystick
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
@@ -163,6 +164,7 @@ fun JoystickStyleListDialog(
                     ) {
                         //样式收藏柜入口
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             onClick = onOpenCabinet
                         ) {
                             MarqueeText(text = stringResource(R.string.control_editor_style_cabinet))
@@ -170,6 +172,7 @@ fun JoystickStyleListDialog(
 
                         Row(horizontalArrangement = Arrangement.End) {
                             FilledTonalButton(
+                                shape = PlagCorners.buttonShape,
                                 modifier = Modifier.weight(1f, fill = false),
                                 onClick = onCreate
                             ) {
@@ -177,6 +180,7 @@ fun JoystickStyleListDialog(
                             }
                             Spacer(Modifier.width(16.dp))
                             Button(
+                                shape = PlagCorners.buttonShape,
                                 modifier = Modifier.weight(1f, fill = false),
                                 onClick = onClose
                             ) {

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.basicMarquee
@@ -670,7 +671,7 @@ private fun SaveItemLayout(
             SaveIcon(
                 modifier = Modifier
                     .size(42.dp)
-                    .clip(shape = RoundedCornerShape(10.dp)),
+                    .clip(shape = RoundedCornerShape(PlagCorners.of(10.dp))),
                 saveData = saveData
             )
 

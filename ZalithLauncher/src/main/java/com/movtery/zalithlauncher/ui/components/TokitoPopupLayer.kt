@@ -19,6 +19,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -251,7 +252,7 @@ private fun PopupRow(
                 }
             }
             if (hidden) {
-                TextButton(onClick = onShowAgain) {
+                TextButton(shape = PlagCorners.buttonShape, onClick = onShowAgain) {
                     Text(text = stringResource(R.string.tokito_popups_show_again))
                 }
             }

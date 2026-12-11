@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions.export
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -428,6 +429,7 @@ fun ExportInfoScreen(
                         horizontalArrangement = Arrangement.Center
                     ) {
                         Button(
+                            shape = PlagCorners.buttonShape,
                             onClick = onFinishClick,
                             enabled = !isNameEmpty && !isVersionEmpty && (!info.packType.options.requireAuthor || !isAuthorEmpty)
                         ) {

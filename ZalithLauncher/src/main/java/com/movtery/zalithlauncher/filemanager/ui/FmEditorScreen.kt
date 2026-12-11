@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -572,6 +573,7 @@ fun FmEditorScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             FilledTonalButton(
+                shape = PlagCorners.buttonShape,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { vm.editorCancelSave() }
             ) {
@@ -842,7 +844,7 @@ private fun SearchOptionToggle(
         },
         state = tooltipState,
     ) {
-        val shape = RoundedCornerShape(8.dp)
+        val shape = RoundedCornerShape(PlagCorners.of(8.dp))
         Box(
             modifier = Modifier
                 .size(32.dp)
@@ -1126,7 +1128,7 @@ private fun EditorErrorContent(
             modifier = Modifier.padding(horizontal = 24.dp)
         )
 
-        FilledTonalButton(onClick = onBack) {
+        FilledTonalButton(shape = PlagCorners.buttonShape, onClick = onBack) {
             Text(stringResource(R.string.generic_back))
         }
     }

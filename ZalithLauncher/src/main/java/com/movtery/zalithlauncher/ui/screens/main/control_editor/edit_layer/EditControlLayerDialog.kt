@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_layer
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -229,6 +230,7 @@ fun EditControlLayerDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f, fill = false),
                             onClick = onDelete
                         ) {
@@ -238,6 +240,7 @@ fun EditControlLayerDialog(
                         }
                         Spacer(modifier = Modifier.width(16.dp))
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(1f, fill = false),
                             onClick = onDismissRequest
                         ) {

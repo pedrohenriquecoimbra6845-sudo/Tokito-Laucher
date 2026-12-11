@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -173,7 +174,7 @@ fun TokitoGameMenu(
             exit = fadeOut(tween(140)) + scaleOut(tween(160), targetScale = 0.96f)
         ) {
             BackgroundCard(
-                shape = RoundedCornerShape(26.dp),
+                shape = RoundedCornerShape(PlagCorners.of(26.dp)),
                 influencedByBackground = false,
                 modifier = Modifier
                     .widthIn(max = 940.dp)
@@ -288,7 +289,7 @@ private fun MenuHeader(
         Image(
             modifier = Modifier
                 .size(34.dp)
-                .clip(RoundedCornerShape(10.dp)),
+                .clip(RoundedCornerShape(PlagCorners.of(10.dp))),
             painter = painterResource(R.drawable.tokito_logo),
             contentDescription = null
         )

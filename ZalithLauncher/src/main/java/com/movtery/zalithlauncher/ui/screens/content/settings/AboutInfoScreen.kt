@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -112,11 +113,13 @@ fun AboutInfoScreen(
                             text = stringResource(R.string.about_launcher_version, BuildConfig.VERSION_NAME),
                             button = {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = checkUpdate
                                 ) {
                                     Text(text = stringResource(R.string.upgrade_title))
                                 }
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = { openLink(URL_PROJECT) }
                                 ) {
                                     Text(text = stringResource(R.string.about_launcher_project_link))
@@ -130,6 +133,7 @@ fun AboutInfoScreen(
                             text = stringResource(R.string.about_launcher_author_movtery_text, launcherName),
                             button = {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = { openLink(URL_SUPPORT) }
                                 ) {
                                     Text(text = stringResource(R.string.about_sponsor))
@@ -162,6 +166,7 @@ fun AboutInfoScreen(
                             text = stringResource(R.string.about_sponsors_summary, launcherName),
                             button = {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = onViewSponsors
                                 ) {
                                     Text(text = stringResource(R.string.generic_view))
@@ -175,6 +180,7 @@ fun AboutInfoScreen(
                             text = stringResource(R.string.about_acknowledgements_bangbang93_text, BuildKeys.LAUNCHER_SHORT_NAME),
                             button = {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = { openLink("https://ifdian.net/a/bangbang93") }
                                 ) {
                                     Text(text = stringResource(R.string.about_sponsor))
@@ -207,6 +213,7 @@ fun AboutInfoScreen(
                             text = stringResource(R.string.about_acknowledgements_mcim_text, BuildKeys.LAUNCHER_SHORT_NAME),
                             button = {
                                 Button(
+                                    shape = PlagCorners.buttonShape,
                                     onClick = { openLink("https://www.mcimirror.top/sponsor") }
                                 ) {
                                     Text(text = stringResource(R.string.about_sponsor))
@@ -341,7 +348,7 @@ private fun LinkIconItem(
         ) {
             val iconModifier = Modifier
                 .size(34.dp)
-                .clip(shape = RoundedCornerShape(6.dp))
+                .clip(shape = RoundedCornerShape(PlagCorners.of(6.dp)))
             if (useImage) {
                 Image(
                     modifier = iconModifier,
@@ -425,7 +432,7 @@ private fun ButtonIconItem(
             Image(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(shape = RoundedCornerShape(6.dp)),
+                    .clip(shape = RoundedCornerShape(PlagCorners.of(6.dp))),
                 painter = icon,
                 contentDescription = null,
                 contentScale = ContentScale.Fit
@@ -481,7 +488,7 @@ private fun PluginInfoItem(
                 AsyncImage(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(shape = RoundedCornerShape(8.dp)),
+                        .clip(shape = RoundedCornerShape(PlagCorners.of(8.dp))),
                     model = model,
                     contentDescription = null,
                     contentScale = ContentScale.Fit

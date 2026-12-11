@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -308,6 +309,7 @@ private fun LoadingContent(
 
         if (elapsed >= TokitoBoot.SKIP_AFTER_SECONDS) {
             TextButton(
+                shape = PlagCorners.buttonShape,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(12.dp),
@@ -352,7 +354,7 @@ private fun LoadingHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            val logoShape = RoundedCornerShape(14.dp)
+            val logoShape = RoundedCornerShape(PlagCorners.of(14.dp))
             Image(
                 modifier = Modifier
                     .size(48.dp)

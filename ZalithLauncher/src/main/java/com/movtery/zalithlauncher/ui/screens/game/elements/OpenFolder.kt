@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -311,12 +312,14 @@ fun OpenFolderLayer(
                                 ) {
                                     //关闭按钮
                                     FilledTonalButton(
+                                        shape = PlagCorners.buttonShape,
                                         onClick = requestClose
                                     ) {
                                         Text(text = stringResource(R.string.generic_close))
                                     }
                                     //导入按钮
                                     Button(
+                                        shape = PlagCorners.buttonShape,
                                         onClick = {
                                             launcher.launch("*/*")
                                         }

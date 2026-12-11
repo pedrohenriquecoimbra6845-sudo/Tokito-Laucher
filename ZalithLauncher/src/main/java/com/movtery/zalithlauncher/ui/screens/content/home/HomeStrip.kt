@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -561,7 +562,7 @@ private fun StripSectionView(section: StripSection, showDivider: Boolean) {
 
 @Composable
 private fun StripTileView(tile: StripTile) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(PlagCorners.of(16.dp))
     Box(
         modifier = Modifier
             .size(width = TileWidth, height = TileHeight)

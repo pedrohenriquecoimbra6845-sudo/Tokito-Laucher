@@ -114,11 +114,11 @@ internal val polyJavLight: ColorScheme = lightColorScheme(
     surfaceContainerHighest = Color(0xFFC7E4EB),
 )
 
-/** Very rounded corners for cards, dialogs and chips (buttons are already fully round). */
+/** Squarer corners, with only a little of round, for cards, dialogs and chips (Plag Launcher; see PlagCorners). */
 internal val PolyJavShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(24.dp),
-    large = RoundedCornerShape(32.dp),
-    extraLarge = RoundedCornerShape(40.dp),
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(6.dp),
+    medium = RoundedCornerShape(8.dp),
+    large = RoundedCornerShape(10.dp),
+    extraLarge = RoundedCornerShape(12.dp),
 )

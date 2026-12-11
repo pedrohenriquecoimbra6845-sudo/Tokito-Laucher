@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -103,7 +104,7 @@ fun PlagBoosterCard(
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(PlagCorners.of(14.dp)))
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center
             ) {
@@ -134,7 +135,7 @@ fun PlagBoosterCard(
                     style = MaterialTheme.typography.labelSmall
                 )
             }
-            Button(onClick = { showDialog = true }) {
+            Button(shape = PlagCorners.buttonShape, onClick = { showDialog = true }) {
                 Text(stringResource(R.string.plag_booster_button))
             }
         }

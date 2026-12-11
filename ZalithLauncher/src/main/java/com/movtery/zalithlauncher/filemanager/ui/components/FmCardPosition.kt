@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -95,7 +96,7 @@ data class FmCardPosition private constructor(
 @Composable
 fun rememberFmCardShape(
     position: FmCardPosition,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = PlagCorners.of(28.dp),
     innerShape: Dp = 4.dp
 ): Shape {
     return remember(position, outerShape, innerShape) {

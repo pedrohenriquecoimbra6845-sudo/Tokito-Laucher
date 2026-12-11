@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.content.Context
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
@@ -227,7 +228,7 @@ fun ModsUpdateOperation(
                     }
                 },
                 confirmButton = {
-                    Button(onClick = dismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = dismiss) {
                         MarqueeText(text = stringResource(R.string.generic_confirm))
                     }
                 }
@@ -334,12 +335,14 @@ private fun ModsUpdateListDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         FilledTonalButton(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(0.5f),
                             onClick = onCancel
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_cancel))
                         }
                         Button(
+                            shape = PlagCorners.buttonShape,
                             modifier = Modifier.weight(0.5f),
                             onClick = onConfirm
                         ) {
@@ -390,7 +393,7 @@ private fun ModsUpdateEntryItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 AddonIcon(
-                    modifier = Modifier.clip(shape = RoundedCornerShape(12.dp)),
+                    modifier = Modifier.clip(shape = RoundedCornerShape(PlagCorners.of(12.dp))),
                     size = 52.dp,
                     iconUrl = data.project.iconUrl
                 )

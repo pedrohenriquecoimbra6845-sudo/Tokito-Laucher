@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.Manifest
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -190,10 +191,10 @@ private fun LiveAccountRow(
             Text(text = line, style = MaterialTheme.typography.bodySmall, color = color)
         }
         if (account == null || account.status == LiveAccountStatus.EXPIRED) {
-            Button(onClick = onSignIn) { Text(stringResource(R.string.live_sign_in), maxLines = 1) }
+            Button(shape = PlagCorners.buttonShape, onClick = onSignIn) { Text(stringResource(R.string.live_sign_in), maxLines = 1) }
         }
         if (account != null) {
-            OutlinedButton(onClick = onSignOut) { Text(stringResource(R.string.live_sign_out), maxLines = 1) }
+            OutlinedButton(shape = PlagCorners.buttonShape, onClick = onSignOut) { Text(stringResource(R.string.live_sign_out), maxLines = 1) }
         }
     }
 }

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_translatable
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -202,6 +203,7 @@ fun EditTranslatableTextDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     FilledTonalButton(
+                        shape = PlagCorners.buttonShape,
                         modifier = Modifier.weight(1f, fill = false),
                         onClick = {
                             text.addLocalizedString()
@@ -214,6 +216,7 @@ fun EditTranslatableTextDialog(
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Button(
+                            shape = PlagCorners.buttonShape,
                             onClick = onClose
                         ) {
                             MarqueeText(text = closeText)
@@ -239,7 +242,7 @@ private fun LocalizedStringItem(
     take: Int? = null,
     color: Color = itemColor(false),
     contentColor: Color = onItemColor(),
-    shape: Shape = RoundedCornerShape(28.dp)
+    shape: Shape = RoundedCornerShape(PlagCorners.of(28.dp))
 ) {
     Surface(
         modifier = modifier,

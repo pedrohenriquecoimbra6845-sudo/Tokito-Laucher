@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -221,7 +222,7 @@ internal fun TokitoPerformancePage(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (distance != 0) {
-                TextButton(onClick = { TokitoRestart.ask(TokitoRestart.Reason.MENU) }) {
+                TextButton(shape = PlagCorners.buttonShape, onClick = { TokitoRestart.ask(TokitoRestart.Reason.MENU) }) {
                     Text(stringResource(R.string.game_action_restart))
                 }
             }
@@ -315,7 +316,7 @@ private fun HardwareInfo() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(16.dp)))
             .background(cs.surfaceVariant.copy(alpha = 0.45f))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -433,7 +434,7 @@ private fun CaptureCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(16.dp)))
             .background(cs.surfaceVariant.copy(alpha = 0.45f))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui.dialogs
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -234,6 +235,7 @@ fun FmSearchResultDialog(
         }
 
         Button(
+            shape = PlagCorners.buttonShape,
             modifier = Modifier.fillMaxWidth(),
             onClick = onDismiss
         ) {

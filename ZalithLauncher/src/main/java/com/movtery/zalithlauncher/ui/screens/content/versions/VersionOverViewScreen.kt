@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -346,6 +347,7 @@ private fun VersionManagementLayout(
 
             FlowRow {
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = onEditSummary
                 ) {
@@ -354,6 +356,7 @@ private fun VersionManagementLayout(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = onRename
                 ) {
@@ -362,6 +365,7 @@ private fun VersionManagementLayout(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = onExport
                 ) {
@@ -370,6 +374,7 @@ private fun VersionManagementLayout(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     enabled = logExists,
                     onClick = {
@@ -381,6 +386,7 @@ private fun VersionManagementLayout(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     onClick = onDelete,
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
@@ -419,6 +425,7 @@ private fun VersionQuickActions(
 
             FlowRow {
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder("") }
                 ) {
@@ -427,6 +434,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder(VersionFolders.SAVES.folderName) }
                 ) {
@@ -435,6 +443,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder(VersionFolders.RESOURCE_PACK.folderName) }
                 ) {
@@ -443,6 +452,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder(VersionFolders.SHADERS.folderName) }
                 ) {
@@ -451,6 +461,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder(VersionFolders.MOD.folderName) }
                 ) {
@@ -459,6 +470,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder("screenshots") }
                 ) {
@@ -467,6 +479,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder("logs") }
                 ) {
@@ -475,6 +488,7 @@ private fun VersionQuickActions(
                     )
                 }
                 OutlinedButton(
+                    shape = PlagCorners.buttonShape,
                     modifier = Modifier.padding(end = 12.dp),
                     onClick = { accessFolder("crash-reports") }
                 ) {

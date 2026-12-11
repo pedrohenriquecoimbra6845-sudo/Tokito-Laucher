@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.theme.PlagCorners
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -163,10 +164,10 @@ fun TokitoMainCustomizeDialog(onDismiss: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (inGroup.isNotEmpty()) {
-                        TextButton(onClick = { save(HomeMainItems.setGroupVisible(entries, group, true)) }) {
+                        TextButton(shape = PlagCorners.buttonShape, onClick = { save(HomeMainItems.setGroupVisible(entries, group, true)) }) {
                             Text(text = stringResource(R.string.home_edit_show_all))
                         }
-                        TextButton(onClick = { save(HomeMainItems.setGroupVisible(entries, group, false)) }) {
+                        TextButton(shape = PlagCorners.buttonShape, onClick = { save(HomeMainItems.setGroupVisible(entries, group, false)) }) {
                             Text(text = stringResource(R.string.home_edit_hide_all))
                         }
                     }
@@ -215,10 +216,10 @@ fun TokitoMainCustomizeDialog(onDismiss: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     EditPreview(entries = entries, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { AllSettings.tokitoMainItems.reset() }) {
+                    TextButton(shape = PlagCorners.buttonShape, onClick = { AllSettings.tokitoMainItems.reset() }) {
                         Text(text = stringResource(R.string.tokito_main_customize_reset))
                     }
-                    Button(onClick = onDismiss) {
+                    Button(shape = PlagCorners.buttonShape, onClick = onDismiss) {
                         Text(text = stringResource(R.string.generic_done))
                     }
                 }
@@ -283,7 +284,7 @@ private fun EditItemCard(
     val on = entry.visible
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(PlagCorners.of(16.dp)),
         color = if (on) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(
             1.dp,
@@ -344,7 +345,7 @@ private fun EditItemCard(
 private fun FixedItemCard(iconRes: Int, labelRes: Int, descRes: Int) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(PlagCorners.of(16.dp)),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
@@ -384,7 +385,7 @@ private fun IconBadge(iconRes: Int, on: Boolean) {
     Box(
         modifier = Modifier
             .size(40.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PlagCorners.of(12.dp)))
             .background(
                 if (on) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surfaceVariant
@@ -431,7 +432,7 @@ private fun EditPreview(entries: List<HomeMainEntry>, modifier: Modifier = Modif
                 Box(
                     modifier = Modifier
                         .size(28.dp)
-                        .clip(RoundedCornerShape(9.dp))
+                        .clip(RoundedCornerShape(PlagCorners.of(9.dp)))
                         .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)),
                     contentAlignment = Alignment.Center
                 ) {

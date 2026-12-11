@@ -56,6 +56,14 @@ object PlagIntro {
     var handledInProcess = false
 
     /**
+     * true when the video really plays during this app process. The entry screen ([TokitoEntryOverlay]) uses it to go
+     * straight to the launcher after the video when there is an account: the video is the loading screen, and the
+     * launcher comes right after it, with no second splash (logo, name and welcome) in between.
+     */
+    @Volatile
+    var played = false
+
+    /**
      * The longest time the video can hold the launcher. It is 4.5 seconds long, so this is only for a video that
      * cannot play: it must never block anybody.
      */
@@ -78,6 +86,7 @@ fun PlagIntroOverlay() {
             !TokitoPerf.lightUi() &&
             !SwapTimeline.isSwapClosed()
         PlagIntro.handledInProcess = true
+        if (show) PlagIntro.played = true
         mutableStateOf(show)
     }
 

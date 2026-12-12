@@ -70,7 +70,6 @@ import com.movtery.zalithlauncher.ui.components.MenuListLayout
 import com.movtery.zalithlauncher.ui.components.MenuSliderLayout
 import com.movtery.zalithlauncher.ui.components.MenuSwitchButton
 import com.movtery.zalithlauncher.ui.components.PlagBoosterCard
-import com.movtery.zalithlauncher.ui.components.SyncHzRow
 import com.movtery.zalithlauncher.ui.components.gameFpsColor
 import com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview
 import com.movtery.zalithlauncher.ui.theme.cardColor
@@ -162,7 +161,7 @@ internal fun TokitoPerformancePage(
             SectionTitle(stringResource(R.string.perf_hardware_title))
             HardwareInfo()
 
-            CaptureCard()
+            FluidCard()
         }
 
         //-------------------------------------------------------------------------------------- what can be changed
@@ -196,7 +195,6 @@ internal fun TokitoPerformancePage(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            SyncHzRow()
 
             //Plag Booster: free memory, steady clocks, cooling (see PlagBooster for what it really does)
             PlagBoosterCard(modifier = Modifier.fillMaxWidth())
@@ -418,18 +416,14 @@ private fun readRam(context: Context): String {
     }.getOrDefault("")
 }
 
-// ---------------------------------------------------------------------------------------------- recording and live
+// ---------------------------------------------------------------------------------------------- fluidity
 
 /**
- * The preset for recording and live. Automatic: the launcher notices a recording (Android 15+) or a live of the
- * linked account. On / Off: the player decides. It only limits the frames to 60, asks for 60 Hz and keeps the clock
- * steady while it lasts, and it never changes the FPS mode of the player.
+ * Fluidity and adaptation: the launcher lightens its own effects when a frame takes too long, and the game keeps the
+ * FPS steady by itself (it follows the heat and what the phone holds, on a rate that the screen shows evenly).
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CaptureCard() {
-    val forced = TokitoPerf.forcedCapture
-    val now = TokitoPerf.captureNow() == TokitoPerf.CAPTURE_ON
+private fun FluidCard() {
     val cs = MaterialTheme.colorScheme
     Column(
         modifier = Modifier
@@ -440,53 +434,29 @@ private fun CaptureCard() {
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            text = stringResource(R.string.plag_capture_title),
+            text = stringResource(R.string.plag_fluid_title),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold
         )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            listOf(
-                -1 to R.string.perf_capture_auto,
-                1 to R.string.perf_capture_on,
-                0 to R.string.perf_capture_off
-            ).forEach { (value, label) ->
-                FilterChip(
-                    selected = forced == value,
-                    onClick = { TokitoPerf.setForcedCapture(value) },
-                    label = { Text(stringResource(label)) }
-                )
-            }
-        }
         CaptureSwitchRow(
-            text = stringResource(R.string.plag_capture_light_ui),
-            checked = AllSettings.captureLightUi.state,
-            onChange = { AllSettings.captureLightUi.save(it) }
+            text = stringResource(R.string.plag_adaptive_fps_title),
+            checked = AllSettings.plagAdaptiveFps.state,
+            onChange = { AllSettings.plagAdaptiveFps.save(it) }
         )
         CaptureSwitchRow(
-            text = stringResource(R.string.plag_capture_limit_fps),
-            checked = AllSettings.captureLimitFps.state,
-            onChange = { AllSettings.captureLimitFps.save(it) }
+            text = stringResource(R.string.plag_adaptive_ui_title),
+            checked = AllSettings.plagAdaptiveUi.state,
+            onChange = { AllSettings.plagAdaptiveUi.save(it) }
         )
         Text(
-            text = stringResource(if (now) R.string.perf_capture_now_on else R.string.perf_capture_now_off),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = if (now) cs.primary else cs.onSurfaceVariant
-        )
-        Text(
-            text = stringResource(
-                if (Build.VERSION.SDK_INT >= 35) R.string.plag_capture_summary_new else R.string.plag_capture_summary_old
-            ),
+            text = stringResource(R.string.plag_adaptive_fps_summary),
             style = MaterialTheme.typography.bodySmall,
             color = cs.onSurfaceVariant
         )
     }
 }
 
-/** One line of the recording and live card: the text and its switch */
+/** One line of the fluidity card: the text and its switch */
 @Composable
 private fun CaptureSwitchRow(
     text: String,

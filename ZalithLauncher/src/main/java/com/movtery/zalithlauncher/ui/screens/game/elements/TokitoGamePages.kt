@@ -78,7 +78,6 @@ import com.movtery.zalithlauncher.ui.components.FpsYellow
 import com.movtery.zalithlauncher.ui.components.MenuListLayout
 import com.movtery.zalithlauncher.ui.components.MenuSliderLayout
 import com.movtery.zalithlauncher.ui.components.MenuSwitchButton
-import com.movtery.zalithlauncher.ui.components.SyncHzRow
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.utils.ensureCustomResolutionInitialized

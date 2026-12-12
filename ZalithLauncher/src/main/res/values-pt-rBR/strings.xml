@@ -1802,12 +1802,12 @@
     <string name="tokito_opt_survival">Modo Survival</string>
     <string name="tokito_opt_survival_desc">O mesmo controle de FPS, mais calmo (nunca pede mais de 90 FPS). Calibra o FPS fora do jogo (guarda o que o celular segurou e começa dali na próxima vez), mantém um cache de shaders maior e, com o jogo em segundo plano, cai para 10 FPS para esquentar menos. Feito para jogar por horas.</string>
     <string name="tokito_opt_brutal">Modo Brutal</string>
-    <string name="tokito_opt_brutal_desc">Junta tudo dos outros modos mais as chunks leves e rápidas: a JVM é ajustada para as pausas do coletor de lixo serem curtas, assim uma chunk que carrega não trava nem derruba o jogo. Não muda a distância de renderização nem nenhuma opção do jogo. O porém: o celular trabalha mais e pode esquentar.</string>
+    <string name="tokito_opt_brutal_desc">Junta tudo dos outros modos mais as chunks leves e fluidas: a JVM é ajustada para as pausas do coletor de lixo serem curtas, assim uma chunk que carrega não trava nem derruba o jogo. Não muda a distância de renderização nem nenhuma opção do jogo. O porém: o celular trabalha mais e pode esquentar.</string>
     <string name="tokito_opt_chip_off">Otimizar</string>
     <string name="tokito_opt_chip_pvp">PVP</string>
     <string name="tokito_opt_chip_survival">Survival</string>
     <string name="tokito_opt_chip_brutal">Brutal</string>
-    <string name="tokito_light_chunks_title">Chunks leves e rápidas</string>
+    <string name="tokito_light_chunks_title">Chunks leves e fluidas</string>
     <string name="tokito_light_chunks_summary">Ajusta a JVM (pausas curtas do coletor de lixo e limpeza de classes que não são usadas) para uma chunk que carrega não travar nem derrubar o jogo. Não muda nenhuma opção de dentro do jogo. Já faz parte do Brutal.</string>
     <string name="tokito_light_chunks_included">Já faz parte do modo Brutal.</string>
     <string name="stream_title">Painel de Stream</string>
@@ -2370,8 +2370,8 @@
     <string name="perf_maxfps_summary">Sem limite de quadros, VSync desligado e a maior taxa de atualização que o celular pode pedir. Esquenta mais. Exclui o Modo de Bateria.</string>
     <string name="perf_touch_title">Toque sem atraso</string>
     <string name="perf_touch_summary">O Android entrega os toques assim que acontecem, sem agrupar com os quadros da tela. A câmera e os botões respondem um pouco mais rápido.</string>
-    <string name="perf_chunks_title">Carregamento rápido de chunks</string>
-    <string name="perf_chunks_summary">Chunks leves e rápidos: o Java do jogo é ajustado contra travadas quando um chunk carrega. É a mesma opção de \"Chunks leves\".</string>
+    <string name="perf_chunks_title">Carregamento fluido de chunks</string>
+    <string name="perf_chunks_summary">Chunks leves e fluidos: o Java do jogo é ajustado contra travadas quando um chunk carrega. É a mesma opção de \"Chunks leves\".</string>
     <string name="perf_adpf_title">Dicas de desempenho do Android (ADPF)</string>
     <string name="perf_adpf_summary">Conta ao sistema quais threads desenham o jogo e quanto um quadro deve levar, para ele subir a velocidade quando o jogo atrasa. É só uma dica: o sistema pode ignorar.</string>
     <string name="perf_adpf_unsupported">Precisa do Android 12 ou mais novo.</string>
@@ -2465,4 +2465,17 @@
     <string name="restart_slow_hint">Está demorando mais que o normal (mod pesado demora um pouco). Você pode esperar ou forçar agora, mas o que não foi salvo se perde.</string>
     <string name="restart_force_now">Forçar agora</string>
     <!-- ==== Plag p2 end ==== -->
+    <!-- ==== Plag p3 begin (added by addstr.py) ==== -->
+    <string name="plag_fluid_title">Fluidez e adaptação</string>
+    <string name="plag_adaptive_ui_title">Launcher adaptativo</string>
+    <string name="plag_adaptive_ui_summary">O launcher roda no Hz máximo da tela. Se os quadros começarem a atrasar, ele desliga sozinho o desfoque, as bordas animadas e as chamas, e traz tudo de volta quando o aparelho aliviar.</string>
+    <string name="plag_adaptive_fps_title">FPS adaptativo no jogo</string>
+    <string name="plag_adaptive_fps_summary">Mantém o FPS estável: acompanha o calor e o que o aparelho realmente segura, e prefere uma taxa que divide o Hz da tela (120 Hz: 120 ou 60) para a mira não ter tranco. Funciona sem nenhum modo de otimização ligado.</string>
+    <string name="plag_bg_saturation_title">Saturação do fundo</string>
+    <string name="plag_bg_saturation_summary">Cores do vídeo, GIF ou imagem do fundo. 100 deixa como o arquivo é.</string>
+    <string name="plag_bg_brightness_title">Brilho do fundo</string>
+    <string name="plag_bg_brightness_summary">Mais claro ou mais escuro. 0 deixa como o arquivo é.</string>
+    <string name="plag_bg_contrast_title">Contraste do fundo</string>
+    <string name="plag_bg_contrast_summary">Mais ou menos diferença entre claro e escuro. 100 deixa como o arquivo é.</string>
+    <!-- ==== Plag p3 end ==== -->
 </resources>

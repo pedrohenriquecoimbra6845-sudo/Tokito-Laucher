@@ -390,7 +390,8 @@ private fun MiniWallpaperCard(
                     modifier = Modifier.fillMaxSize(),
                     autoPlay = true,
                     loop = true,
-                    muted = true
+                    muted = true,
+                    colorAdjust = true
                 )
             }
         }

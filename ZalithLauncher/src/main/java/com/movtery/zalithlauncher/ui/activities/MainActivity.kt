@@ -42,6 +42,7 @@ import com.movtery.guide.GuideHost
 import com.movtery.petlib.PetGazeRouter
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.tokito.Brand
+import com.movtery.zalithlauncher.tokito.PlagFluid
 import com.movtery.zalithlauncher.tokito.TokiAuthLicense
 import com.movtery.zalithlauncher.tokito.music.TokitoMusic
 import com.movtery.zalithlauncher.context.COPY_LABEL_LINK
@@ -220,8 +221,9 @@ class MainActivity : BaseAppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //Tokito Launcher: the screens of the launcher run at 60 Hz (less heat and battery); the game sets its own rate
-        window.attributes = window.attributes.apply { preferredRefreshRate = 60f }
+        //Plag Launcher: the screens of the launcher run at the highest refresh rate of the phone (they were locked to 60 Hz),
+        //and the launcher lightens its own effects by itself when a frame takes too long (see PlagFluid); the game has its own rate
+        PlagFluid.attach(this)
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
         //Tokito Launcher: the shop of the TokiAuth Original brings the player back with the license
@@ -623,6 +625,7 @@ class MainActivity : BaseAppCompatActivity() {
     override fun onDestroy() {
         fmEventRegistrar?.stop()
         fmEventRegistrar = null
+        PlagFluid.detach()
         super.onDestroy()
     }
 
@@ -873,6 +876,8 @@ class MainActivity : BaseAppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        //the screen may have changed its modes while the game was open (the settings of the phone, battery saver)
+        PlagFluid.applyMaxHz(this)
         ControlManager.checkDefaultAndRefresh(this@MainActivity)
         //Plag Launcher: a song that the launcher paused when it left the screen goes on (nothing starts by itself)
         TokitoMusic.launcherShown(this)

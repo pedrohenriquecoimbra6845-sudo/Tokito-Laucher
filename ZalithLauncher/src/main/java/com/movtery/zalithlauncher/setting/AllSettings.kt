@@ -441,12 +441,6 @@ object AllSettings : SettingsRegistry() {
     val tokitoBenchmarkThrottle = intSetting("tokitoBenchmarkThrottle", 0)
 
     /**
-     * Tokito Launcher: put the screen at the same Hz as the FPS limit of the optimization mode.
-     * It is an option of the game menu (off by default).
-     */
-    val tokitoSyncHz = boolSetting("tokitoSyncHz", false)
-
-    /**
      * Tokito Launcher: fast boot. The check of the game files is skipped when the same version was checked in the
      * last days, and the JVM does not verify the bytecode of the game again. The goal is to open in 35 seconds.
      */
@@ -946,28 +940,26 @@ object AllSettings : SettingsRegistry() {
     val plagBoosterUndo = stringSetting("plagBoosterUndo", "")
 
     /**
-     * Plag Launcher: the launcher notices a screen recording or a live by itself and lightens its own work
-     * (the FPS mode of the player is never changed)
+     * Plag Launcher: the launcher runs at the highest refresh rate of the screen and lightens its own effects (blur,
+     * flowing borders, flames, the moving background) by itself while a frame takes too long. It comes back by itself
+     * when the phone is calm again (see [com.movtery.zalithlauncher.tokito.PlagFluid]).
      */
-    val captureAssist = boolSetting("captureAssist", true)
+    val plagAdaptiveUi = boolSetting("plagAdaptiveUi", true)
 
     /**
-     * Plag Launcher: the preset of recording and live. -1 = automatic (the launcher notices it), 0 = always off,
-     * 1 = always on. It is kept between games (it used to go back to automatic every time the game opened).
+     * Plag Launcher: the FPS of the game is steady by itself: the limit follows the heat of the phone and what the phone
+     * really holds, and it prefers a rate that the screen shows evenly (see [com.movtery.zalithlauncher.game.launch.FpsGovernor]).
+     * It also works with no optimization mode on.
      */
-    val captureMode = intSetting("captureMode", -1, -1, 1)
+    val plagAdaptiveFps = boolSetting("plagAdaptiveFps", true)
 
     /**
-     * Plag Launcher: while recording or live, also limit the game to 60 FPS, ask the screen for 60 Hz and keep the
-     * clock steady. Off by default: the launcher never lowers the FPS on purpose, it only lightens its own work.
+     * Plag Launcher: colors of the moving and still backgrounds of the launcher. Saturation and contrast are in percent
+     * (100 = as the file is), brightness goes from -50 to 50 (0 = as the file is).
      */
-    val captureLimitFps = boolSetting("captureLimitFps", false)
-
-    /**
-     * Plag Launcher: while recording or live, the launcher stops its own effects (blur, moving backgrounds, animated
-     * bars, snow) so the phone has more room for the game and for the recorder
-     */
-    val captureLightUi = boolSetting("captureLightUi", true)
+    val backgroundSaturation = intSetting("backgroundSaturation", 100, 0..200)
+    val backgroundBrightness = intSetting("backgroundBrightness", 0, -50..50)
+    val backgroundContrast = intSetting("backgroundContrast", 100, 50..150)
 
     // ------------------------------------------------------------------------------------------- Plag Colors (paid)
 

@@ -166,40 +166,6 @@ fun LightChunksRow(
 }
 
 /**
- * Tokito Launcher: "Same Hz as the FPS". The screen is put at the refresh rate that fits the FPS limit of the
- * mode (it keeps the FPS locked). It is also a switch of the game menu, and is off by default.
- */
-@Composable
-fun SyncHzRow(modifier: Modifier = Modifier) {
-    val on = AllSettings.tokitoSyncHz.state
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .clickable { AllSettings.tokitoSyncHz.save(!on) }
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.tokito_sync_hz_title),
-                style = MaterialTheme.typography.titleSmall
-            )
-            Text(
-                text = stringResource(R.string.tokito_sync_hz_summary),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Switch(checked = on, onCheckedChange = null)
-    }
-}
-
-/**
  * Tokito Launcher: the benchmark of the device, in its own tab. When it runs, the FPS goes up and down live
  * (red under 60 FPS, yellow from 60, green from 100, rainbow from 200) and the bars show the last readings.
  * It runs when the player taps the button, and can be run again at any time.
@@ -406,7 +372,6 @@ fun OptimizationPanel(modifier: Modifier = Modifier) {
             )
             HorizontalDivider()
             LightChunksRow(mode = mode)
-            SyncHzRow()
         } else {
             BenchmarkPanel()
         }

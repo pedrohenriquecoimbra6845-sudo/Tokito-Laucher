@@ -20,8 +20,6 @@ package com.movtery.zalithlauncher.ui.activities
 
 import android.view.MotionEvent
 import com.movtery.zalithlauncher.tokito.TokitoAdpf
-import com.movtery.zalithlauncher.tokito.TokitoCaptureWatcher
-import com.movtery.zalithlauncher.tokito.TokitoLiveWatcher
 import com.movtery.zalithlauncher.tokito.TokitoStats
 import com.movtery.zalithlauncher.tokito.TokitoVoiceBridge
 import com.movtery.zalithlauncher.tokito.TokitoPerf
@@ -759,10 +757,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         adpfJob?.cancel()
         adpf?.close()
         adpf = null
-        captureWatcher?.stop()
-        captureWatcher = null
-        liveWatcher?.stop()
-        liveWatcher = null
         voiceBridge?.stop()
         voiceBridge = null
         getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
@@ -895,16 +889,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             voteDisplayRefreshRate(chosenHz.toFloat())
             return
         }
-        //Tokito Launcher: with an optimization mode, and only when the player turned on "same Hz as the FPS"
-        //in the game menu, the screen follows the FPS limit of the governor
-        val governorTarget = governorFps
-        if (governorTarget > 0 && OptimizationProfile.currentMode().limitsFps && AllSettings.tokitoSyncHz.getValue()) {
-            val fit = DisplayRates.bestModeFor(display, governorTarget)
-            requestedRefreshRate = fit.refreshRate
-            setPreferredDisplayModeId(fit.modeId)
-            voteDisplayRefreshRate(governorTarget.toFloat())
-            return
-        }
+        //Plag Launcher: the screen stays at its highest refresh rate while the game runs (the FPS governor only moves
+        //the FPS limit, to an even rate when it can: the screen does not follow the FPS any more)
         if (!AllSettings.requestMaxRefreshRate.getValue() && !OptimizationProfile.currentMode().limitsFps) {
             requestedRefreshRate = 0f
             setPreferredDisplayModeId(0)
@@ -981,7 +967,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         fpsGovernor = governor
         governor.start()
 
-        //the mode and the "same Hz as the FPS" option can be changed from the game menu while the game runs
+        //the mode can be changed from the game menu while the game runs
         lifecycleScope.launch {
             snapshotFlow { AllSettings.launcherOptimizationMode.state }
                 .drop(1)
@@ -989,11 +975,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     fpsGovernor?.restart()
                     applyMaxRefreshRatePolicy()
                 }
-        }
-        lifecycleScope.launch {
-            snapshotFlow { AllSettings.tokitoSyncHz.state }
-                .drop(1)
-                .collect { applyMaxRefreshRatePolicy() }
         }
         //Plag Launcher: the options of the Performance category can be changed from the game menu while the game runs
         lifecycleScope.launch {
@@ -1003,8 +984,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     AllSettings.perfDisplayHz.state,
                     AllSettings.perfBatteryMode.state,
                     AllSettings.perfMaxFpsMode.state,
-                    TokitoPerf.captureNow(),
-                    AllSettings.captureLimitFps.state
+                    AllSettings.plagAdaptiveFps.state,
+                    AllSettings.requestMaxRefreshRate.state
                 )
             }
                 .drop(1)
@@ -1013,26 +994,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     applyMaxRefreshRatePolicy()
                 }
         }
-        //Plag Launcher: while the screen is recorded or a live goes out, and only when the player asked to limit the FPS
-        //for it, the clock is kept steady (the steady clock lowers the peak speed, so it is never on by itself)
-        lifecycleScope.launch {
-            snapshotFlow { TokitoPerf.limitsFps() }
-                .drop(1)
-                .collect { limiting ->
-                    val steady = limiting ||
-                            AllSettings.sustainedPerformance.getValue() ||
-                            OptimizationProfile.wantsSustainedPerformance()
-                    runCatching { window?.setSustainedPerformanceMode(steady) }
-                }
-        }
-        //Plag Launcher: recording and live (Android 15+ tells when the screen is recorded)
-        captureWatcher = TokitoCaptureWatcher(this).also { it.start() }
         //Plag Launcher: ADPF hints (Android 12+), once a second; it stops by itself when the switch is off
         adpf = TokitoAdpf(this).also { hints ->
             adpfJob = hints.launchIn(lifecycleScope) { currentDisplay()?.mode?.refreshRate?.roundToInt() ?: 60 }
         }
-        //Plag Launcher: the live is noticed through the account of the player (Twitch/YouTube), once a minute
-        liveWatcher = TokitoLiveWatcher(lifecycleScope).also { it.start() }
         //Plag Launcher: "My voice in the live" (headphones needed; it follows the switch and the voice mode)
         voiceBridge = TokitoVoiceBridge(this).also { it.start() }
         //Plag Launcher: the statistics of the player (time played, times opened, FPS): real numbers, kept on this phone
@@ -1053,14 +1018,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         }
     }
 
-    /** Plag Launcher: asks Twitch/YouTube whether the live is on */
-    private var liveWatcher: TokitoLiveWatcher? = null
-
     /** Plag Launcher: the microphone played again as game sound */
     private var voiceBridge: TokitoVoiceBridge? = null
-
-    /** Plag Launcher: notices the screen recording / live of the "Recording and live" preset */
-    private var captureWatcher: TokitoCaptureWatcher? = null
 
     /** Plag Launcher: ADPF hints of the Performance category */
     private var adpf: TokitoAdpf? = null

@@ -41,6 +41,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.lwjgl.glfw.CallbackBridge
+import kotlin.math.roundToInt
 
 private const val TAG = "FpsGovernor"
 
@@ -83,8 +84,11 @@ object FpsGovernorState {
  * - **Real FPS:** when the phone cannot hold the limit, the limit goes down to what it holds (steady frames
  *   are better than frames that jump). When it holds it for a while, it tries one step more. A limit that
  *   failed is not tried again for a long time, so the FPS stays locked instead of going up and down.
- * - **Same Hz as the FPS:** only when the player turns it on (`tokitoSyncHz`): at every change the screen is
- *   put at the refresh rate that fits the limit.
+ * - **Adaptive FPS (Plag Launcher):** it also runs with no mode on (the switch `plagAdaptiveFps`, on by default).
+ *   The screen stays at its highest refresh rate and the limit prefers a rate that the screen shows evenly (120 Hz:
+ *   120 or 60, 144 Hz: 144 or 72...). A frame rate that does not divide the refresh rate makes some frames stay on
+ *   screen longer than others, and that is what feels like a stutter when aiming. It only takes the even rate when it
+ *   costs at most 12% of the FPS that the phone holds; otherwise it holds what the phone holds.
  * - **Calibration:** the FPS that the phone held is saved (`tokitoCalibratedFps`) and is where the next game starts.
  * - **Background:** in Survival and Brutal, when the game goes to the background the limit goes to 10 FPS.
  *
@@ -132,10 +136,19 @@ class FpsGovernor(
     private var lightChunks = false
     private var startedAt = 0L
 
+    /** Plag Launcher: no mode is on, the adaptive FPS runs by itself (same logic, even frame rates preferred) */
+    private var baseline = false
+
+    /** Frame rates that the screen shows evenly, from the lowest to the highest (only used by [baseline]) */
+    private var ladder: List<Int> = emptyList()
+
     fun start() {
         if (job?.isActive == true) return
         mode = OptimizationProfile.currentMode()
-        if (!mode.limitsFps) {
+        //Plag Launcher: with no mode on the governor still runs (adaptive FPS, on by default). The Max FPS mode of the
+        //Performance category is the exception: it means no limit at all.
+        baseline = !mode.limitsFps && AllSettings.plagAdaptiveFps.getValue() && !TokitoPerf.maxFpsOn()
+        if (!mode.limitsFps && !baseline) {
             //Plag Launcher: with no mode on, the player can still set an FPS ceiling in the Performance category
             ZLBridge.setFpsLimit(TokitoPerf.effectiveCeiling())
             FpsGovernorState.reset()
@@ -145,14 +158,22 @@ class FpsGovernor(
         lightChunks = OptimizationProfile.lightChunks(mode)
         startedAt = SystemClock.elapsedRealtime()
         ceiling = computeCeiling()
+        ladder = if (baseline) evenRates(maxDisplayHz()) else emptyList()
         val calibrated = AllSettings.tokitoCalibratedFps.getValue()
         val benchmark = AllSettings.tokitoBenchmarkFps.getValue()
-        val start = if (calibrated > 0) calibrated else if (benchmark > 0) benchmark else DEFAULT_START_FPS
+        val start = when {
+            calibrated > 0 -> calibrated
+            //the adaptive FPS starts at the top and comes down only if the phone cannot hold it
+            baseline -> ceiling
+            benchmark > 0 -> benchmark
+            else -> DEFAULT_START_FPS
+        }
         lastSavedCalibration = calibrated
         val heat = readHeat()
-        cap = DeviceProfile.roundToStep(minOf(start, heatCap(ceiling, heat), ceiling)).coerceAtLeast(floor)
+        val first = minOf(start, heatCap(ceiling, heat), ceiling)
+        cap = (if (baseline && first in ladder) first else DeviceProfile.roundToStep(first)).coerceAtLeast(floor)
         apply(cap)
-        Logger.info(TAG, "Mode $mode started: ceiling=$ceiling start=$cap heat=$heat")
+        Logger.info(TAG, "Mode $mode started (adaptive=$baseline): ceiling=$ceiling start=$cap heat=$heat")
 
         job = scope.launch {
             while (isActive) {
@@ -198,7 +219,48 @@ class FpsGovernor(
         //Plag Launcher: the FPS ceiling of the Performance category (the Battery mode is 60, Max FPS has none)
         val manual = TokitoPerf.effectiveCeiling()
         if (manual > 0) limit = minOf(limit, manual)
+        //Plag Launcher: the adaptive FPS keeps the exact rate of the screen (a 144 Hz screen is 144 FPS, not 140)
+        if (baseline && limit == maxDisplayHz()) return limit.coerceAtLeast(floor)
         return DeviceProfile.roundToStep(limit).coerceAtLeast(floor)
+    }
+
+    /**
+     * Frame rates that the screen shows evenly: its refresh rate divided by 1, 2, 3 and 4, never below the floor of
+     * the phone (120 Hz gives 60 and 120, 90 Hz gives 90, 144 Hz gives 72 and 144).
+     */
+    private fun evenRates(hz: Int): List<Int> {
+        val base = hz.coerceAtLeast(30)
+        return (1..4)
+            .map { (base / it.toFloat()).roundToInt() }
+            .filter { it >= floor }
+            .distinct()
+            .sorted()
+    }
+
+    /**
+     * The limit for what the phone holds, for the adaptive FPS: an even rate when it costs at most 12% of what the phone
+     * holds (a phone that holds 62 FPS on 120 Hz goes to 60), otherwise what the phone holds. Always below the
+     * current limit and never below the floor.
+     */
+    private fun baselineTarget(typical: Int, current: Int): Int {
+        val plain = DeviceProfile.roundToStep(typical + step / 2)
+        val even = ladder.lastOrNull { it <= typical * 1.03 }
+        val wanted = if (even != null && even >= typical * 0.88) even else plain
+        return minOf(wanted, current - 1).coerceAtLeast(floor)
+    }
+
+    /**
+     * The next limit to try for the adaptive FPS. On an even rate only the next even rate is worth trying (a limit in
+     * between would bring the uneven frames back); on any other limit it goes up one step, but not past the next even rate.
+     */
+    private fun baselineNext(current: Int, hardCap: Int): Int {
+        val nextEven = ladder.firstOrNull { it > current }
+        val up = when {
+            current in ladder -> nextEven ?: current
+            nextEven != null -> minOf(current + step, nextEven)
+            else -> current + step
+        }
+        return minOf(up, hardCap)
     }
 
     /** An old phone that is hot or below 60 FPS: warn the player (at most once in a while) */
@@ -248,10 +310,14 @@ class FpsGovernor(
             typical < cap * 0.85 -> {
                 steadySeconds = 0
                 if (loadingGrace) return
-                val holdable = DeviceProfile.roundToStep(typical + step / 2).coerceIn(floor, cap)
-                val wanted = if (holdable >= cap) cap - step else holdable
-                //it goes down at most two steps at a time, so the FPS does not fall at once
-                val target = maxOf(wanted, cap - 2 * step).coerceAtLeast(floor)
+                val target = if (baseline) {
+                    baselineTarget(typical, cap)
+                } else {
+                    val holdable = DeviceProfile.roundToStep(typical + step / 2).coerceIn(floor, cap)
+                    val wanted = if (holdable >= cap) cap - step else holdable
+                    //it goes down at most two steps at a time, so the FPS does not fall at once
+                    maxOf(wanted, cap - 2 * step).coerceAtLeast(floor)
+                }
                 if (target >= floor && target < cap) {
                     //this limit failed: neither it nor a higher one is tried again for a good while
                     failedAt = minOf(failedAt, cap)
@@ -271,7 +337,7 @@ class FpsGovernor(
                     rememberStable(cap)
                 }
                 if (now >= failedUntil) failedAt = Int.MAX_VALUE
-                val next = minOf(cap + step, hardCap)
+                val next = if (baseline) baselineNext(cap, hardCap) else minOf(cap + step, hardCap)
                 if (next > cap && next < failedAt && now >= holdUntil) {
                     cap = next
                     samples.clear()
@@ -346,8 +412,9 @@ class FpsGovernor(
      * or before), critical = the floor of the phone. Always in steps of the phone and never below the floor.
      */
     private fun heatCap(ceiling: Int, heat: Int): Int {
+        //a cool phone: the limit is the ceiling itself (it is not rounded again: 144 Hz is 144 FPS)
+        if (heat <= 0) return ceiling
         val raw = when {
-            heat <= 0 -> ceiling
             heat == 1 -> minOf(ceiling, 80)
             heat == 2 -> minOf(ceiling, 70)
             heat == 3 -> minOf(ceiling, if (DeviceProfile.isOldPhone) 50 else 60)

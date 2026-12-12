@@ -306,6 +306,43 @@ fun LauncherSettingsScreen(
                             fineTuningControl = true
                         )
 
+                        //Plag Launcher: colors of the background (video, GIF and picture): saturation, brightness and contrast
+                        IntSliderSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = AllSettings.backgroundSaturation,
+                            title = stringResource(R.string.plag_bg_saturation_title),
+                            summary = stringResource(R.string.plag_bg_saturation_summary),
+                            valueRange = AllSettings.backgroundSaturation.floatRange,
+                            suffix = "%",
+                            enabled = backgroundViewModel.isValid,
+                            fineTuningControl = true
+                        )
+
+                        IntSliderSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = AllSettings.backgroundBrightness,
+                            title = stringResource(R.string.plag_bg_brightness_title),
+                            summary = stringResource(R.string.plag_bg_brightness_summary),
+                            valueRange = AllSettings.backgroundBrightness.floatRange,
+                            suffix = "",
+                            enabled = backgroundViewModel.isValid,
+                            fineTuningControl = true
+                        )
+
+                        IntSliderSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = AllSettings.backgroundContrast,
+                            title = stringResource(R.string.plag_bg_contrast_title),
+                            summary = stringResource(R.string.plag_bg_contrast_summary),
+                            valueRange = AllSettings.backgroundContrast.floatRange,
+                            suffix = "%",
+                            enabled = backgroundViewModel.isValid,
+                            fineTuningControl = true
+                        )
+
                         IntSliderSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Bottom,

@@ -43,6 +43,7 @@ import com.movtery.zalithlauncher.legal.AvailableAgreement
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.launcherMMKV
+import com.movtery.zalithlauncher.tokito.PlagFluid
 import com.movtery.zalithlauncher.ui.base.BaseAppCompatActivity
 import com.movtery.zalithlauncher.ui.screens.navigateOnce
 import com.movtery.zalithlauncher.ui.screens.splash.SplashOperation
@@ -130,6 +131,8 @@ class SplashActivity : BaseAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        //Plag Launcher: the loading screen and the opening video also run at the highest refresh rate
+        PlagFluid.applyMaxHz(this)
 
         initUnpackItems()
 

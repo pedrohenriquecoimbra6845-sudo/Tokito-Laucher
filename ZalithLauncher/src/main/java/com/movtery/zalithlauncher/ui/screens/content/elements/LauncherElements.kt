@@ -47,7 +47,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -98,6 +97,7 @@ import com.movtery.zalithlauncher.ui.components.PositionButton
 import com.movtery.zalithlauncher.ui.components.PositionFilledTonalButton
 import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
 import com.movtery.zalithlauncher.ui.components.VideoPlayer
+import com.movtery.zalithlauncher.ui.components.rememberBackgroundColorFilter
 import com.movtery.zalithlauncher.ui.components.rememberDialogMaxHeight
 import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
 import com.movtery.zalithlauncher.ui.theme.cardColor
@@ -114,6 +114,7 @@ import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.LaunchGameViewModel
 import com.movtery.zalithlauncher.viewmodel.sendToast
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
@@ -659,7 +660,8 @@ fun Background(
                         videoUri = Uri.fromFile(viewModel.backgroundFile),
                         modifier = Modifier.fillMaxSize(),
                         refreshTrigger = viewModel.refreshTrigger,
-                        volume = AllSettings.videoBackgroundVolume.state / 100f
+                        volume = AllSettings.videoBackgroundVolume.state / 100f,
+                        colorAdjust = true
                     )
                 }
                 viewModel.isImage -> {
@@ -669,7 +671,8 @@ fun Background(
                             bitmap = blurred,
                             contentDescription = null,
                             modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop
+                            contentScale = ContentScale.Crop,
+                            colorFilter = rememberBackgroundColorFilter()
                         )
                     } else {
                         BackgroundImage(
@@ -718,8 +721,9 @@ private fun BackgroundImage(
     val frameTick = remember { mutableIntStateOf(0) }
     if (isAnimated) {
         LaunchedEffect(Unit) {
+            //Plag Launcher: the GIF is redrawn about 30 times a second (it was every frame of the screen: 120 times at 120 Hz)
             while (isActive) {
-                withFrameNanos { }
+                delay(33L)
                 frameTick.intValue++
             }
         }
@@ -738,6 +742,7 @@ private fun BackgroundImage(
         model = request,
         imageLoader = imageLoader,
         contentDescription = null,
-        contentScale = ContentScale.Crop
+        contentScale = ContentScale.Crop,
+        colorFilter = rememberBackgroundColorFilter()
     )
 }

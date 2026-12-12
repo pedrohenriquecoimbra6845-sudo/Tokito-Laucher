@@ -79,7 +79,6 @@ import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.OptimizationMode
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.FpsRed
-import com.movtery.zalithlauncher.ui.components.SyncHzRow
 import com.movtery.zalithlauncher.ui.theme.backgroundColor
 import com.movtery.zalithlauncher.ui.theme.onBackgroundColor
 import kotlinx.coroutines.delay
@@ -224,7 +223,6 @@ fun TokitoGameSheet(
                 ) {
                     ModesSection()
                     HorizontalDivider()
-                    SyncHzRow()
                     StatusLine()
 
                     Text(

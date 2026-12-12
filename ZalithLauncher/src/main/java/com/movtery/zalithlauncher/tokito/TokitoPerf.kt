@@ -22,7 +22,6 @@ import android.content.Context
 import android.hardware.display.DisplayManager
 import android.view.Display
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.movtery.zalithlauncher.game.launch.DeviceProfile
@@ -60,53 +59,20 @@ object TokitoPerf {
     /** FPS of the Battery mode */
     const val BATTERY_FPS = 60
 
-    // ------------------------------------------------------------------------------ Recording and live
+    // ------------------------------------------------------------------------------ Lighter launcher
 
-    const val CAPTURE_NONE = 0
-
-    /** The screen is being recorded, or a live is going out */
-    const val CAPTURE_ON = 1
-
-    /** A screen recorder or a live app follows 60 FPS at most, so the game does not draw more than that */
-    const val CAPTURE_FPS = 60
-
-    /** What the launcher noticed by itself (Android 15 and newer tells when the screen is recorded) */
-    var detectedCapture by mutableIntStateOf(CAPTURE_NONE)
-
-    /** The Twitch or YouTube account of the player says that the live is on (see [TokitoLiveWatcher]) */
+    /** The Twitch or YouTube account of the player says that the live is on (read by the Live accounts screen) */
     var detectedLive by mutableStateOf(false)
 
-    /** What the player chose: -1 = automatic, 0 = off, 1 = on. It is kept between games. */
-    val forcedCapture: Int get() = AllSettings.captureMode.state
-
-    fun setForcedCapture(value: Int) {
-        AllSettings.captureMode.save(value.coerceIn(-1, 1))
-    }
-
     /**
-     * Recording and live: [CAPTURE_ON] while it is on.
-     * While it is on the launcher lightens its own work ([lightUi]). It only touches the frame limit (60), the refresh
-     * rate of the screen (60 Hz) and the steady clock when the player turned on "limit the FPS" ([limitsFps]), so by
-     * default nothing lowers the FPS on purpose. The FPS mode of the player is never changed.
+     * The launcher stops its own effects (blur, flowing borders, flames, snow) while [PlagFluid] sees that the screen
+     * cannot keep up with its refresh rate. It is a state read, so the screens change by themselves and come back
+     * by themselves when the phone is calm again.
      */
-    fun captureNow(): Int = when (AllSettings.captureMode.state) {
-        1 -> CAPTURE_ON
-        0 -> CAPTURE_NONE
-        else -> if (AllSettings.captureAssist.state) {
-            if (detectedLive) CAPTURE_ON else detectedCapture
-        } else {
-            CAPTURE_NONE
-        }
-    }
+    fun lightUi(): Boolean = PlagFluid.level >= 1
 
-    /** Recording or live is on and the player wants the 60 FPS / 60 Hz / steady clock preset too */
-    fun limitsFps(): Boolean = captureNow() != CAPTURE_NONE && AllSettings.captureLimitFps.state
-
-    /**
-     * The launcher stops its own effects (blur, moving backgrounds, animated bars, snow): recording or live is on and
-     * the player left "lighten the launcher" on. It is a state read, so the screens change by themselves.
-     */
-    fun lightUi(): Boolean = AllSettings.captureLightUi.state && captureNow() != CAPTURE_NONE
+    /** Even lighter: the moving background stops (see [PlagFluid]) */
+    fun pauseVideo(): Boolean = PlagFluid.level >= 2
 
     private const val SUPER_BACKUP = "tokito_super_backup.txt"
     private const val ABSENT = "~absent~"
@@ -157,7 +123,7 @@ object TokitoPerf {
             }
             else -> AllSettings.perfFpsCeiling.getValue()
         }
-        return if (limitsFps() && (base == 0 || base > CAPTURE_FPS)) CAPTURE_FPS else base
+        return base
     }
 
     /** Vertical sync that is really used */
@@ -169,7 +135,6 @@ object TokitoPerf {
 
     /** The refresh rate that the screen is asked for (0 = the launcher decides) */
     fun effectiveHz(): Int = when {
-        limitsFps() -> CAPTURE_FPS
         maxFpsOn() -> maxSelectableHz()
         batteryOn() -> BATTERY_FPS
         else -> AllSettings.perfDisplayHz.getValue().coerceAtMost(maxSelectableHz())

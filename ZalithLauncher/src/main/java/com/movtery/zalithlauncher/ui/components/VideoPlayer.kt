@@ -18,8 +18,13 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
 import android.net.Uri
 import android.view.LayoutInflater
+import android.view.TextureView
+import android.view.View
 import androidx.annotation.FloatRange
 import androidx.annotation.OptIn
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,6 +51,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.tokito.TokitoPerf
 
 /**
@@ -54,6 +60,7 @@ import com.movtery.zalithlauncher.tokito.TokitoPerf
  * @param loop 是否循环播放视频
  * @param muted 是否开启静音
  * @param volume 音量
+ * @param colorAdjust Plag Launcher: the video of the background gets the saturation, brightness and contrast sliders of the settings
  */
 @OptIn(UnstableApi::class)
 @Composable
@@ -66,6 +73,7 @@ fun VideoPlayer(
     @FloatRange(from = 0.0, to = 1.0) volume: Float = if (muted) 0.0f else 1.0f,
     resizeMode: Int = AspectRatioFrameLayout.RESIZE_MODE_ZOOM,
     refreshTrigger: Any? = null,
+    colorAdjust: Boolean = false,
     onEnded: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -82,6 +90,12 @@ fun VideoPlayer(
 
             this.repeatMode = if (loop) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
             this.volume = volume
+            //Plag Launcher: lighter video. It never asks the screen to change its refresh rate (a 30 FPS wallpaper pulled the
+            //whole launcher down to 60 Hz or less), and a muted video does not decode its sound at all
+            setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF)
+            trackSelectionParameters = trackSelectionParameters.buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, volume <= 0f)
+                .build()
         }
     }
 
@@ -101,8 +115,8 @@ fun VideoPlayer(
         player.prepare()
     }
 
-    //Plag Launcher: the video stops while the screen is recorded or a live is on (it costs decoder and battery)
-    val lightOn = TokitoPerf.lightUi()
+    //Plag Launcher: the video stops on its frame only at the lightest level of the adaptive launcher (see PlagFluid)
+    val lightOn = TokitoPerf.pauseVideo()
     LaunchedEffect(autoPlay, lightOn) {
         player.playWhenReady = autoPlay && !lightOn
     }
@@ -129,6 +143,25 @@ fun VideoPlayer(
 
     LaunchedEffect(muted, volume) {
         player.volume = volume
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, volume <= 0f)
+            .build()
+    }
+
+    //Plag Launcher: saturation, brightness and contrast of the background (a filter on the layer of the video, no extra pass
+    //while the three sliders are in the middle)
+    if (colorAdjust) {
+        val saturation = AllSettings.backgroundSaturation.state
+        val brightness = AllSettings.backgroundBrightness.state
+        val contrast = AllSettings.backgroundContrast.state
+        LaunchedEffect(saturation, brightness, contrast) {
+            val surface = playerView.videoSurfaceView
+            if (surface is TextureView) {
+                val values = BackgroundLook.values(saturation, brightness, contrast)
+                val paint = values?.let { Paint().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix(it)) } }
+                surface.setLayerType(View.LAYER_TYPE_HARDWARE, paint)
+            }
+        }
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -137,7 +170,7 @@ fun VideoPlayer(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> {
-                    player.playWhenReady = autoPlay && !TokitoPerf.lightUi()
+                    player.playWhenReady = autoPlay && !TokitoPerf.pauseVideo()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     player.playWhenReady = false

@@ -116,7 +116,8 @@ internal fun HomeHeroBackdrop(
                     modifier = Modifier.fillMaxSize(),
                     autoPlay = true,
                     loop = true,
-                    muted = true
+                    muted = true,
+                    colorAdjust = true
                 )
             }
             HeroScrim()
